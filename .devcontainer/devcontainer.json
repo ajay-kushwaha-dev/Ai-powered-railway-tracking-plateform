@@ -1,0 +1,49 @@
+{
+  "name": "AI Railway Platform",
+
+  "image": "mcr.microsoft.com/devcontainers/base:bookworm",
+
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "21"
+    },
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22"
+    }
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack",
+        "vmware.vscode-spring-boot",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode"
+      ]
+    }
+  },
+
+  "forwardPorts": [3000, 5173, 8080, 3306],
+
+  "postCreateCommand": "java -version && mvn -version && node -v && npm -v"
+}
+
+        
+             
+                   
+                    
+
+                  
+                                
+                                   
+                                      
+                                            
+                                                         
+                                                         
+                                                                          
+                                                                             
+                                                                                 
+
+                                                               
+
+                                                                
