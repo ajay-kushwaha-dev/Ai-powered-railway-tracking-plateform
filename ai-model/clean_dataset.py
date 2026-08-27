@@ -1,54 +1,102 @@
 import pandas as pd
 
-INPUT_FILE = "train_dataset.csv"
-OUTPUT_FILE = "clean_train_dataset.csv"
+# ==========================================
+# LOAD RAW DATASET
+# ==========================================
 
-df = pd.read_csv(INPUT_FILE)
+df = pd.read_csv("train_dataset.csv")
 
-# Remove accidental spaces from column names
 df.columns = df.columns.str.strip()
 
-# Remove duplicate records
-df = df.drop_duplicates()
-
-# Convert recordedAt to datetime
 df["recordedAt"] = pd.to_datetime(df["recordedAt"])
 
-# Sort records by train and time
-df = df.sort_values(
-    ["trainNumber", "recordedAt"]
-    ).reset_index(drop=True)
+# ==========================================
+# SORT DATA
+# ==========================================
 
-# Speed is currently unavailable from the API,
-# so don't use it for ML training.
-df = df.drop(columns=["speedKmph"])
+df = df.sort_values(["trainNumber", "recordedAt"]).reset_index(drop=True)
 
-# Create previous delay for each train
-df["previousDelay"] = (
-    df.groupby("trainNumber")["delayMinutes"]
-      .shift(1)
+# ==========================================
+# PREVIOUS DELAY
+# ==========================================
+
+df["previousDelay"] = df.groupby("trainNumber")["delayMinutes"].shift(1)
+
+# ==========================================
+# CREATE FUTURE DATA
+# ==========================================
+
+future = df[["trainNumber", "recordedAt", "delayMinutes"]].copy()
+
+
+future = future.rename(
+    columns={"recordedAt": "futureTime", "delayMinutes": "futureDelay15"}
 )
 
-# Create future delay — this will be our prediction target
-df["futureDelay"] = (
-    df.groupby("trainNumber")["delayMinutes"]
-      .shift(-1)
- )
+# ==========================================
+# TARGET TIME
+# ==========================================
 
-# Remove rows where future delay is unavailable
-df = df.dropna(subset=["previousDelay", "futureDelay"])
+df["targetTime"] = df["recordedAt"] + pd.Timedelta(minutes=15)
 
-# Convert to integer
-df["previousDelay"] = df["previousDelay"].astype(int)
-df["futureDelay"] = df["futureDelay"].astype(int)
+# ==========================================
+# FIND RECORD CLOSE TO 15 MINUTES
+# ==========================================
 
-df.to_csv(OUTPUT_FILE, index=False)
+df = pd.merge_asof(
+    df.sort_values(["targetTime", "trainNumber"]),
+    future.sort_values(["futureTime", "trainNumber"]),
+    left_on="targetTime",
+    right_on="futureTime",
+    by="trainNumber",
+    direction="forward",
+    tolerance=pd.Timedelta(minutes=3),
+)
 
-print("===== CLEAN DATASET =====")
+# ==========================================
+# REMOVE TEMPORARY COLUMNS
+# ==========================================
+
+df = df.drop(columns=["targetTime", "futureTime"])
+
+# ==========================================
+# REMOVE INVALID TARGETS
+# ==========================================
+
+df = df.dropna(subset=["previousDelay", "futureDelay15"]).reset_index(drop=True)
+
+# ==========================================
+# REMOVE SPEED
+# ==========================================
+
+if "speedKmph" in df.columns:
+    df = df.drop(columns=["speedKmph"])
+
+# ==========================================
+# SAVE CLEAN DATASET
+# ==========================================
+
+df.to_csv("clean_train_dataset.csv", index=False)
+
+# ==========================================
+# RESULTS
+# ==========================================
+
+print("\n===== CORRECTED 15-MINUTE DATASET =====")
+
 print("Records:", len(df))
-print("Columns:", df.columns.tolist())
 
-print("\n===== SAMPLE =====")
-print(df.head(10))
+print("\nColumns:")
+print(list(df.columns))
 
-print("\nDataset saved as:", OUTPUT_FILE)
+
+print("\n===== SAMPLE DATA =====")
+
+print(
+    df[["trainNumber", "recordedAt", "delayMinutes", "previousDelay", "futureDelay15"]]
+    .head(10)
+    .to_string(index=False)
+)
+
+
+print("\nDataset saved as: clean_train_dataset.csv")

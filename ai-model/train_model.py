@@ -3,76 +3,115 @@ import pandas as pd
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
+# ==========================================
+# LOAD DATASET
+# ==========================================
 
-# Load dataset
 df = pd.read_csv("clean_train_dataset.csv")
 
-# Convert time
 df["recordedAt"] = pd.to_datetime(df["recordedAt"])
 
-# Sort each train by time
-df = df.sort_values(
-    ["trainNumber", "recordedAt"]
-).reset_index(drop=True)
+# ==========================================
+# SORT CHRONOLOGICALLY
+# ==========================================
+
+df = df.sort_values(["trainNumber", "recordedAt"]).reset_index(drop=True)
+
+# ==========================================
+# DELAY HISTORY
+# ==========================================
+
+# Previous 1 record
+df["delay_lag1"] = df.groupby("trainNumber")["delayMinutes"].shift(1)
+
+# Previous 2 records
+df["delay_lag2"] = df.groupby("trainNumber")["delayMinutes"].shift(2)
+
+# Previous 3 records
+df["delay_lag3"] = df.groupby("trainNumber")["delayMinutes"].shift(3)
+
+# ==========================================
+# DELAY TREND
+# ==========================================
+
+df["delayChange"] = df["delayMinutes"] - df["delay_lag1"]
+
+df["delayAcceleration"] = df["delayChange"] - (df["delay_lag1"] - df["delay_lag2"])
 
 
-# Previous delay changes
-df["delayChange"] = (
-    df["delayMinutes"] - df["previousDelay"]
+# ==========================================
+# ROLLING FEATURES
+# ==========================================
+
+df["rollingDelay"] = df.groupby("trainNumber")["delayMinutes"].transform(
+    lambda x: x.rolling(3).mean()
 )
 
-# Previous delay change for the same train
-df["previousDelayChange"] = (
-    df.groupby("trainNumber")["delayChange"]
-      .shift(1)
+
+df["rollingStd"] = df.groupby("trainNumber")["delayMinutes"].transform(
+    lambda x: x.rolling(3).std()
 )
 
-# Rolling average of recent delays
-df["rollingDelay"] = (
-    df.groupby("trainNumber")["delayMinutes"]
-      .transform(
-          lambda x: x.rolling(3, min_periods=1).mean()
-      )
-)
+# ==========================================
+# TIME FEATURES
+# ==========================================
 
-# Time features
 df["hour"] = df["recordedAt"].dt.hour
 
-# Remove rows with missing values
+df["minute"] = df["recordedAt"].dt.minute
+
+
+# ==========================================
+# REMOVE MISSING VALUES
+# ==========================================
+
 df = df.dropna(
     subset=[
-        "previousDelay",
-        "futureDelay",
-        "previousDelayChange"
+        "delay_lag1",
+        "delay_lag2",
+        "delay_lag3",
+        "delayChange",
+        "delayAcceleration",
+        "rollingDelay",
+        "rollingStd",
+        "futureDelay15",
     ]
 ).reset_index(drop=True)
 
-# -----------------------------
+# ==========================================
 # FEATURES
-# -----------------------------
+# ==========================================
 
 features = [
     "trainNumber",
     "delayMinutes",
-    "previousDelay",
+    "delay_lag1",
+    "delay_lag2",
+    "delay_lag3",
     "delayChange",
-    "previousDelayChange",
+    "delayAcceleration",
     "rollingDelay",
-    "hour"
+    "rollingStd",
+    "hour",
+    "minute",
 ]
 
-X = df[features]
-y = df["futureDelay"]
+
+X = df[features].copy()
+
+y = df["futureDelay15"]
 
 
-# Convert train number to numeric
-X = X.copy()
+# ==========================================
+# TRAIN NUMBER
+# ==========================================
 
 X["trainNumber"] = X["trainNumber"].astype(int)
 
-# -----------------------------
+
+# ==========================================
 # CHRONOLOGICAL SPLIT
-# -----------------------------
+# ==========================================
 
 split_index = int(len(df) * 0.8)
 
@@ -83,85 +122,97 @@ y_train = y.iloc[:split_index]
 y_test = y.iloc[split_index:]
 
 
-# -----------------------------
+# ==========================================
 # BASELINE
-# -----------------------------
+# ==========================================
 
 baseline_predictions = X_test["delayMinutes"]
 
-baseline_mae = mean_absolute_error(
-    y_test,
-    baseline_predictions
-)
+baseline_mae = mean_absolute_error(y_test, baseline_predictions)
 
-baseline_rmse = mean_squared_error(
-    y_test, 
-    baseline_predictions
-) ** 0.5
+baseline_rmse = mean_squared_error(y_test, baseline_predictions) ** 0.5
 
-# -----------------------------
-# RANDOM FOREST
-# -----------------------------
+# ==========================================
+# RANDOM FOREST V3
+# ==========================================
 
 model = RandomForestRegressor(
-    n_estimators=300,
-    max_depth=8,
+    n_estimators=500,
+    max_depth=10,
     min_samples_leaf=2,
-    random_state=42
+    max_features="sqrt",
+    random_state=42,
+    n_jobs=-1,
 )
 
-model.fit(
-    X_train,
-    y_train
-)
+
+# ==========================================
+# TRAIN
+# ==========================================
+
+model.fit(X_train, y_train)
+
+
+# ==========================================
+# PREDICTION
+# ==========================================
 
 predictions = model.predict(X_test)
 
-# -----------------------------
-# MODEL RESULTS
-# -----------------------------
 
-mae = mean_absolute_error(
-    y_test,
-    predictions
-)
+# ==========================================
+# EVALUATION
+# ==========================================
 
-rmse = mean_squared_error(
-    y_test,
-    predictions
-) ** 0.5
+mae = mean_absolute_error(y_test, predictions)
 
-r2 = r2_score(
-    y_test,
-    predictions
-)
+rmse = mean_squared_error(y_test, predictions) ** 0.5
 
+r2 = r2_score(y_test, predictions)
 
-print("\n===== BASELINE RESULTS =====")
+# ==========================================
+# RESULTS
+# ==========================================
+
+print("\n===== RANDOM FOREST V3 =====")
+
+print("Target: 15-minute future delay")
+
+print("\n===== BASELINE =====")
 
 print("Baseline MAE:", round(baseline_mae, 2))
 
 print("Baseline RMSE:", round(baseline_rmse, 2))
 
-print("\n===== AI MODEL RESULTS =====")
 
-print("Training records:", len(X_train)) 
+print("\n===== AI MODEL =====")
 
-print("Testing records:", len(X_test)) 
+print("Training records:", len(X_train))
 
-print("AI MAE:", round(mae, 2)) 
+print("Testing records:", len(X_test))
+
+print("AI MAE:", round(mae, 2))
 
 print("AI RMSE:", round(rmse, 2))
 
-print("AI R2 Score:", round(r2, 2)) 
+print("AI R2 Score:", round(r2, 2))
 
+# ==========================================
+# SAMPLE PREDICTIONS
+# ==========================================
 
 print("\n===== SAMPLE PREDICTIONS =====")
 
-results = pd.DataFrame({
-    "Current Delay": X_test["delayMinutes"].values,
-    "Actual Future Delay": y_test.values,
-    "AI Prediction": predictions.round(2)
-})
+results = pd.DataFrame(
+    {
+        "Train": X_test["trainNumber"].values,
+        "Current Delay": X_test["delayMinutes"].values,
+        "Previous Delay": X_test["delay_lag1"].values,
+        "Delay Change": X_test["delayChange"].values,
+        "Actual Future Delay": y_test.values,
+        "AI Prediction": predictions.round(2),
+    }
+)
 
-print(results.head(10)) 
+
+print(results.head(10).to_string(index=False))
