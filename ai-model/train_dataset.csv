@@ -434,3 +434,7 @@ trainNumber,trainName,currentStation,nextStation,delayMinutes,speedKmph,status,r
 12920,Malwa Express,Shujalpur,Akodia,103,0.0,running,2026-09-01T05:32:53.07344
 12925,Paschim Express,New Delhi,Subzi Mandi,2,0.0,running,2026-09-01T05:32:53.255216
 12926,Paschim Express,Hansapore,Valsad,4,0.0,running,2026-09-01T05:32:53.481606
+12919,Malwa Express,Nilokheri,Kurukshetra Jn,288,0.0,running,2026-09-01T05:37:52.491745
+12920,Malwa Express,Shujalpur,Akodia,107,0.0,running,2026-09-01T05:37:52.666011
+12925,Paschim Express,New Delhi,Subzi Mandi,2,0.0,running,2026-09-01T05:37:52.850884
+12926,Paschim Express,Vedchha,Valsad,4,0.0,running,2026-09-01T05:37:53.025963
