@@ -146,3 +146,62 @@ trainNumber,trainName,currentStation,nextStation,delayMinutes,status,recordedAt,
 12920,Malwa SF Express,Khanna,Sirhind Jn,-8,running,2026-08-27 10:22:27.288485,-3.0,1.0
 12925,Paschim SF Express,Chandigarh,SAS Nagar Mohali,26,running,2026-08-27 10:22:27.450730,21.0,27.0
 12926,Paschim SF Express,Adarsh Nagar Delhi,Subzi Mandi,28,running,2026-08-27 10:22:27.611986,28.0,32.0
+12919,Malwa Express,Kurukshetra Jn,Ambala Cantt Jn,285,running,2026-09-01 05:47:52.376200,287.0,277.0
+12920,Malwa Express,Akodia,Berchha,102,running,2026-09-01 05:47:52.539853,105.0,103.0
+12925,Paschim Express,Sadar Bazar,Subzi Mandi,2,running,2026-09-01 05:47:52.705972,7.0,7.0
+12926,Paschim Express,Bilimora Jn,Valsad,5,running,2026-09-01 05:47:52.899867,8.0,2.0
+12920,Malwa Express,Akodia,Berchha,107,running,2026-09-01 05:52:52.607599,102.0,101.0
+12925,Paschim Express,Sadar Bazar,Subzi Mandi,1,running,2026-09-01 05:52:52.687424,2.0,13.0
+12926,Paschim Express,Dungri,Valsad,1,running,2026-09-01 05:52:52.888116,5.0,6.0
+12919,Malwa Express,Dhirpur,Ambala Cantt Jn,280,running,2026-09-01 05:57:52.377777,289.0,263.0
+12920,Malwa Express,Akodia,Berchha,107,running,2026-09-01 05:57:52.534164,107.0,100.0
+12925,Paschim Express,Subzi Mandi,Sonipat,6,running,2026-09-01 05:57:52.711470,1.0,14.0
+12926,Paschim Express,Dungri,Valsad,1,running,2026-09-01 05:57:52.879223,1.0,5.0
+12919,Malwa Express,Shahabad Markanda,Ambala Cantt Jn,272,running,2026-09-01 06:07:52.359695,277.0,263.0
+12920,Malwa Express,Kisoni,Berchha,101,running,2026-09-01 06:07:52.642135,103.0,94.0
+12920,Malwa Express,Berchha,Maksi,100,running,2026-09-01 06:12:52.630700,101.0,87.0
+12919,Malwa Express,Babarpur,Karnal,229,running,2026-09-02 04:05:15.990902,226.0,226.0
+12920,Malwa Express,Jabri,Kalapipal,36,running,2026-09-02 04:05:16.084873,39.0,38.0
+12925,Paschim Express,Faridabad New Town,Faridabad,15,running,2026-09-02 04:05:16.284141,11.0,22.0
+12926,Paschim Express,Ankleshwar Jn,Surat,1,running,2026-09-02 04:05:16.530959,4.0,-4.0
+12919,Malwa Express,Gharaunda,Karnal,228,running,2026-09-02 04:10:15.959128,229.0,228.0
+12920,Malwa Express,Kalapipal,Shujalpur,33,running,2026-09-02 04:10:16.159665,36.0,36.0
+12925,Paschim Express,Faridabad New Town,Faridabad,15,running,2026-09-02 04:10:16.386799,15.0,30.0
+12926,Paschim Express,Panoli,Surat,-8,running,2026-09-02 04:10:16.675379,1.0,-11.0
+12919,Malwa Express,Bazida Jatan,Karnal,228,running,2026-09-02 04:15:15.921906,228.0,226.0
+12919,Malwa Express,Mohri,Ambala Cantt Jn,203,running,2026-09-02 05:09:48.055456,212.0,203.0
+12920,Malwa Express,Berchha,Maksi,36,running,2026-09-02 05:09:48.242731,39.0,31.0
+12925,Paschim Express,Hazrat Nizamuddin Jn,New Delhi,44,running,2026-09-02 05:09:48.350863,38.0,18.0
+12926,Paschim Express,Udhna Jn,Navsari,4,running,2026-09-02 05:09:48.536733,6.0,0.0
+12919,Malwa Express,Mohri,Ambala Cantt Jn,208,running,2026-09-02 05:14:48.126326,203.0,203.0
+12920,Malwa Express,Berchha,Maksi,42,running,2026-09-02 05:14:48.344010,36.0,28.0
+12925,Paschim Express,Hazrat Nizamuddin Jn,New Delhi,45,running,2026-09-02 05:14:48.424155,44.0,19.0
+12926,Paschim Express,Sachin,Navsari,1,running,2026-09-02 05:14:48.585719,4.0,3.0
+12919,Malwa Express,Mohri,Ambala Cantt Jn,203,running,2026-09-02 05:19:48.036020,208.0,229.0
+12920,Malwa Express,Berchha,Maksi,42,running,2026-09-02 05:19:48.200450,42.0,28.0
+12925,Paschim Express,Tilak Bridge,New Delhi,21,running,2026-09-02 05:19:48.288978,45.0,14.0
+12926,Paschim Express,Maroli,Navsari,1,running,2026-09-02 05:19:48.484590,1.0,1.0
+12919,Malwa Express,Ambala Cantt Yard Terminal,Sirhind Jn,252,running,2026-09-02 06:17:51.186721,245.0,255.0
+12919,Malwa Express,Ambala City,Sirhind Jn,254,running,2026-09-02 06:27:51.135426,254.0,253.0
+12920,Malwa Express,Ujjain Jn,Dewas,12,running,2026-09-02 06:27:51.328382,12.0,36.0
+12925,Paschim Express,Badli,Sonipat,26,running,2026-09-02 06:27:51.423908,27.0,28.0
+12926,Paschim Express,Vapi,Dahanu Road,4,running,2026-09-02 06:27:51.587338,4.0,11.0
+12925,Paschim Express,Ambala Cantt North West Outer Cabin,Chandigarh,5,running,2026-09-02 09:20:11.923219,1.0,4.0
+12926,Paschim Express,Babarpur,Panipat Jn,24,running,2026-09-02 09:20:12.118866,24.0,26.0
+12919,Malwa SF Express,Sant Hirdaram Nagar Jn,Bhopal Jn,3,running,2026-09-04 11:52:24.349881,5.0,5.0
+12920,Malwa SF Express,Shahabad Markanda,Kurukshetra Jn,3,running,2026-09-04 11:52:24.515757,4.0,1.0
+12925,Paschim SF Express,Lal Kalan,Ludhiana Jn,7,running,2026-09-04 11:52:24.678477,7.0,3.0
+12926,Paschim SF Express,Tugalakabad,Faridabad,23,running,2026-09-04 11:52:24.809082,23.0,23.0
+12919,Malwa SF Express,Sant Hirdaram Nagar Jn,Bhopal Jn,5,running,2026-09-04 12:02:24.413811,3.0,24.0
+12920,Malwa SF Express,Dhoda Kheri,Kurukshetra Jn,0,running,2026-09-04 12:02:24.594928,3.0,4.0
+12925,Paschim SF Express,Dhandari Kalan,Ludhiana Jn,0,running,2026-09-04 12:02:24.743786,4.0,2.0
+12926,Paschim SF Express,Tugalakabad,Faridabad,23,running,2026-09-04 12:02:24.892676,23.0,46.0
+12920,Malwa SF Express,Kurukshetra Jn,Karnal,1,running,2026-09-04 12:07:24.867212,0.0,4.0
+12925,Paschim SF Express,Dhandari Kalan,Ludhiana Jn,3,running,2026-09-04 12:07:25.060690,0.0,14.0
+12919,Malwa SF Express,Sant Hirdaram Nagar Jn,Bhopal Jn,4,running,2026-09-04 12:12:24.394357,5.0,24.0
+12920,Malwa SF Express,Kurukshetra Jn,Karnal,5,running,2026-09-04 12:12:24.525233,1.0,2.0
+12925,Paschim SF Express,Dhandari Kalan,Ludhiana Jn,7,running,2026-09-04 12:12:24.721106,3.0,12.0
+12926,Paschim SF Express,Tuglakabad Jn Block,Faridabad,44,running,2026-09-04 12:12:24.854392,23.0,54.0
+12925,Paschim SF Express,Dhandari Kalan Block Hut,Ludhiana Jn,2,running,2026-09-04 12:17:24.832073,7.0,23.0
+12926,Paschim SF Express,Tuglakabad Jn Block,Faridabad,46,running,2026-09-04 12:17:24.996067,44.0,55.0
+12920,Malwa SF Express,Bhaini Khurd,Karnal,4,running,2026-09-04 12:32:24.592294,2.0,10.0

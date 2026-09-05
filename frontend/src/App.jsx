@@ -1,0 +1,475 @@
+import { useState } from "react";
+import "./App.css";
+
+function App() {
+  const [trainNumber, setTrainNumber] = useState("");
+  const [train, setTrain] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  const searchTrain = async () => {
+    if (!trainNumber.trim()) {
+      setError("Please enter a train number");
+      setTrain(null);
+      return;
+    }
+
+    setLoading(true);
+    setError("");
+    setTrain(null);
+
+    try {
+      const response = await fetch(
+        `/api/railway/train/${trainNumber.trim()}/clean`,
+      );
+
+      if (!response.ok) {
+        throw new Error("Train data not found");
+      }
+
+      const data = await response.json();
+      setTrain(data);
+    } catch (err) {
+      setError("Unable to fetch train data. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const refreshTrain = () => {
+    if (trainNumber.trim()) {
+      searchTrain();
+    }
+  };
+
+  return (
+    <div className="app">
+      {/* SIDEBAR */}
+      <aside className="sidebar">
+        <div className="brand">
+          <div className="brand-icon">🚆</div>
+          <div>
+            <h1>
+              RailWay <span>AI</span>
+            </h1>
+            <p>Tracking Platform</p>
+          </div>
+        </div>
+
+        <nav className="sidebar-nav">
+          <div className="nav-item active">
+            <span>⌂</span>
+            Dashboard
+          </div>
+
+          <div className="nav-item">
+            <span>◉</span>
+            Live Tracking
+          </div>
+
+          <div className="nav-item">
+            <span>▤</span>
+            Train History
+          </div>
+
+          <div className="nav-item">
+            <span>◈</span>
+            AI Prediction
+          </div>
+
+          <div className="nav-item">
+            <span>⌖</span>
+            Stations
+          </div>
+
+          <div className="nav-item">
+            <span>♧</span>
+            Alerts
+          </div>
+
+          <div className="nav-item">
+            <span>⚙</span>
+            Settings
+          </div>
+
+          <div className="nav-item">
+            <span>ⓘ</span>
+            About
+          </div>
+        </nav>
+
+        <div className="quick-tips">
+          <h3>💡 Quick Tips</h3>
+          <p>
+            Enter a train number to track its live status, delay, speed and
+            route information.
+          </p>
+        </div>
+
+        <div className="sidebar-train">🚄</div>
+      </aside>
+
+      {/* MAIN */}
+      <main className="main">
+        {/* TOP BAR */}
+        <header className="topbar">
+          <button className="menu-button">☰</button>
+
+          <div className="page-title">
+            <span>Dashboard</span>
+          </div>
+
+          <div className="top-actions">
+            <button>☼</button>
+            <button className="notification">
+              ♧<b>3</b>
+            </button>
+
+            <div className="profile">
+              <div className="avatar">AK</div>
+              <span>Ajay Kushwaha</span>
+              <small>⌄</small>
+            </div>
+          </div>
+        </header>
+        <div className="content">
+          {/* SEARCH */}
+          <section className="search-panel">
+            <label>Enter Train Number</label>
+
+            <div className="search-row">
+              <input
+                type="text"
+                placeholder="Enter train number e.g. 12919"
+                value={trainNumber}
+                onChange={(e) => setTrainNumber(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    searchTrain();
+                  }
+                }}
+              />
+
+              <button
+                className="search-button"
+                onClick={searchTrain}
+                disabled={loading}
+              >
+                {loading ? "Searching..." : "⌕  Search Train"}
+              </button>
+
+              <button
+                className="refresh-button"
+                onClick={refreshTrain}
+                disabled={loading || !trainNumber}
+              >
+                ↻ &nbsp; Refresh
+              </button>
+            </div>
+          </section>
+          {/* LOADING */}
+          {loading && (
+            <div className="message loading">
+              <div className="spinner"></div>
+              Fetching live train data...
+            </div>
+          )}
+
+          {/* ERROR */}
+          {error && <div className="message error">⚠️ {error}</div>}
+
+          {/* DASHBOARD */}
+          {train && !loading && (
+            <>
+              {/* SUMMARY CARDS */}
+              <section className="stats-grid">
+                <div className="stat-card">
+                  <div className="stat-icon train-icon">🚆</div>
+                  <div className="stat-info">
+                    <span>Train Name</span>
+                    <strong>{train.trainName}</strong>
+                    <small className="running">
+                      ● {train.status || "Running"}
+                    </small>
+                  </div>
+                </div>
+
+                <div className="stat-card">
+                  <div className="stat-icon number-icon">🏷</div>
+                  <div className="stat-info">
+                    <span>Train Number</span>
+                    <strong>{train.trainNumber}</strong>
+                    <small>Superfast Express</small>
+                  </div>
+                </div>
+
+                <div className="stat-card">
+                  <div className="stat-icon delay-icon">◷</div>
+                  <div className="stat-info">
+                    <span>Current Delay</span>
+                    <strong className="delay-value">
+                      {train.delayMinutes} min
+                    </strong>
+                    <small>
+                      {train.delayMinutes > 60
+                        ? "Very High"
+                        : train.delayMinutes > 15
+                          ? "Delayed"
+                          : "On Time"}
+                    </small>
+                  </div>
+                </div>
+
+                <div className="stat-card">
+                  <div className="stat-icon speed-icon">⌁</div>
+                  <div className="stat-info">
+                    <span>Current Speed</span>
+                    <strong>{train.speedKmph} km/h</strong>
+                    <small>
+                      {Number(train.speedKmph) === 0 ? "Stopped" : "Moving"}
+                    </small>
+                  </div>
+                </div>
+
+                <div className="stat-card last-updated">
+                  <div className="stat-icon update-icon">▣</div>
+                  <div className="stat-info">
+                    <span>Last Updated</span>
+                    <strong>Live</strong>
+                    <small>Updated just now</small>
+                  </div>
+                </div>
+              </section>
+              {/* MAIN DASHBOARD GRID */}
+              <section className="dashboard-grid">
+                {/* LIVE STATUS */}
+                <div className="panel live-panel">
+                  <div className="panel-header">
+                    <h2>
+                      <i className="live-dot"></i>
+                      Live Train Status
+                    </h2>
+                    <span className="live-badge">LIVE</span>
+                  </div>
+                  <div className="timeline">
+                    <div className="timeline-item">
+                      <div className="timeline-marker current">🚉</div>
+                      <div className="timeline-content">
+                        <div className="timeline-top">
+                          <span>Current Station</span>
+                          <b>Arrived</b>
+                        </div>
+
+                        <h3>{train.currentStation || "Not Available"}</h3>
+                        <div className="timeline-bottom">
+                          <span>● Current Location</span>
+                          <span>Delay: {train.delayMinutes} min</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="timeline-line"></div>
+
+                    <div className="timeline-item">
+                      <div className="timeline-marker next">🚉</div>
+                      <div className="timeline-content">
+                        <div className="timeline-top">
+                          <span>Next Station</span>
+                          <b className="upcoming">Upcoming</b>
+                        </div>
+                        <h3>{train.nextStation || "Not Available"}</h3>
+
+                        <div className="timeline-bottom">
+                          <span>ETA information</span>
+                          <span>Delay: {train.delayMinutes} min</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="timeline-line"></div>
+
+                    <div className="timeline-item">
+                      <div className="timeline-marker future">□</div>
+                      <div className="timeline-content">
+                        <div className="timeline-top">
+                          <span>Route</span>
+                          <b className="upcoming">Tracking</b>
+                        </div>
+
+                        <h3>Live route tracking</h3>
+                        <div className="timeline-bottom">
+                          <span>More stations</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <button className="route-button">
+                    ⌖ &nbsp; View Full Route
+                  </button>
+                </div>
+
+                {/* MAP */}
+                <div className="panel map-panel">
+                  <div className="panel-header">
+                    <h2>Live Location</h2>
+                    <span className="map-live">● Updated just now</span>
+                  </div>
+
+                  <div className="map">
+                    <div className="map-road road-one"></div>
+                    <div className="map-road road-two"></div>
+                    <div className="map-road road-three"></div>
+
+                    <div className="map-city city-one">Ludhiana</div>
+                    <div className="map-city city-two">
+                      {train.currentStation || "Current"}
+                    </div>
+                    <div className="map-city city-three">
+                      {train.nextStation || "Next Station"}
+                    </div>
+
+                    <div className="route-line">
+                      <span></span>
+                    </div>
+
+                    <div className="train-marker">🚆</div>
+                    <div className="map-zoom">
+                      <button>+</button>
+                      <button>−</button>
+                    </div>
+                  </div>
+
+                  <div className="location-footer">
+                    <span>
+                      ⌖ Near {train.currentStation || "current station"}
+                    </span>
+                    <span className="map-status">● Live</span>
+                  </div>
+                </div>
+              </section>
+
+              {/* BOTTOM */}
+              <section className="bottom-grid">
+                {/* HISTORY */}
+                <div className="panel history-panel">
+                  <div className="panel-header">
+                    <h2>Delay History</h2>
+                    <button>View All →</button>
+                  </div>
+
+                  <p className="panel-subtitle">Recent delay trend</p>
+
+                  <div className="chart">
+                    <div className="chart-y">
+                      <span>100</span>
+                      <span>75</span>
+                      <span>50</span>
+                      <span>25</span>
+                      <span>0</span>
+                    </div>
+                    <div className="chart-area">
+                      <div className="chart-grid"></div>
+
+                      <svg
+                        viewBox="0 0 700 220"
+                        preserveAspectRatio="none"
+                        className="chart-svg"
+                      >
+                        <polyline
+                          points="0,170 100,135 200,155 300,90 400,115 500,140 600,105 700,45"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="4"
+                        />
+                        <polygon
+                          points="0,170 100,135 200,155 300,90 400,115 500,140 600,105 700,45 700,220 0,220"
+                          fill="currentColor"
+                          opacity="0.08"
+                        />
+                      </svg>
+                    </div>
+                  </div>
+
+                  <div className="chart-labels">
+                    <span>Recent</span>
+                    <span>Updates</span>
+                    <span>Live</span>
+                  </div>
+                </div>
+
+                {/* AI */}
+                <div className="panel ai-panel">
+                  <div className="panel-header">
+                    <h2>🤖 AI Delay Prediction</h2>
+                    <span className="ai-tag">AI</span>
+                  </div>
+
+                  <div className="ai-content">
+                    <span className="prediction-label">Predicted Delay</span>
+                    <div className="prediction-value">Coming Soon</div>
+
+                    <p>
+                      AI prediction will use the trained machine learning model
+                      to estimate future train delay.
+                    </p>
+
+                    <div className="prediction-bar">
+                      <div></div>
+                    </div>
+
+                    <div className="ai-footer">
+                      <span>
+                        Model integration
+                        <br />
+                        will be added next.
+                      </span>
+
+                      <button>View Details</button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </>
+          )}
+
+          {/* EMPTY STATE */}
+          {!train && !loading && !error && (
+            <div className="welcome">
+              <div className="welcome-icon">🚆</div>
+              <h2>Track Your Train</h2>
+              <p>
+                Enter a train number above to see live location, delay, speed
+                and route information.
+              </p>
+            </div>
+          )}
+        </div>
+      </main>
+
+      {/* MOBILE NAV */}
+      <nav className="mobile-nav">
+        <div className="mobile-nav-item active">
+          <span>⌂</span>
+          Dashboard
+        </div>
+        <div className="mobile-nav-item">
+          <span>◉</span>
+          Live
+        </div>
+        <div className="mobile-nav-item">
+          <span>▤</span>
+          History
+        </div>
+        <div className="mobile-nav-item">
+          <span>◈</span>
+          AI
+        </div>
+        <div className="mobile-nav-item">
+          <span>•••</span>
+          More
+        </div>
+      </nav>
+    </div>
+  );
+}
+
+export default App;
