@@ -1078,3 +1078,26 @@ button {
     display: none;
   }
 }
+
+.leaflet-map {
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+}
+
+.map-loading {
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+}
+
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+  border-radius: 16px;
+}

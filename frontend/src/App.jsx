@@ -1,11 +1,33 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./App.css";
+import {
+  MapContainer,
+  TileLayer,
+  Marker,
+  Popup,
+  Polyline
+} from "react-leaflet";
+
+import L from "leaflet";
+
+delete L.Icon.Default.prototype._getIconUrl;
+
+L.Icon.Default.mergeOptions({
+  iconRetinaUrl:
+    "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png",
+  iconUrl:
+    "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png",
+  shadowUrl:
+    "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
+});
 
 function App() {
   const [trainNumber, setTrainNumber] = useState("");
   const [train, setTrain] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [mapLocation, setMapLocation] = useState(null);
+  const [nextLocation, setNextLocation] = useState(null);
 
   const searchTrain = async () => {
     if (!trainNumber.trim()) {
@@ -28,12 +50,45 @@ function App() {
       }
 
       const data = await response.json();
+
       setTrain(data);
+
+      const currentCoords = await getCoordinates(data.currentStation);
+      const nextCoords = await getCoordinates(data.nextStation);
+
+      setMapLocation(currentCoords);
+      setNextLocation(nextCoords);
+
     } catch (err) {
       setError("Unable to fetch train data. Please try again.");
     } finally {
       setLoading(false);
     }
+  };
+
+  const getCoordinates = async (station) => {
+    if (!station) return null;
+
+    try {
+      const response = await fetch(
+        `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(
+          station + ", India"
+        )}&limit=1`
+      );
+
+      const data = await response.json();
+
+      if (data.length > 0) {
+        return {
+          lat: parseFloat(data[0].lat),
+          lon: parseFloat(data[0].lon),
+        };
+      }
+    } catch (error) {
+      console.error("Location lookup failed:", error);
+    }
+
+    return null;
   };
 
   const refreshTrain = () => {
@@ -315,27 +370,54 @@ function App() {
                   </div>
 
                   <div className="map">
-                    <div className="map-road road-one"></div>
-                    <div className="map-road road-two"></div>
-                    <div className="map-road road-three"></div>
+                    {mapLocation ? (
+                      <MapContainer
+                        center={[mapLocation.lat, mapLocation.lon]}
+                        zoom={8}
+                        scrollWheelZoom={true}
+                        className="leaflet-map"
+                      >
+                        <TileLayer
+                          attribution='&copy; OpenStreetMap contributors'
+                          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                        />
 
-                    <div className="map-city city-one">Ludhiana</div>
-                    <div className="map-city city-two">
-                      {train.currentStation || "Current"}
-                    </div>
-                    <div className="map-city city-three">
-                      {train.nextStation || "Next Station"}
-                    </div>
+                        <Marker position={[mapLocation.lat, mapLocation.lon]}>
+                          <Popup>
+                            <strong>{train.trainName}</strong>
+                            <br />
+                            Train No: {train.trainNumber}
+                            <br />
+                            Current Station: {train.currentStation}
+                            <br />
+                            Delay: {train.delayMinutes} min
+                          </Popup>
+                        </Marker>
 
-                    <div className="route-line">
-                      <span></span>
-                    </div>
+                        {nextLocation && (
+                          <>
+                            <Marker position={[nextLocation.lat, nextLocation.lon]}>
+                              <Popup>
+                                <strong>Next Station</strong>
+                                <br />
+                                {train.nextStation}
+                              </Popup>
+                            </Marker>
 
-                    <div className="train-marker">🚆</div>
-                    <div className="map-zoom">
-                      <button>+</button>
-                      <button>−</button>
-                    </div>
+                            <Polyline
+                              positions={[
+                                [mapLocation.lat, mapLocation.lon],
+                                [nextLocation.lat, nextLocation.lon],
+                              ]}
+                            />
+                          </>
+                        )}
+                      </MapContainer>
+                    ) : (
+                      <div className="map-loading">
+                        Loading map location...
+                      </div>
+                    )}
                   </div>
 
                   <div className="location-footer">
