@@ -5,7 +5,7 @@ import {
   TileLayer,
   Marker,
   Popup,
-  Polyline
+  Polyline,
 } from "react-leaflet";
 
 import L from "leaflet";
@@ -15,10 +15,8 @@ delete L.Icon.Default.prototype._getIconUrl;
 L.Icon.Default.mergeOptions({
   iconRetinaUrl:
     "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png",
-  iconUrl:
-    "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png",
-  shadowUrl:
-    "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
+  iconUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png",
+  shadowUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
 });
 
 function App() {
@@ -28,6 +26,7 @@ function App() {
   const [error, setError] = useState("");
   const [mapLocation, setMapLocation] = useState(null);
   const [nextLocation, setNextLocation] = useState(null);
+  const [history, setHistory] = useState([]);
 
   const searchTrain = async () => {
     if (!trainNumber.trim()) {
@@ -50,15 +49,24 @@ function App() {
       }
 
       const data = await response.json();
-
       setTrain(data);
+
+      const historyResponse = await fetch(
+        `/api/railway/train/${trainNumber.trim()}/history`,
+      );
+
+      if (historyResponse.ok) {
+        const historyData = await historyResponse.json();
+        setHistory(historyData);
+      } else {
+        setHistory([]);
+      }
 
       const currentCoords = await getCoordinates(data.currentStation);
       const nextCoords = await getCoordinates(data.nextStation);
 
       setMapLocation(currentCoords);
       setNextLocation(nextCoords);
-
     } catch (err) {
       setError("Unable to fetch train data. Please try again.");
     } finally {
@@ -72,8 +80,8 @@ function App() {
     try {
       const response = await fetch(
         `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(
-          station + ", India"
-        )}&limit=1`
+          station + ", India",
+        )}&limit=1`,
       );
 
       const data = await response.json();
@@ -378,7 +386,7 @@ function App() {
                         className="leaflet-map"
                       >
                         <TileLayer
-                          attribution='&copy; OpenStreetMap contributors'
+                          attribution="&copy; OpenStreetMap contributors"
                           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                         />
 
@@ -396,7 +404,9 @@ function App() {
 
                         {nextLocation && (
                           <>
-                            <Marker position={[nextLocation.lat, nextLocation.lon]}>
+                            <Marker
+                              position={[nextLocation.lat, nextLocation.lon]}
+                            >
                               <Popup>
                                 <strong>Next Station</strong>
                                 <br />
@@ -414,9 +424,7 @@ function App() {
                         )}
                       </MapContainer>
                     ) : (
-                      <div className="map-loading">
-                        Loading map location...
-                      </div>
+                      <div className="map-loading">Loading map location...</div>
                     )}
                   </div>
 
@@ -456,17 +464,44 @@ function App() {
                         preserveAspectRatio="none"
                         className="chart-svg"
                       >
-                        <polyline
-                          points="0,170 100,135 200,155 300,90 400,115 500,140 600,105 700,45"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="4"
-                        />
-                        <polygon
-                          points="0,170 100,135 200,155 300,90 400,115 500,140 600,105 700,45 700,220 0,220"
-                          fill="currentColor"
-                          opacity="0.08"
-                        />
+                        {history.length > 1 &&
+                          (() => {
+                            const delays = history.map(
+                              (item) => Number(item.delayMinutes) || 0,
+                            );
+
+                            const maxDelay = Math.max(...delays, 1);
+                            const minDelay = Math.min(...delays, 0);
+                            const range = Math.max(maxDelay - minDelay, 1);
+
+                            const points = delays
+                              .map((delay, index) => {
+                                const x = (index / (delays.length - 1)) * 700;
+
+                                const y =
+                                  190 - ((delay - minDelay) / range) * 160;
+
+                                return `${x},${y}`;
+                              })
+                              .join(" ");
+
+                            return (
+                              <>
+                                <polyline
+                                  points={points}
+                                  fill="none"
+                                  stroke="currentColor"
+                                  strokeWidth="4"
+                                />
+
+                                <polygon
+                                  points={`${points} 700,220 0,220`}
+                                  fill="currentColor"
+                                  opacity="0.08"
+                                />
+                              </>
+                            );
+                          })()}
                       </svg>
                     </div>
                   </div>
