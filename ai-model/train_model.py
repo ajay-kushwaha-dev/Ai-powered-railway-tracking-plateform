@@ -1,4 +1,5 @@
 import pandas as pd
+import joblib
 
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
@@ -151,6 +152,10 @@ model = RandomForestRegressor(
 # ==========================================
 
 model.fit(X_train, y_train)
+
+joblib.dump(model, "railway_delay_model.pkl")
+
+print("AI model saved successfully.")
 
 
 # ==========================================
