@@ -15,10 +15,10 @@ model = joblib.load(MODEL_FILE)
 
 
 def predict_delay(
-            train_number,
-                delay_minutes,
-                    delay_lag1,
-                        delay_lag2,
+    train_number,
+    delay_minutes,
+    delay_lag1,
+    delay_lag2,
                             delay_lag3,
                                 delay_change,
                                     delay_acceleration,
@@ -50,13 +50,13 @@ def predict_delay(
 
 
 if __name__ == "__main__":
-                                                                                                                                                                                                                                                                                                if len(sys.argv) != 12:
-                                                                                                                                                                                                                                                                                                    print(
-                                                                                                                                                                                                                                                                                                                    "Usage: python3 predict.py "
-                                                                                                                                                                                                                                                                                                                                "<trainNumber> <delayMinutes> <delay_lag1> <delay_lag2> <delay_lag3> "
-                                                                                                                                                                                                                                                                                                                                            "<delayChange> <delayAcceleration> <rollingDelay> <rollingStd> <hour> <minute>"
-                                                                                                                                                                                                                                                                                                                                                    )
-                                                                                                                                                                                                                                                                                                    sys.exit(1)
+    if len(sys.argv) != 12:
+        print(
+            "Usage: python3 predict.py "
+            "<trainNumber> <delayMinutes> <delay_lag1> <delay_lag2> <delay_lag3> "
+            "<delayChange> <delayAcceleration> <rollingDelay> <rollingStd> <hour> <minute>"
+                                                        )
+        sys.exit(1)
 
     try:
         prediction = predict_delay(*sys.argv[1:])
