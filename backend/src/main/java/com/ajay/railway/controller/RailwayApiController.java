@@ -6,6 +6,9 @@ import org.springframework.web.bind.annotation.*;
 import com.ajay.railway.dto.TrainLiveData;
 import com.ajay.railway.entity.TrainRecord;
 import com.ajay.railway.service.TrainRecordService;
+import com.ajay.railway.service.AiPredictionService;
+import java.util.Map;
+import java.util.HashMap;
 
 @RestController
 @RequestMapping("/api/railway")
@@ -13,46 +16,95 @@ public class RailwayApiController {
     private final TrainRecordService trainRecordService;
 
     private final RailwayApiService railwayApiService;
-    public RailwayApiController(
-                RailwayApiService railwayApiService,
-                        TrainRecordService trainRecordService) {
 
-                            this.railwayApiService = railwayApiService;
-                                this.trainRecordService = trainRecordService;
-                                }
-                            
-   
+    private final AiPredictionService aiPredictionService;
+
+    public RailwayApiController(
+            RailwayApiService railwayApiService,
+            TrainRecordService trainRecordService,
+            AiPredictionService aiPredictionService) {
+
+        this.railwayApiService = railwayApiService;
+        this.trainRecordService = trainRecordService;
+        this.aiPredictionService = aiPredictionService;
+    }
 
     @GetMapping("/train/{trainNumber}/live")
     public LiveTrainResponse getLiveTrainStatus(
-        @PathVariable String trainNumber) {
+            @PathVariable String trainNumber) {
 
-       return railwayApiService.getTrainLiveStatus(trainNumber);
+        return railwayApiService.getTrainLiveStatus(trainNumber);
     }
+
     @GetMapping("/train/{trainNumber}/clean")
     public TrainLiveData getCleanTrainData(
             @PathVariable String trainNumber) {
-            
+
         return railwayApiService.getCleanTrainData(trainNumber);
     }
+
     @PostMapping("/train/{trainNumber}/save")
     public TrainRecord saveTrainData(
             @PathVariable String trainNumber) {
 
-                TrainLiveData data =
-                            railwayApiService.getCleanTrainData(trainNumber);
+        TrainLiveData data = railwayApiService.getCleanTrainData(trainNumber);
 
-                                return trainRecordService.saveTrainData(data);
-                                }
+        return trainRecordService.saveTrainData(data);
+    }
+
     @GetMapping("/train/{trainNumber}/history")
     public java.util.List<TrainRecord> getTrainHistory(
             @PathVariable String trainNumber) {
 
-                return trainRecordService.getTrainHistory(trainNumber);
-                }
+        return trainRecordService.getTrainHistory(trainNumber);
+    }
+
     @GetMapping("/dataset")
     public java.util.List<TrainRecord> getDataset() {
 
         return trainRecordService.getAllTrainData();
+    }
+
+    @GetMapping("/train/{trainNumber}/prediction")
+    public Map<String, Object> getPrediction(@PathVariable String trainNumber) {
+        try {
+            TrainLiveData data = railwayApiService.getCleanTrainData(trainNumber);
+
+            if (data == null) {
+                Map<String, Object> error = new HashMap<>();
+                error.put("error", "No data found for train: " + trainNumber);
+                return error;
+            }
+
+            double currentDelay = data.getDelayMinutes();
+
+            double prediction = aiPredictionService.predictDelay(
+                    trainNumber,
+                    currentDelay,
+                    currentDelay,
+                    currentDelay,
+                    currentDelay,
+                    0,
+                    0,
+                    currentDelay,
+                    0,
+                    java.time.LocalDateTime.now().getHour(),
+                    java.time.LocalDateTime.now().getMinute());
+
+            Map<String, Object> result = new HashMap<>();
+            result.put("trainNumber", trainNumber);
+            result.put("currentDelay", currentDelay);
+            result.put("predictedDelay15Min", prediction);
+
+            return result;
+
+        } catch (Exception e) {
+            e.printStackTrace(); // Console terminal me poora reason print karega
+            Map<String, Object> error = new HashMap<>();
+            error.put("error", e.getMessage());
+            error.put("exceptionType", e.getClass().getName());
+            return error;
         }
+
+    }
 }
