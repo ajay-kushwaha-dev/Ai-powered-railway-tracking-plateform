@@ -27,6 +27,7 @@ function App() {
   const [mapLocation, setMapLocation] = useState(null);
   const [nextLocation, setNextLocation] = useState(null);
   const [history, setHistory] = useState([]);
+  const [prediction, setPrediction] = useState(null);
 
   const searchTrain = async () => {
     if (!trainNumber.trim()) {
@@ -51,6 +52,23 @@ function App() {
       const data = await response.json();
       setTrain(data);
 
+      // Get AI prediction
+      try {
+        const predictionResponse = await fetch(
+          `/api/railway/train/${trainNumber.trim()}/prediction`
+        );
+      
+        if (predictionResponse.ok) {
+          const predictionData = await predictionResponse.json();
+          setPrediction(predictionData);
+        } else {
+          setPrediction(null);
+        }
+      }catch (predictionError) {
+        console.error("AI prediction error:", predictionError);
+        setPrediction(null);
+      }
+
       const historyResponse = await fetch(
         `/api/railway/train/${trainNumber.trim()}/history`,
       );
@@ -73,6 +91,31 @@ function App() {
       setLoading(false);
     }
   };
+
+  const getPrediction = async () => {
+      try {
+        const response = await fetch(
+          `/api/railway/train/${trainNumber.trim()}/prediction`
+        );
+
+        if (!response.ok) {
+          throw new Error("Prediction failed");
+        }
+
+        const data = await response.json();
+
+        return data;
+      } catch (error) {
+
+        console.error("AI prediction error:", error);
+        return null;
+      }
+  };
+              
+                
+            
+      
+  
 
   const getCoordinates = async (station) => {
     if (!station) return null;
@@ -522,11 +565,14 @@ function App() {
 
                   <div className="ai-content">
                     <span className="prediction-label">Predicted Delay</span>
-                    <div className="prediction-value">Coming Soon</div>
+                    <div className="prediction-value">
+                       {prediction
+                           ? `${prediction.predictedDelay15Min} min`
+                               : "Unavailable"}
+                    </div>
 
                     <p>
-                      AI prediction will use the trained machine learning model
-                      to estimate future train delay.
+                      AI model predicts the train delay for the next 15 minutes.
                     </p>
 
                     <div className="prediction-bar">
