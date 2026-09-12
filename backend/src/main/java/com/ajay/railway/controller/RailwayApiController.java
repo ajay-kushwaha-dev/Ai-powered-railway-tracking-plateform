@@ -66,32 +66,28 @@ public class RailwayApiController {
     }
 
     @GetMapping("/train/{trainNumber}/prediction")
-    public Map<String, Object> getPrediction(@PathVariable String trainNumber) {
+    public Map<String, Object> getPrediction(
+            @PathVariable String trainNumber) {
+
         try {
             TrainLiveData data = railwayApiService.getCleanTrainData(trainNumber);
 
             if (data == null) {
                 Map<String, Object> error = new HashMap<>();
-                error.put("error", "No data found for train: " + trainNumber);
+                error.put(
+                        "error",
+                        "No data found for train: " + trainNumber);
                 return error;
             }
 
             double currentDelay = data.getDelayMinutes();
 
-            double prediction = aiPredictionService.predictDelay(
-                    trainNumber,
-                    currentDelay,
-                    currentDelay,
-                    currentDelay,
-                    currentDelay,
-                    0,
-                    0,
-                    currentDelay,
-                    0,
-                    java.time.LocalDateTime.now().getHour(),
-                    java.time.LocalDateTime.now().getMinute());
+            // AI features are now calculated automatically
+            // from train history inside AiPredictionService
+            double prediction = aiPredictionService.predictDelay(trainNumber);
 
             Map<String, Object> result = new HashMap<>();
+
             result.put("trainNumber", trainNumber);
             result.put("currentDelay", currentDelay);
             result.put("predictedDelay15Min", prediction);
@@ -99,12 +95,17 @@ public class RailwayApiController {
             return result;
 
         } catch (Exception e) {
-            e.printStackTrace(); // Console terminal me poora reason print karega
+
+            e.printStackTrace();
+
             Map<String, Object> error = new HashMap<>();
+
             error.put("error", e.getMessage());
-            error.put("exceptionType", e.getClass().getName());
+            error.put(
+                    "exceptionType",
+                    e.getClass().getName());
+
             return error;
         }
-
     }
 }

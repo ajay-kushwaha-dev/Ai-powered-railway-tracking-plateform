@@ -55,16 +55,16 @@ function App() {
       // Get AI prediction
       try {
         const predictionResponse = await fetch(
-          `/api/railway/train/${trainNumber.trim()}/prediction`
+          `/api/railway/train/${trainNumber.trim()}/prediction`,
         );
-      
+
         if (predictionResponse.ok) {
           const predictionData = await predictionResponse.json();
           setPrediction(predictionData);
         } else {
           setPrediction(null);
         }
-      }catch (predictionError) {
+      } catch (predictionError) {
         console.error("AI prediction error:", predictionError);
         setPrediction(null);
       }
@@ -93,29 +93,23 @@ function App() {
   };
 
   const getPrediction = async () => {
-      try {
-        const response = await fetch(
-          `/api/railway/train/${trainNumber.trim()}/prediction`
-        );
+    try {
+      const response = await fetch(
+        `/api/railway/train/${trainNumber.trim()}/prediction`,
+      );
 
-        if (!response.ok) {
-          throw new Error("Prediction failed");
-        }
-
-        const data = await response.json();
-
-        return data;
-      } catch (error) {
-
-        console.error("AI prediction error:", error);
-        return null;
+      if (!response.ok) {
+        throw new Error("Prediction failed");
       }
+
+      const data = await response.json();
+
+      return data;
+    } catch (error) {
+      console.error("AI prediction error:", error);
+      return null;
+    }
   };
-              
-                
-            
-      
-  
 
   const getCoordinates = async (station) => {
     if (!station) return null;
@@ -173,10 +167,20 @@ function App() {
             Live Tracking
           </div>
 
-          <div className="nav-item">
+          <button
+            className="nav-item"
+            onClick={() => {
+              if (trainNumber.trim()) {
+                // History section par scroll
+                document
+                  .getElementById("history-section")
+                  ?.scrollIntoView({ behavior: "smooth" });
+              }
+            }}
+          >
             <span>▤</span>
             Train History
-          </div>
+          </button>
 
           <div className="nav-item">
             <span>◈</span>
@@ -502,27 +506,23 @@ function App() {
                     <div className="chart-area">
                       <div className="chart-grid"></div>
 
-                      <svg
-                        viewBox="0 0 700 220"
-                        preserveAspectRatio="none"
-                        className="chart-svg"
-                      >
-                        {history.length > 1 &&
-                          (() => {
-                            const delays = history.map(
-                              (item) => Number(item.delayMinutes) || 0,
-                            );
+                      {history.length > 1 && (
+                        <svg
+                          viewBox="0 0 700 220"
+                          preserveAspectRatio="none"
+                          className="chart-svg"
+                        >
+                          {(() => {
+                            const delays = history
+                              .slice(-20)
+                              .map((item) => Number(item.delayMinutes) || 0);
 
                             const maxDelay = Math.max(...delays, 1);
-                            const minDelay = Math.min(...delays, 0);
-                            const range = Math.max(maxDelay - minDelay, 1);
 
                             const points = delays
                               .map((delay, index) => {
                                 const x = (index / (delays.length - 1)) * 700;
-
-                                const y =
-                                  190 - ((delay - minDelay) / range) * 160;
+                                const y = 190 - (delay / maxDelay) * 160;
 
                                 return `${x},${y}`;
                               })
@@ -545,15 +545,58 @@ function App() {
                               </>
                             );
                           })()}
-                      </svg>
+                        </svg>
+                      )}
+
+                      {history.length === 0 && (
+                        <div className="no-history">
+                          No delay history available
+                        </div>
+                      )}
                     </div>
                   </div>
 
                   <div className="chart-labels">
-                    <span>Recent</span>
-                    <span>Updates</span>
+                    <span>Older</span>
+                    <span>Recent Updates</span>
                     <span>Live</span>
                   </div>
+                </div>
+
+                <div className="history-table-wrapper">
+                  <table className="history-table">
+                    <thead>
+                      <tr>
+                        <th>Station</th>
+                        <th>Next Station</th>
+                        <th>Delay</th>
+                        <th>Speed</th>
+                        <th>Status</th>
+                        <th>Recorded At</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      {history.slice(0, 20).map((record) => (
+                        <tr key={record.id}>
+                          <td>{record.currentStation || "N/A"}</td>
+                          <td>{record.nextStation || "N/A"}</td>
+                          <td>{record.delayMinutes} min</td>
+                          <td>{record.speedKmph} km/h</td>
+                          <td>{record.status || "N/A"}</td>
+                          <td>
+                            {record.recordedAt
+                              ? new Date(record.recordedAt).toLocaleString()
+                              : "N/A"}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+
+                  {history.length === 0 && (
+                    <p className="no-history">No history available.</p>
+                  )}
                 </div>
 
                 {/* AI */}
@@ -566,9 +609,9 @@ function App() {
                   <div className="ai-content">
                     <span className="prediction-label">Predicted Delay</span>
                     <div className="prediction-value">
-                       {prediction
-                           ? `${prediction.predictedDelay15Min} min`
-                               : "Unavailable"}
+                      {prediction
+                        ? `${prediction.predictedDelay15Min} min`
+                        : "Unavailable"}
                     </div>
 
                     <p>
