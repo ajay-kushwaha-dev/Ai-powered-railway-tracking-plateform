@@ -9,6 +9,9 @@ public class TrainLiveData {
     private String nextStation;
     private int delayMinutes;
     private double speedKmph;
+    private Double latitude;
+    private Double longitude;
+    private Double bearing;
 
     public String getTrainNumber() {
         return trainNumber;
@@ -64,5 +67,29 @@ public class TrainLiveData {
 
     public void setSpeedKmph(double speedKmph) {
         this.speedKmph = speedKmph;
+    }
+
+    public Double getLatitude() {
+        return latitude;
+    }
+
+    public void setLatitude(Double latitude) {
+        this.latitude = latitude;
+    }
+
+    public Double getLongitude() {
+        return longitude;
+    }
+
+    public void setLongitude(Double longitude) {
+        this.longitude = longitude;
+    }
+
+    public Double getBearing() {
+        return bearing;
+    }
+
+    public void setBearing(Double bearing) {
+        this.bearing = bearing;
     }
 }

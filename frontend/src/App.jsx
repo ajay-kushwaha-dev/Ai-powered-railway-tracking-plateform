@@ -28,6 +28,8 @@ function App() {
   const [nextLocation, setNextLocation] = useState(null);
   const [history, setHistory] = useState([]);
   const [prediction, setPrediction] = useState(null);
+  const [alert, setAlert] = useState(null);
+  const [activeSection, setActiveSection] = useState("dashboard");
 
   const searchTrain = async () => {
     if (!trainNumber.trim()) {
@@ -61,8 +63,29 @@ function App() {
         if (predictionResponse.ok) {
           const predictionData = await predictionResponse.json();
           setPrediction(predictionData);
+
+          const currentDelay = Number(data.delayMinutes) || 0;
+          const predictedDelay =
+            Number(predictionData.predictedDelay15Min) || 0;
+
+          if (currentDelay >= 60) {
+            setAlert({
+              type: "danger",
+              title: "High Delay Alert",
+              message: `Train ${data.trainNumber} is currently delayed by ${currentDelay} minutes.`,
+            });
+          } else if (predictedDelay > currentDelay + 10) {
+            setAlert({
+              type: "warning",
+              title: "AI Delay Alert",
+              message: `AI predicts the delay may increase to ${predictedDelay} minutes in the next 15 minutes.`,
+            });
+          } else {
+            setAlert(null);
+          }
         } else {
           setPrediction(null);
+          setAlert(null);
         }
       } catch (predictionError) {
         console.error("AI prediction error:", predictionError);
@@ -157,32 +180,53 @@ function App() {
         </div>
 
         <nav className="sidebar-nav">
-          <div className="nav-item active">
+          <div
+            className={`nav-item ${activeSection === "dashboard" ? "active" : ""}`}
+            onClick={() => {
+              setActiveSection("dashboard");
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+          >
             <span>⌂</span>
             Dashboard
           </div>
 
-          <div className="nav-item">
+          <div
+            className="nav-item"
+            onClick={() => {
+              setActiveSection("live");
+
+              document
+                .getElementById("live-section")
+                ?.scrollIntoView({ behavior: "smooth" });
+            }}
+          >
             <span>◉</span>
             Live Tracking
           </div>
 
-          <button
+          <div
             className="nav-item"
             onClick={() => {
-              if (trainNumber.trim()) {
-                // History section par scroll
-                document
-                  .getElementById("history-section")
-                  ?.scrollIntoView({ behavior: "smooth" });
-              }
+              setActiveSection("history");
+              document
+                .getElementById("history-section")
+                ?.scrollIntoView({ behavior: "smooth" });
             }}
           >
             <span>▤</span>
             Train History
-          </button>
+          </div>
 
-          <div className="nav-item">
+          <div
+            className="nav-item"
+            onClick={() => {
+              setActiveSection("ai");
+              document
+                .getElementById("ai-section")
+                ?.scrollIntoView({ behavior: "smooth" });
+            }}
+          >
             <span>◈</span>
             AI Prediction
           </div>
@@ -192,7 +236,15 @@ function App() {
             Stations
           </div>
 
-          <div className="nav-item">
+          <div
+            className="nav-item"
+            onClick={() => {
+              setActiveSection("alerts");
+              document
+                .getElementById("alerts-section")
+                ?.scrollIntoView({ behavior: "smooth" });
+            }}
+          >
             <span>♧</span>
             Alerts
           </div>
@@ -346,14 +398,14 @@ function App() {
                   <div className="stat-info">
                     <span>Last Updated</span>
                     <strong>Live</strong>
-                    <small>Updated just now</small>
+                    <small>Auto-updating every 60 seconds</small>
                   </div>
                 </div>
               </section>
               {/* MAIN DASHBOARD GRID */}
               <section className="dashboard-grid">
                 {/* LIVE STATUS */}
-                <div className="panel live-panel">
+                <div className="panel live-panel" id="live-section">
                   <div className="panel-header">
                     <h2>
                       <i className="live-dot"></i>
@@ -367,7 +419,7 @@ function App() {
                       <div className="timeline-content">
                         <div className="timeline-top">
                           <span>Current Station</span>
-                          <b>Arrived</b>
+                          <b className="current-badge">Current</b>
                         </div>
 
                         <h3>{train.currentStation || "Not Available"}</h3>
@@ -485,7 +537,8 @@ function App() {
               </section>
 
               {/* BOTTOM */}
-              <section className="bottom-grid">
+              <section className="bottom-grid"
+                id="history-section">
                 {/* HISTORY */}
                 <div className="panel history-panel">
                   <div className="panel-header">
@@ -600,7 +653,7 @@ function App() {
                 </div>
 
                 {/* AI */}
-                <div className="panel ai-panel">
+                <div className="panel ai-panel" id="ai-section">
                   <div className="panel-header">
                     <h2>🤖 AI Delay Prediction</h2>
                     <span className="ai-tag">AI</span>
@@ -634,19 +687,58 @@ function App() {
                   </div>
                 </div>
               </section>
+              <section className="panel alerts-panel" id="alerts-section">
+                <div className="panel-header">
+                  <h2>🔔 Alerts</h2>
+                  <span className="ai-tag">
+                    {alert ? "1 Active" : "No Alerts"}
+                  </span>
+                </div>
+
+                {alert ? (
+                  <div className={`alert-item ${alert.type}`}>
+                    <div className="alert-item-icon">
+                      {alert.type === "danger" ? "⚠️" : "🤖"}
+                    </div>
+
+                    <div className="alert-item-content">
+                      <strong>{alert.title}</strong>
+                      <p>{alert.message}</p>
+                      <small>Detected just now</small>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="no-alerts">
+                    <span>✓</span>
+                    <p>No active alerts for this train.</p>
+                  </div>
+                )}
+              </section>
             </>
           )}
 
           {/* EMPTY STATE */}
-          {!train && !loading && !error && (
-            <div className="welcome">
-              <div className="welcome-icon">🚆</div>
-              <h2>Track Your Train</h2>
-              <p>
-                Enter a train number above to see live location, delay, speed
-                and route information.
-              </p>
-            </div>
+          {!train && !loading && !error && alert && (
+            <>
+              <div className={`train-alert ${alert.type}`}>
+                <div className="alert-icon">
+                  {alert.type === "danger" ? "⚠️" : "🤖"}
+                </div>
+                <div>
+                  <strong>{alert.title}</strong>
+                  <p>{alert.message}</p>
+                </div>
+              </div>
+
+              <div className="welcome">
+                <div className="welcome-icon">🚆</div>
+                <h2>Track Your Train</h2>
+                <p>
+                  Enter a train number above to see live location, delay,
+                  and route information.
+                </p>
+              </div>
+            </>
           )}
         </div>
       </main>
