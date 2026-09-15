@@ -108,4 +108,11 @@ public class RailwayApiController {
             return error;
         }
     }
+
+    @GetMapping("/train/{trainNumber}/route")
+    public java.util.List<com.ajay.railway.dto.RouteStop> getTrainRoute(
+            @PathVariable String trainNumber) {
+
+        return railwayApiService.getTrainRoute(trainNumber);
+    }
 }
