@@ -110,9 +110,24 @@ public class RailwayApiController {
     }
 
     @GetMapping("/train/{trainNumber}/route")
-    public java.util.List<com.ajay.railway.dto.RouteStop> getTrainRoute(
+    public org.springframework.http.ResponseEntity<?> getTrainRoute(
             @PathVariable String trainNumber) {
-
-        return railwayApiService.getTrainRoute(trainNumber);
+        try {
+            return org.springframework.http.ResponseEntity.ok(
+                    railwayApiService.getTrainRoute(trainNumber));
+        } catch (RuntimeException e) {
+            if (e.getMessage() != null && e.getMessage().contains("rate limit")) {
+                return org.springframework.http.ResponseEntity
+                        .status(429)
+                        .body(Map.of(
+                                "status", 429,
+                                "error", "Too Many Requests",
+                                "message", "RailRadar rate limit reached. Please try after some time."));
+            }
+            return org.springframework.http.ResponseEntity
+                    .status(500)
+                    .body(Map.of("error", e.getMessage()));
+        }
     }
+
 }

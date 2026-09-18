@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import "./App.css";
+import "leaflet/dist/leaflet.css";
 import {
   MapContainer,
   TileLayer,
@@ -103,8 +104,14 @@ function App() {
         setHistory([]);
       }
 
+      console.log("CURRENT STATION:", data.currentStation);
+      console.log("NEXT STATION:", data.nextStation);
+
       const currentCoords = await getCoordinates(data.currentStation);
       const nextCoords = await getCoordinates(data.nextStation);
+
+      console.log("CURRENT COORDINATES:", currentCoords);
+      console.log("NEXT COORDINATES:", nextCoords);
 
       setMapLocation(currentCoords);
       setNextLocation(nextCoords);
@@ -485,8 +492,8 @@ function App() {
                         className="leaflet-map"
                       >
                         <TileLayer
-                          attribution="&copy; OpenStreetMap contributors"
-                          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                          url="https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png"
                         />
 
                         <Marker position={[mapLocation.lat, mapLocation.lon]}>
@@ -537,8 +544,7 @@ function App() {
               </section>
 
               {/* BOTTOM */}
-              <section className="bottom-grid"
-                id="history-section">
+              <section className="bottom-grid" id="history-section">
                 {/* HISTORY */}
                 <div className="panel history-panel">
                   <div className="panel-header">
@@ -734,8 +740,8 @@ function App() {
                 <div className="welcome-icon">🚆</div>
                 <h2>Track Your Train</h2>
                 <p>
-                  Enter a train number above to see live location, delay,
-                  and route information.
+                  Enter a train number above to see live location, delay, and
+                  route information.
                 </p>
               </div>
             </>
