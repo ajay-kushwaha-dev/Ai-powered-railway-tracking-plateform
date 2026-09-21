@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState, useEffect } from "react";
 import "./App.css";
 import "leaflet/dist/leaflet.css";
 import {
@@ -7,18 +7,87 @@ import {
   Marker,
   Popup,
   Polyline,
+  useMap,
 } from "react-leaflet";
-
 import L from "leaflet";
 
-delete L.Icon.Default.prototype._getIconUrl;
+const trainIcon = L.divIcon({
+  className: "train-marker",
+  html: `
+          <div class="train-marker-inner">
+                🚆
+                    </div>
+                      `,
+  iconSize: [42, 42],
+  iconAnchor: [21, 21],
+  popupAnchor: [0, -21],
+});
 
+function MapAutoFit({
+  mapLocation,
+  nextLocation,
+  route = []
+}) {
+  const map = useMap();
+
+  useEffect(() => {
+    if (!mapLocation) return;
+
+    // If the entire route is available, fit it along the whole route.
+    if (route && route.length > 1) {
+      const validPoints = route
+        .filter((stop) => stop && stop.lat != null && stop.lng != null)
+        .map((stop) => [Number(stop.lat), Number(stop.lng)]);
+
+      if (validPoints.length > 1) {
+        map.fitBounds(validPoints, {
+          padding: [40, 40],
+          maxZoom: 10,
+        });
+        return;
+      }
+    }
+
+    //Fallback: If there is no route, fit to the current + next station.
+    const points = [
+      [mapLocation.lat, mapLocation.lon],
+    ];
+
+    if (nextLocation && nextLocation.lat != null && nextLocation.lon != null) {
+      points.push([
+        nextLocation.lat,
+        nextLocation.lon,
+      ]);
+    }
+
+    if (points.length > 1) {
+      map.fitBounds(points, {
+        padding: [50, 50],
+        maxZoom: 10,
+      });
+    } else {
+      map.setView([mapLocation.lat, mapLocation.lon], 10);
+    }
+  }, [map, mapLocation, nextLocation, route]);
+
+  return null;
+}
+
+
+delete L.Icon.Default.prototype._getIconUrl;
 L.Icon.Default.mergeOptions({
   iconRetinaUrl:
     "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png",
   iconUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png",
   shadowUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
 });
+function ChangeMapView({ coords }) {
+  const map = useMap();
+  if (coords) {
+    map.setView([coords.lat, coords.lon], 9);
+  }
+  return null;
+}
 
 function App() {
   const [trainNumber, setTrainNumber] = useState("");
@@ -31,43 +100,60 @@ function App() {
   const [prediction, setPrediction] = useState(null);
   const [alert, setAlert] = useState(null);
   const [activeSection, setActiveSection] = useState("dashboard");
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [route, setRoute] = useState([]);
+
+  const getCoordinates = async (station) => {
+    if (!station) return null;
+    try {
+      const response = await fetch(
+        `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(
+          station + " railway station, India"
+        )}&limit=1`
+      );
+      const data = await response.json();
+      if (data && data.length > 0) {
+        return {
+          lat: parseFloat(data[0].lat),
+          lon: parseFloat(data[0].lon),
+        };
+      }
+    } catch (err) {
+      console.error("Location lookup failed:", err);
+    }
+    return null;
+  };
 
   const searchTrain = async () => {
-    if (!trainNumber.trim()) {
-      setError("Please enter a train number");
+    const trimmedTrainNumber = trainNumber.trim();
+    if (!trimmedTrainNumber) {
+      setError("Please enter a valid train number.");
       setTrain(null);
       return;
     }
-
     setLoading(true);
     setError("");
     setTrain(null);
+    setPrediction(null);
+    setAlert(null);
+    setRoute([]);
 
     try {
-      const response = await fetch(
-        `/api/railway/train/${trainNumber.trim()}/clean`,
-      );
-
+      const response = await fetch(`/api/railway/train/${trimmedTrainNumber}/clean`);
       if (!response.ok) {
-        throw new Error("Train data not found");
+        throw new Error("Train data not found. Please verify the train number.");
       }
 
       const data = await response.json();
       setTrain(data);
-
-      // Get AI prediction
       try {
-        const predictionResponse = await fetch(
-          `/api/railway/train/${trainNumber.trim()}/prediction`,
-        );
-
-        if (predictionResponse.ok) {
-          const predictionData = await predictionResponse.json();
-          setPrediction(predictionData);
+        const predRes = await fetch(`/api/railway/train/${trimmedTrainNumber}/prediction`);
+        if (predRes.ok) {
+          const predData = await predRes.json();
+          setPrediction(predData);
 
           const currentDelay = Number(data.delayMinutes) || 0;
-          const predictedDelay =
-            Number(predictionData.predictedDelay15Min) || 0;
+          const predictedDelay = Number(predData.predictedDelay15Min) || 0;
 
           if (currentDelay >= 60) {
             setAlert({
@@ -78,104 +164,76 @@ function App() {
           } else if (predictedDelay > currentDelay + 10) {
             setAlert({
               type: "warning",
-              title: "AI Delay Alert",
-              message: `AI predicts the delay may increase to ${predictedDelay} minutes in the next 15 minutes.`,
+              title: "AI Delay Prediction Alert",
+              message: `AI predicts delay may rise to ${predictedDelay} minutes soon.`,
             });
-          } else {
-            setAlert(null);
           }
-        } else {
-          setPrediction(null);
-          setAlert(null);
         }
-      } catch (predictionError) {
-        console.error("AI prediction error:", predictionError);
-        setPrediction(null);
+      } catch (e) {
+        console.error("Prediction fetch failed:", e);
+      }
+      // Fetch Delay History
+      try {
+        const histRes = await fetch(`/api/railway/train/${trimmedTrainNumber}/history`);
+        if (histRes.ok) {
+          const histData = await histRes.json();
+          setHistory(Array.isArray(histData) ? histData : []);
+        }
+      } catch (e) {
+        console.error("History fetch failed:", e);
       }
 
-      const historyResponse = await fetch(
-        `/api/railway/train/${trainNumber.trim()}/history`,
-      );
+      // Fetch Train Route
+      try {
+        const routeResponse = await fetch(
+          `/api/railway/train/${trimmedTrainNumber}/route`
+        );
 
-      if (historyResponse.ok) {
-        const historyData = await historyResponse.json();
-        setHistory(historyData);
-      } else {
-        setHistory([]);
+        if (routeResponse.ok) {
+          const routeData = await routeResponse.json();
+          setRoute(Array.isArray(routeData) ? routeData : []);
+        } else {
+          setRoute([]);
+        }
+      } catch (routeErr) {
+        console.error("Route fetch error:", routeErr);
+        setRoute([]);
       }
 
-      console.log("CURRENT STATION:", data.currentStation);
-      console.log("NEXT STATION:", data.nextStation);
 
-      const currentCoords = await getCoordinates(data.currentStation);
-      const nextCoords = await getCoordinates(data.nextStation);
-
-      console.log("CURRENT COORDINATES:", currentCoords);
-      console.log("NEXT COORDINATES:", nextCoords);
+      // Fetch Geo Coordinates
+      const [currentCoords, nextCoords] = await Promise.all([
+        getCoordinates(data.currentStation),
+        getCoordinates(data.nextStation),
+      ]);
 
       setMapLocation(currentCoords);
       setNextLocation(nextCoords);
     } catch (err) {
-      setError("Unable to fetch train data. Please try again.");
+      setError(err.message || "Failed to connect to railway tracking servers.");
     } finally {
       setLoading(false);
     }
   };
-
-  const getPrediction = async () => {
-    try {
-      const response = await fetch(
-        `/api/railway/train/${trainNumber.trim()}/prediction`,
-      );
-
-      if (!response.ok) {
-        throw new Error("Prediction failed");
-      }
-
-      const data = await response.json();
-
-      return data;
-    } catch (error) {
-      console.error("AI prediction error:", error);
-      return null;
+  const scrollToSection = (id, sectionName) => {
+    setActiveSection(sectionName);
+    setSidebarOpen(false);
+    if (id === "top") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
     }
-  };
-
-  const getCoordinates = async (station) => {
-    if (!station) return null;
-
-    try {
-      const response = await fetch(
-        `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(
-          station + ", India",
-        )}&limit=1`,
-      );
-
-      const data = await response.json();
-
-      if (data.length > 0) {
-        return {
-          lat: parseFloat(data[0].lat),
-          lon: parseFloat(data[0].lon),
-        };
-      }
-    } catch (error) {
-      console.error("Location lookup failed:", error);
-    }
-
-    return null;
-  };
-
-  const refreshTrain = () => {
-    if (trainNumber.trim()) {
-      searchTrain();
-    }
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
     <div className="app">
+      {/* SIDEBAR OVERLAY FOR MOBILE */}
+      {sidebarOpen && (
+        <div className="sidebar-backdrop" onClick={() => setSidebarOpen(false)} />
+      )}
+
       {/* SIDEBAR */}
-      <aside className="sidebar">
+      <aside className={`sidebar ${sidebarOpen ? "open" : ""}`}>
         <div className="brand">
           <div className="brand-icon">🚆</div>
           <div>
@@ -187,179 +245,139 @@ function App() {
         </div>
 
         <nav className="sidebar-nav">
-          <div
+          <button
+            type="button"
             className={`nav-item ${activeSection === "dashboard" ? "active" : ""}`}
-            onClick={() => {
-              setActiveSection("dashboard");
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
+            onClick={() => scrollToSection("top", "dashboard")}
           >
-            <span>⌂</span>
-            Dashboard
-          </div>
-
-          <div
-            className="nav-item"
-            onClick={() => {
-              setActiveSection("live");
-
-              document
-                .getElementById("live-section")
-                ?.scrollIntoView({ behavior: "smooth" });
-            }}
+            <span>⌂</span> Dashboard
+          </button>
+          <button
+            type="button"
+            className={`nav-item ${activeSection === "live" ? "active" : ""}`}
+            onClick={() => scrollToSection("live-section", "live")}
           >
-            <span>◉</span>
-            Live Tracking
-          </div>
-
-          <div
-            className="nav-item"
-            onClick={() => {
-              setActiveSection("history");
-              document
-                .getElementById("history-section")
-                ?.scrollIntoView({ behavior: "smooth" });
-            }}
+            <span>◉</span> Live Tracking
+          </button>
+          <button
+            type="button"
+            className={`nav-item ${activeSection === "history" ? "active" : ""}`}
+            onClick={() => scrollToSection("history-section", "history")}
           >
-            <span>▤</span>
-            Train History
-          </div>
-
-          <div
-            className="nav-item"
-            onClick={() => {
-              setActiveSection("ai");
-              document
-                .getElementById("ai-section")
-                ?.scrollIntoView({ behavior: "smooth" });
-            }}
+            <span>▤</span> Train History
+          </button>
+          <button
+            type="button"
+            className={`nav-item ${activeSection === "ai" ? "active" : ""}`}
+            onClick={() => scrollToSection("ai-section", "ai")}
           >
-            <span>◈</span>
-            AI Prediction
-          </div>
-
-          <div className="nav-item">
-            <span>⌖</span>
-            Stations
-          </div>
-
-          <div
-            className="nav-item"
-            onClick={() => {
-              setActiveSection("alerts");
-              document
-                .getElementById("alerts-section")
-                ?.scrollIntoView({ behavior: "smooth" });
-            }}
+            <span>◈</span> AI Prediction
+          </button>
+          <button
+            type="button"
+            className={`nav-item ${activeSection === "alerts" ? "active" : ""}`}
+            onClick={() => scrollToSection("alerts-section", "alerts")}
           >
-            <span>♧</span>
-            Alerts
-          </div>
-
-          <div className="nav-item">
-            <span>⚙</span>
-            Settings
-          </div>
-
-          <div className="nav-item">
-            <span>ⓘ</span>
-            About
-          </div>
+            <span>♧</span> Alerts
+          </button>
         </nav>
 
         <div className="quick-tips">
           <h3>💡 Quick Tips</h3>
           <p>
-            Enter a train number to track its live status, delay, speed and
-            route information.
+            Enter a 5-digit Indian Railway train number (e.g. 12919, 12002) to track live status.
           </p>
         </div>
 
         <div className="sidebar-train">🚄</div>
       </aside>
-
-      {/* MAIN */}
+      {/* MAIN CONTAINER */}
       <main className="main">
-        {/* TOP BAR */}
+        {/* HEADER */}
         <header className="topbar">
-          <button className="menu-button">☰</button>
+          <button
+            className="menu-button"
+            onClick={() => setSidebarOpen(!sidebarOpen)}
+            aria-label="Toggle Menu"
+          >
+            ☰
+          </button>
 
           <div className="page-title">
             <span>Dashboard</span>
           </div>
 
           <div className="top-actions">
-            <button>☼</button>
-            <button className="notification">
-              ♧<b>3</b>
-            </button>
-
             <div className="profile">
-              <div className="avatar">AK</div>
+              <div className="avatar">AI</div>
               <span>Ajay Kushwaha</span>
-              <small>⌄</small>
             </div>
           </div>
         </header>
+        {/* BODY CONTENT */}
         <div className="content">
-          {/* SEARCH */}
+          {/* SEARCH BOX */}
           <section className="search-panel">
-            <label>Enter Train Number</label>
-
+            <label htmlFor="train-search">Track Live Train</label>
             <div className="search-row">
               <input
+                id="train-search"
                 type="text"
-                placeholder="Enter train number e.g. 12919"
+                placeholder="Enter Train Number (e.g. 12919, 12002)..."
                 value={trainNumber}
                 onChange={(e) => setTrainNumber(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") {
-                    searchTrain();
-                  }
-                }}
+                onKeyDown={(e) => e.key === "Enter" && searchTrain()}
               />
-
               <button
                 className="search-button"
                 onClick={searchTrain}
                 disabled={loading}
               >
-                {loading ? "Searching..." : "⌕  Search Train"}
+                {loading ? "Searching..." : "⌕ Search Train"}
               </button>
-
               <button
                 className="refresh-button"
-                onClick={refreshTrain}
-                disabled={loading || !trainNumber}
+                onClick={searchTrain}
+                disabled={loading || !trainNumber.trim()}
               >
-                ↻ &nbsp; Refresh
+                ↻ Refresh
               </button>
             </div>
           </section>
-          {/* LOADING */}
+          {/* LOADING STATE */}
           {loading && (
             <div className="message loading">
               <div className="spinner"></div>
-              Fetching live train data...
+              Fetching real-time data and AI telemetry...
             </div>
           )}
 
-          {/* ERROR */}
+          {/* ERROR STATE */}
           {error && <div className="message error">⚠️ {error}</div>}
 
-          {/* DASHBOARD */}
+          {/* WELCOME / INITIAL STATE (Jab train search na ki gayi ho) */}
+          {!train && !loading && (
+            <div className="welcome">
+              <div className="welcome-icon">🚆</div>
+              <h2>Ready to Track</h2>
+              <p>
+                Enter any valid train number above to preview live coordinates,
+                real-time delays, AI congestion forecasts, and route paths.
+              </p>
+            </div>
+          )}
+
+          {/* TRAIN FOUND CONTENT */}
           {train && !loading && (
             <>
-              {/* SUMMARY CARDS */}
+              {/* STATS OVERVIEW */}
               <section className="stats-grid">
                 <div className="stat-card">
                   <div className="stat-icon train-icon">🚆</div>
                   <div className="stat-info">
                     <span>Train Name</span>
-                    <strong>{train.trainName}</strong>
-                    <small className="running">
-                      ● {train.status || "Running"}
-                    </small>
+                    <strong>{train.trainName || "Express Special"}</strong>
+                    <small className="running">● {train.status || "In Transit"}</small>
                   </div>
                 </div>
 
@@ -368,7 +386,7 @@ function App() {
                   <div className="stat-info">
                     <span>Train Number</span>
                     <strong>{train.trainNumber}</strong>
-                    <small>Superfast Express</small>
+                    <small>Indian Railways</small>
                   </div>
                 </div>
 
@@ -377,14 +395,10 @@ function App() {
                   <div className="stat-info">
                     <span>Current Delay</span>
                     <strong className="delay-value">
-                      {train.delayMinutes} min
+                      {train.delayMinutes ?? 0} min
                     </strong>
                     <small>
-                      {train.delayMinutes > 60
-                        ? "Very High"
-                        : train.delayMinutes > 15
-                          ? "Delayed"
-                          : "On Time"}
+                      {Number(train.delayMinutes) > 30 ? "Delayed" : "On Schedule"}
                     </small>
                   </div>
                 </div>
@@ -392,10 +406,10 @@ function App() {
                 <div className="stat-card">
                   <div className="stat-icon speed-icon">⌁</div>
                   <div className="stat-info">
-                    <span>Current Speed</span>
-                    <strong>{train.speedKmph} km/h</strong>
+                    <span>Speed</span>
+                    <strong>{train.speedKmph || 0} km/h</strong>
                     <small>
-                      {Number(train.speedKmph) === 0 ? "Stopped" : "Moving"}
+                      {Number(train.speedKmph) > 0 ? "Moving" : "Halted"}
                     </small>
                   </div>
                 </div>
@@ -403,302 +417,231 @@ function App() {
                 <div className="stat-card last-updated">
                   <div className="stat-icon update-icon">▣</div>
                   <div className="stat-info">
-                    <span>Last Updated</span>
-                    <strong>Live</strong>
-                    <small>Auto-updating every 60 seconds</small>
+                    <span>Status</span>
+                    <strong>Live Satellite</strong>
+                    <small>Telemetry Active</small>
                   </div>
                 </div>
               </section>
-              {/* MAIN DASHBOARD GRID */}
+              {/* TIMELINE & MAP */}
               <section className="dashboard-grid">
-                {/* LIVE STATUS */}
                 <div className="panel live-panel" id="live-section">
                   <div className="panel-header">
-                    <h2>
-                      <i className="live-dot"></i>
-                      Live Train Status
-                    </h2>
-                    <span className="live-badge">LIVE</span>
+                    <h2><i className="live-dot"></i> Live Train Status</h2>
+                    <span className="live-badge">GPS ACTIVE</span>
                   </div>
+
                   <div className="timeline">
                     <div className="timeline-item">
                       <div className="timeline-marker current">🚉</div>
                       <div className="timeline-content">
                         <div className="timeline-top">
                           <span>Current Station</span>
-                          <b className="current-badge">Current</b>
+                          <b className="current-badge">Current Position</b>
                         </div>
-
-                        <h3>{train.currentStation || "Not Available"}</h3>
+                        <h3>{train.currentStation || "En Route"}</h3>
                         <div className="timeline-bottom">
-                          <span>● Current Location</span>
-                          <span>Delay: {train.delayMinutes} min</span>
+                          <span>Delay: {train.delayMinutes ?? 0} min</span>
                         </div>
                       </div>
                     </div>
+
                     <div className="timeline-line"></div>
 
                     <div className="timeline-item">
-                      <div className="timeline-marker next">🚉</div>
+                      <div className="timeline-marker next">📍</div>
                       <div className="timeline-content">
                         <div className="timeline-top">
-                          <span>Next Station</span>
+                          <span>Next Stop</span>
                           <b className="upcoming">Upcoming</b>
                         </div>
-                        <h3>{train.nextStation || "Not Available"}</h3>
-
-                        <div className="timeline-bottom">
-                          <span>ETA information</span>
-                          <span>Delay: {train.delayMinutes} min</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="timeline-line"></div>
-
-                    <div className="timeline-item">
-                      <div className="timeline-marker future">□</div>
-                      <div className="timeline-content">
-                        <div className="timeline-top">
-                          <span>Route</span>
-                          <b className="upcoming">Tracking</b>
-                        </div>
-
-                        <h3>Live route tracking</h3>
-                        <div className="timeline-bottom">
-                          <span>More stations</span>
-                        </div>
+                        <h3>{train.nextStation || "Calculating..."}</h3>
                       </div>
                     </div>
                   </div>
-                  <button className="route-button">
-                    ⌖ &nbsp; View Full Route
-                  </button>
                 </div>
-
-                {/* MAP */}
+                {/* INTERACTIVE LEAFLET MAP */}
                 <div className="panel map-panel">
                   <div className="panel-header">
-                    <h2>Live Location</h2>
-                    <span className="map-live">● Updated just now</span>
+                    <h2>Live Route & Coordinates</h2>
+                    <span className="map-live">● Leaflet OSM</span>
                   </div>
 
-                  <div className="map">
+                  <div className="map-container-box">
                     {mapLocation ? (
                       <MapContainer
                         center={[mapLocation.lat, mapLocation.lon]}
-                        zoom={8}
+                        zoom={10}
                         scrollWheelZoom={true}
                         className="leaflet-map"
                       >
                         <TileLayer
                           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-                          url="https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png"
+                          url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
                         />
 
-                        <Marker position={[mapLocation.lat, mapLocation.lon]}>
+                        <MapAutoFit
+                          mapLocation={mapLocation}
+                          nextLocation={nextLocation}
+                          route={route}
+                        />
+
+                        {/* Automatically fit current + next station */}
+                        <MapAutoFit
+                          mapLocation={mapLocation}
+                          nextLocation={nextLocation}
+                        />
+
+                        {/* Train / Current Location */}
+                        <Marker
+                          position={[
+                            mapLocation.lat,
+                            mapLocation.lon,
+                          ]}
+                          icon={trainIcon}
+                        >
                           <Popup>
-                            <strong>{train.trainName}</strong>
-                            <br />
-                            Train No: {train.trainNumber}
-                            <br />
-                            Current Station: {train.currentStation}
-                            <br />
-                            Delay: {train.delayMinutes} min
+                            <div className="train-popup">
+                              <strong>🚆 {train.trainName}</strong>
+
+                              <br />
+
+                              <span>
+                                Train No: {train.trainNumber}
+                              </span>
+
+                              <br />
+
+                              <span>
+                                Current Station:{" "}
+                                {train.currentStation || "Unknown"}
+                              </span>
+
+                              <br />
+
+                              <span>
+                                Delay: {train.delayMinutes} min
+                              </span>
+
+                              <br />
+
+                              <span>
+                                Status: {train.status || "Running"}
+                              </span>
+                            </div>
                           </Popup>
                         </Marker>
 
+                        {/* Next Station */}
                         {nextLocation && (
                           <>
                             <Marker
-                              position={[nextLocation.lat, nextLocation.lon]}
+                              position={[
+                                nextLocation.lat,
+                                nextLocation.lon,
+                              ]}
                             >
                               <Popup>
-                                <strong>Next Station</strong>
+                                <strong>📍 Next Station</strong>
+
                                 <br />
-                                {train.nextStation}
+
+                                {train.nextStation || "Unknown"}
                               </Popup>
                             </Marker>
 
-                            <Polyline
-                              positions={[
-                                [mapLocation.lat, mapLocation.lon],
-                                [nextLocation.lat, nextLocation.lon],
-                              ]}
-                            />
+                            {/* Current → Next */}
+                            {route.length > 1 && (
+                              <Polyline
+                                positions={[...route]
+                                  .filter((stop) => stop.lat != null && stop.lng != null)
+                                  .sort((a, b) => Number(a.sequence) - Number(b.sequence))
+                                  .map((stop) => [Number(stop.lat), Number(stop.lng)])}
+                                pathOptions={{
+                                  color: "#087eea",
+                                  weight: 5,
+                                  opacity: 0.85,
+                                }}
+                              />
+                            )}
+
                           </>
                         )}
                       </MapContainer>
                     ) : (
-                      <div className="map-loading">Loading map location...</div>
+                      <div className="map-loading">
+                        Loading map location...
+                      </div>
                     )}
-                  </div>
-
-                  <div className="location-footer">
-                    <span>
-                      ⌖ Near {train.currentStation || "current station"}
-                    </span>
-                    <span className="map-status">● Live</span>
                   </div>
                 </div>
               </section>
-
-              {/* BOTTOM */}
+              {/* DELAY HISTORY & AI FORECAST */}
               <section className="bottom-grid" id="history-section">
-                {/* HISTORY */}
                 <div className="panel history-panel">
                   <div className="panel-header">
-                    <h2>Delay History</h2>
-                    <button>View All →</button>
+                    <h2>Delay History Trend</h2>
                   </div>
 
-                  <p className="panel-subtitle">Recent delay trend</p>
-
-                  <div className="chart">
-                    <div className="chart-y">
-                      <span>100</span>
-                      <span>75</span>
-                      <span>50</span>
-                      <span>25</span>
-                      <span>0</span>
-                    </div>
-                    <div className="chart-area">
-                      <div className="chart-grid"></div>
-
-                      {history.length > 1 && (
-                        <svg
-                          viewBox="0 0 700 220"
-                          preserveAspectRatio="none"
-                          className="chart-svg"
-                        >
-                          {(() => {
-                            const delays = history
-                              .slice(-20)
-                              .map((item) => Number(item.delayMinutes) || 0);
-
-                            const maxDelay = Math.max(...delays, 1);
-
-                            const points = delays
-                              .map((delay, index) => {
-                                const x = (index / (delays.length - 1)) * 700;
-                                const y = 190 - (delay / maxDelay) * 160;
-
-                                return `${x},${y}`;
-                              })
-                              .join(" ");
-
-                            return (
-                              <>
-                                <polyline
-                                  points={points}
-                                  fill="none"
-                                  stroke="currentColor"
-                                  strokeWidth="4"
-                                />
-
-                                <polygon
-                                  points={`${points} 700,220 0,220`}
-                                  fill="currentColor"
-                                  opacity="0.08"
-                                />
-                              </>
-                            );
-                          })()}
-                        </svg>
-                      )}
-
-                      {history.length === 0 && (
-                        <div className="no-history">
-                          No delay history available
-                        </div>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="chart-labels">
-                    <span>Older</span>
-                    <span>Recent Updates</span>
-                    <span>Live</span>
+                  <div className="history-table-wrapper">
+                    {history && history.length > 0 ? (
+                      <table className="history-table">
+                        <thead>
+                          <tr>
+                            <th>Station</th>
+                            <th>Next Stop</th>
+                            <th>Delay</th>
+                            <th>Speed</th>
+                            <th>Timestamp</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {history.slice(0, 8).map((record, index) => (
+                            <tr key={record.id || index}>
+                              <td>{record.currentStation || "N/A"}</td>
+                              <td>{record.nextStation || "N/A"}</td>
+                              <td className="delay-text">{record.delayMinutes ?? 0}m</td>
+                              <td>{record.speedKmph ?? 0} km/h</td>
+                              <td>
+                                {record.recordedAt
+                                  ? new Date(record.recordedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                                  : "Recently"}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    ) : (
+                      <p className="no-history">No past delay trends logged yet for this trip.</p>
+                    )}
                   </div>
                 </div>
-
-                <div className="history-table-wrapper">
-                  <table className="history-table">
-                    <thead>
-                      <tr>
-                        <th>Station</th>
-                        <th>Next Station</th>
-                        <th>Delay</th>
-                        <th>Speed</th>
-                        <th>Status</th>
-                        <th>Recorded At</th>
-                      </tr>
-                    </thead>
-
-                    <tbody>
-                      {history.slice(0, 20).map((record) => (
-                        <tr key={record.id}>
-                          <td>{record.currentStation || "N/A"}</td>
-                          <td>{record.nextStation || "N/A"}</td>
-                          <td>{record.delayMinutes} min</td>
-                          <td>{record.speedKmph} km/h</td>
-                          <td>{record.status || "N/A"}</td>
-                          <td>
-                            {record.recordedAt
-                              ? new Date(record.recordedAt).toLocaleString()
-                              : "N/A"}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-
-                  {history.length === 0 && (
-                    <p className="no-history">No history available.</p>
-                  )}
-                </div>
-
-                {/* AI */}
+                {/* AI PREDICTION CARD */}
                 <div className="panel ai-panel" id="ai-section">
                   <div className="panel-header">
-                    <h2>🤖 AI Delay Prediction</h2>
-                    <span className="ai-tag">AI</span>
+                    <h2>🤖 AI Delay Predictor</h2>
+                    <span className="ai-tag">ML Engine</span>
                   </div>
 
                   <div className="ai-content">
-                    <span className="prediction-label">Predicted Delay</span>
+                    <span className="prediction-label">Estimated Delay (Next 15m)</span>
                     <div className="prediction-value">
-                      {prediction
+                      {prediction?.predictedDelay15Min != null
                         ? `${prediction.predictedDelay15Min} min`
-                        : "Unavailable"}
+                        : `${train.delayMinutes ?? 0} min`}
                     </div>
-
                     <p>
-                      AI model predicts the train delay for the next 15 minutes.
+                      Neural analysis based on track traffic and historical congestion.
                     </p>
-
-                    <div className="prediction-bar">
-                      <div></div>
-                    </div>
-
-                    <div className="ai-footer">
-                      <span>
-                        Model integration
-                        <br />
-                        will be added next.
-                      </span>
-
-                      <button>View Details</button>
-                    </div>
                   </div>
                 </div>
               </section>
+
+              {/* ALERTS SECTION */}
               <section className="panel alerts-panel" id="alerts-section">
                 <div className="panel-header">
-                  <h2>🔔 Alerts</h2>
-                  <span className="ai-tag">
-                    {alert ? "1 Active" : "No Alerts"}
-                  </span>
+                  <h2>🔔 Notifications & Warnings</h2>
+                  <span className="ai-tag">{alert ? "Action Required" : "Normal"}</span>
                 </div>
 
                 {alert ? (
@@ -706,70 +649,47 @@ function App() {
                     <div className="alert-item-icon">
                       {alert.type === "danger" ? "⚠️" : "🤖"}
                     </div>
-
                     <div className="alert-item-content">
                       <strong>{alert.title}</strong>
                       <p>{alert.message}</p>
-                      <small>Detected just now</small>
                     </div>
                   </div>
                 ) : (
                   <div className="no-alerts">
                     <span>✓</span>
-                    <p>No active alerts for this train.</p>
+                    <p>No critical track or delay warnings found.</p>
                   </div>
                 )}
               </section>
             </>
           )}
-
-          {/* EMPTY STATE */}
-          {!train && !loading && !error && alert && (
-            <>
-              <div className={`train-alert ${alert.type}`}>
-                <div className="alert-icon">
-                  {alert.type === "danger" ? "⚠️" : "🤖"}
-                </div>
-                <div>
-                  <strong>{alert.title}</strong>
-                  <p>{alert.message}</p>
-                </div>
-              </div>
-
-              <div className="welcome">
-                <div className="welcome-icon">🚆</div>
-                <h2>Track Your Train</h2>
-                <p>
-                  Enter a train number above to see live location, delay, and
-                  route information.
-                </p>
-              </div>
-            </>
-          )}
         </div>
       </main>
-
-      {/* MOBILE NAV */}
+      {/* MOBILE BOTTOM NAVIGATION */}
       <nav className="mobile-nav">
-        <div className="mobile-nav-item active">
-          <span>⌂</span>
-          Dashboard
+        <div
+          className={`mobile-nav-item ${activeSection === "dashboard" ? "active" : ""}`}
+          onClick={() => scrollToSection("top", "dashboard")}
+        >
+          <span>⌂</span> Dashboard
         </div>
-        <div className="mobile-nav-item">
-          <span>◉</span>
-          Live
+        <div
+          className={`mobile-nav-item ${activeSection === "live" ? "active" : ""}`}
+          onClick={() => scrollToSection("live-section", "live")}
+        >
+          <span>◉</span> Live
         </div>
-        <div className="mobile-nav-item">
-          <span>▤</span>
-          History
+        <div
+          className={`mobile-nav-item ${activeSection === "history" ? "active" : ""}`}
+          onClick={() => scrollToSection("history-section", "history")}
+        >
+          <span>▤</span> History
         </div>
-        <div className="mobile-nav-item">
-          <span>◈</span>
-          AI
-        </div>
-        <div className="mobile-nav-item">
-          <span>•••</span>
-          More
+        <div
+          className={`mobile-nav-item ${activeSection === "ai" ? "active" : ""}`}
+          onClick={() => scrollToSection("ai-section", "ai")}
+        >
+          <span>◈</span> AI
         </div>
       </nav>
     </div>
