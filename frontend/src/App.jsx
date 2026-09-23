@@ -1,9 +1,14 @@
 import { useState, useEffect } from "react";
 import "./App.css";
 import "leaflet/dist/leaflet.css";
+import { maplibreGL } from "@maplibre/maplibre-gl-leaflet";
+import { setWorkerUrl } from "maplibre-gl";
+import "maplibre-gl/dist/maplibre-gl.css";
+import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
+
+setWorkerUrl(workerUrl);
 import {
   MapContainer,
-  TileLayer,
   Marker,
   Popup,
   Polyline,
@@ -73,6 +78,23 @@ function MapAutoFit({
   return null;
 }
 
+function MapLibreLayer() {
+  const map = useMap();
+
+  useEffect(() => {
+    const gl = maplibreGL({
+      style: "https://tiles.openfreemap.org/styles/liberty",
+    });
+
+    gl.addTo(map);
+
+    return () => {
+      map.removeLayer(gl);
+    };
+  }, [map]);
+
+  return null;
+}
 
 delete L.Icon.Default.prototype._getIconUrl;
 L.Icon.Default.mergeOptions({
@@ -189,31 +211,72 @@ function App() {
           `/api/railway/train/${trimmedTrainNumber}/route`
         );
 
+        let currentRoute = [];
         if (routeResponse.ok) {
           const routeData = await routeResponse.json();
-          setRoute(Array.isArray(routeData) ? routeData : []);
+          currentRoute = Array.isArray(routeData) ? routeData : [];
+          setRoute(currentRoute);
         } else {
           setRoute([]);
         }
-      } catch (routeErr) {
-        console.error("Route fetch error:", routeErr);
-        setRoute([]);
+
+        // Fetch Geo Coordinate
+        let currentCoords = null;
+        let nextCoords = null;
+
+        if (currentRoute.length > 0) {
+          const currMatch = currentRoute.find(
+            (s) =>
+              s.name?.toLowerCase().trim() === data.currentStation?.toLowerCase().trim() ||
+              s.code?.toLowerCase().trim() === data.currentStation?.toLowerCase().trim()
+          );
+
+          const nextMatch = currentRoute.find(
+            (s) =>
+              s.name?.toLowerCase().trim() === data.nextStation?.toLowerCase().trim() ||
+              s.code?.toLowerCase().trim() === data.nextStation?.toLowerCase().trim()
+          );
+
+          if (currMatch && currMatch.lat != null && currMatch.lng != null) {
+            currentCoords = { lat: Number(currMatch.lat), lon: Number(currMatch.lng) };
+          }
+
+          if (nextMatch && nextMatch.lat != null && nextMatch.lng != null) {
+            nextCoords = { lat: Number(nextMatch.lat), lon: Number(nextMatch.lng) };
+          }
+        }
+
+        if (!currentCoords) {
+          currentCoords = await getCoordinates(data.currentStation);
+        }
+        if (!nextCoords) {
+          nextCoords = await getCoordinates(data.nextStation);
+        }
+
+        if (!currentCoords && currentRoute.length > 0) {
+          currentCoords = {
+            lat: Number(currentRoute[0].lat),
+            lon: Number(currentRoute[0].lng),
+          };
+        }
+
+        if (!currentCoords) {
+          currentCoords = { lat: 20.5937, lon: 78.9629 };
+        }
+
+        setMapLocation(currentCoords);
+        setNextLocation(nextCoords);
+      } catch (routeAndCoordErr) {
+        console.error("Route & Coordinates error:", routeAndCoordErr);
+        setMapLocation({ lat: 20.5937, lon: 78.9629 });
       }
 
-
-      // Fetch Geo Coordinates
-      const [currentCoords, nextCoords] = await Promise.all([
-        getCoordinates(data.currentStation),
-        getCoordinates(data.nextStation),
-      ]);
-
-      setMapLocation(currentCoords);
-      setNextLocation(nextCoords);
     } catch (err) {
       setError(err.message || "Failed to connect to railway tracking servers.");
     } finally {
       setLoading(false);
     }
+
   };
   const scrollToSection = (id, sectionName) => {
     setActiveSection(sectionName);
@@ -437,7 +500,7 @@ function App() {
                       <div className="timeline-content">
                         <div className="timeline-top">
                           <span>Current Station</span>
-                          <b className="current-badge">Current Position</b>
+                          <b className="current-badge">Current</b>
                         </div>
                         <h3>{train.currentStation || "En Route"}</h3>
                         <div className="timeline-bottom">
@@ -452,7 +515,7 @@ function App() {
                       <div className="timeline-marker next">📍</div>
                       <div className="timeline-content">
                         <div className="timeline-top">
-                          <span>Next Stop</span>
+                          <span>Next Station</span>
                           <b className="upcoming">Upcoming</b>
                         </div>
                         <h3>{train.nextStation || "Calculating..."}</h3>
@@ -463,8 +526,8 @@ function App() {
                 {/* INTERACTIVE LEAFLET MAP */}
                 <div className="panel map-panel">
                   <div className="panel-header">
-                    <h2>Live Route & Coordinates</h2>
-                    <span className="map-live">● Leaflet OSM</span>
+                    <h2>Live Location</h2>
+                    <span className="map-live">● Updated just now</span>
                   </div>
 
                   <div className="map-container-box">
@@ -475,10 +538,8 @@ function App() {
                         scrollWheelZoom={true}
                         className="leaflet-map"
                       >
-                        <TileLayer
-                          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-                          url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-                        />
+
+                        <MapLibreLayer />
 
                         <MapAutoFit
                           mapLocation={mapLocation}
