@@ -541,17 +541,13 @@ function App() {
 
                         <MapLibreLayer />
 
+                        { /* Automatically fit current + next station */}
                         <MapAutoFit
                           mapLocation={mapLocation}
                           nextLocation={nextLocation}
                           route={route}
                         />
 
-                        {/* Automatically fit current + next station */}
-                        <MapAutoFit
-                          mapLocation={mapLocation}
-                          nextLocation={nextLocation}
-                        />
 
                         {/* Train / Current Location */}
                         <Marker
@@ -595,38 +591,45 @@ function App() {
 
                         {/* Next Station */}
                         {nextLocation && (
-                          <>
-                            <Marker
-                              position={[
-                                nextLocation.lat,
-                                nextLocation.lon,
-                              ]}
-                            >
-                              <Popup>
-                                <strong>📍 Next Station</strong>
+                          <Marker
+                            position={[
+                              nextLocation.lat,
+                              nextLocation.lon,
+                            ]}
+                          >
+                            <Popup>
+                              <strong>📍 Next Station</strong>
+                              <br />
+                              {train.nextStation || "Unknown"}
+                            </Popup>
+                          </Marker>
+                        )}
 
-                                <br />
-
-                                {train.nextStation || "Unknown"}
-                              </Popup>
-                            </Marker>
-
-                            {/* Current → Next */}
-                            {route.length > 1 && (
-                              <Polyline
-                                positions={[...route]
-                                  .filter((stop) => stop.lat != null && stop.lng != null)
-                                  .sort((a, b) => Number(a.sequence) - Number(b.sequence))
-                                  .map((stop) => [Number(stop.lat), Number(stop.lng)])}
-                                pathOptions={{
-                                  color: "#087eea",
-                                  weight: 5,
-                                  opacity: 0.85,
-                                }}
-                              />
-                            )}
-
-                          </>
+                        {/* Full Train Route */}
+                        {route.length > 1 && (
+                          <Polyline
+                            positions={[...route]
+                              .filter(
+                                (stop) =>
+                                  stop &&
+                                  stop.lat != null &&
+                                  stop.lng != null
+                              )
+                              .sort(
+                                (a, b) =>
+                                  Number(a.sequence) -
+                                  Number(b.sequence)
+                              )
+                              .map((stop) => [
+                                Number(stop.lat),
+                                Number(stop.lng),
+                              ])}
+                            pathOptions={{
+                              color: "#087eea",
+                              weight: 5,
+                              opacity: 0.85,
+                            }}
+                          />
                         )}
                       </MapContainer>
                     ) : (
