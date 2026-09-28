@@ -9,6 +9,7 @@ import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 setWorkerUrl(workerUrl);
 import {
   MapContainer,
+  TileLayer,
   Marker,
   Popup,
   Polyline,
@@ -41,8 +42,29 @@ function MapAutoFit({
     // If the entire route is available, fit it along the whole route.
     if (route && route.length > 1) {
       const validPoints = route
-        .filter((stop) => stop && stop.lat != null && stop.lng != null)
-        .map((stop) => [Number(stop.lat), Number(stop.lng)]);
+        .filter((stop) => {
+          if (!stop || stop.lat == null || stop.lng == null) {
+            return false;
+          }
+
+          const lat = Number(stop.lat);
+          const lng = Number(stop.lng);
+
+          return (
+            Number.isFinite(lat) &&
+            Number.isFinite(lng) &&
+            lat !== 0 &&
+            lng !== 0 &&
+            lat >= -90 &&
+            lat <= 90 &&
+            lng >= -180 &&
+            lng <= 180
+          );
+        })
+        .map((stop) => [
+          Number(stop.lat),
+          Number(stop.lng),
+        ]);
 
       if (validPoints.length > 1) {
         map.fitBounds(validPoints, {
@@ -124,6 +146,7 @@ function App() {
   const [activeSection, setActiveSection] = useState("dashboard");
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [route, setRoute] = useState([]);
+  const [showFullRoute, setShowFullRoute] = useState(false);
 
   const getCoordinates = async (station) => {
     if (!station) return null;
@@ -221,8 +244,21 @@ function App() {
         }
 
         // Fetch Geo Coordinate
+
         let currentCoords = null;
         let nextCoords = null;
+
+        // Coordinate valid hai ya 0.0 samundar hai, check karne ke liye helper
+        const isRealCoord = (lat, lng) => {
+          const nLat = Number(lat);
+          const nLng = Number(lng);
+          return (
+            Number.isFinite(nLat) &&
+            Number.isFinite(nLng) &&
+            nLat !== 0 &&
+            nLng !== 0
+          );
+        };
 
         if (currentRoute.length > 0) {
           const currMatch = currentRoute.find(
@@ -237,35 +273,47 @@ function App() {
               s.code?.toLowerCase().trim() === data.nextStation?.toLowerCase().trim()
           );
 
-          if (currMatch && currMatch.lat != null && currMatch.lng != null) {
+          // YAHAN FIX HAI: lat != 0 aur lng != 0 hona zaroori hai
+          if (currMatch && isRealCoord(currMatch.lat, currMatch.lng)) {
             currentCoords = { lat: Number(currMatch.lat), lon: Number(currMatch.lng) };
           }
 
-          if (nextMatch && nextMatch.lat != null && nextMatch.lng != null) {
+          if (nextMatch && isRealCoord(nextMatch.lat, nextMatch.lng)) {
             nextCoords = { lat: Number(nextMatch.lat), lon: Number(nextMatch.lng) };
           }
         }
 
-        if (!currentCoords) {
+        // Agar API ne 0.0 bheja hai, to OpenStreetMap Nominatim se coordinates dhundho
+        if (!currentCoords && data.currentStation) {
           currentCoords = await getCoordinates(data.currentStation);
         }
-        if (!nextCoords) {
+
+        if (!nextCoords && data.nextStation) {
           nextCoords = await getCoordinates(data.nextStation);
         }
 
+        // Agar OpenStreetMap bhi fail ho, to route ka koi valid stop dhoondo
         if (!currentCoords && currentRoute.length > 0) {
-          currentCoords = {
-            lat: Number(currentRoute[0].lat),
-            lon: Number(currentRoute[0].lng),
-          };
+          const firstValidStop = currentRoute.find((stop) =>
+            isRealCoord(stop.lat, stop.lng)
+          );
+
+          if (firstValidStop) {
+            currentCoords = {
+              lat: Number(firstValidStop.lat),
+              lon: Number(firstValidStop.lng),
+            };
+          }
         }
 
+        // Agar kuch bhi na mile to India center fallback
         if (!currentCoords) {
           currentCoords = { lat: 20.5937, lon: 78.9629 };
         }
 
         setMapLocation(currentCoords);
         setNextLocation(nextCoords);
+
       } catch (routeAndCoordErr) {
         console.error("Route & Coordinates error:", routeAndCoordErr);
         setMapLocation({ lat: 20.5937, lon: 78.9629 });
@@ -488,41 +536,371 @@ function App() {
               </section>
               {/* TIMELINE & MAP */}
               <section className="dashboard-grid">
+                {/* LIVE TRAIN STATUS + VERTICAL ROUTE */}
                 <div className="panel live-panel" id="live-section">
+
                   <div className="panel-header">
-                    <h2><i className="live-dot"></i> Live Train Status</h2>
-                    <span className="live-badge">GPS ACTIVE</span>
+                    <h2>
+                      <i className="live-dot"></i> Live Train Status
+                    </h2>
+
+                    <span className="live-badge">
+                      LIVE
+                    </span>
                   </div>
 
-                  <div className="timeline">
-                    <div className="timeline-item">
-                      <div className="timeline-marker current">🚉</div>
-                      <div className="timeline-content">
-                        <div className="timeline-top">
+                  <div className="vertical-route">
+
+                    {/* CURRENT STATION */}
+                    <div className="route-stop current-stop">
+
+                      <div className="route-marker current-marker">
+                        🚆
+                      </div>
+
+                      <div className="route-stop-content">
+
+                        <div className="route-stop-top">
                           <span>Current Station</span>
-                          <b className="current-badge">Current</b>
+
+                          <b className="current-badge">
+                            Current
+                          </b>
                         </div>
-                        <h3>{train.currentStation || "En Route"}</h3>
-                        <div className="timeline-bottom">
-                          <span>Delay: {train.delayMinutes ?? 0} min</span>
-                        </div>
+
+                        <h3>
+                          {train.currentStation || "En Route"}
+                        </h3>
+
+                        <p className="route-delay">
+                          Delay: {train.delayMinutes ?? 0} min
+                        </p>
+
                       </div>
+
                     </div>
 
-                    <div className="timeline-line"></div>
 
-                    <div className="timeline-item">
-                      <div className="timeline-marker next">📍</div>
-                      <div className="timeline-content">
-                        <div className="timeline-top">
+                    {/* NEXT STATION */}
+                    <div className="route-stop">
+
+                      <div className="route-marker next-marker">
+                        📍
+                      </div>
+
+                      <div className="route-stop-content">
+
+                        <div className="route-stop-top">
                           <span>Next Station</span>
-                          <b className="upcoming">Upcoming</b>
+
+                          <b className="upcoming">
+                            Upcoming
+                          </b>
                         </div>
-                        <h3>{train.nextStation || "Calculating..."}</h3>
+
+                        <h3>
+                          {train.nextStation || "Calculating..."}
+                        </h3>
+
+                        <p className="route-delay">
+                          Delay: {train.delayMinutes ?? 0} min
+                        </p>
+
                       </div>
+
                     </div>
+
+                    {/* FULL ROUTE - TIMETABLE STYLE */}
+                    {showFullRoute && route.length > 0 && (
+                      <div className="train-timetable">
+
+                        <div className="timetable-header">
+                          <div>
+                            <h3>Full Route</h3>
+                            <p>
+                              {train.trainName || "Train"} • {train.trainNumber}
+                            </p>
+                          </div>
+
+                          <span className="route-count">
+                            {route.length} Stations
+                          </span>
+                        </div>
+
+                        <div className="timetable-list">
+
+                          {route
+                            .filter((stop) => stop && stop.name)
+                            .sort(
+                              (a, b) =>
+                                Number(a.sequence) - Number(b.sequence)
+                            )
+                            .map((stop, index, stops) => {
+
+                              const currentName =
+                                train.currentStation?.toLowerCase().trim();
+
+                              const nextName =
+                                train.nextStation?.toLowerCase().trim();
+
+                              const stopName =
+                                stop.name?.toLowerCase().trim();
+
+                              const stopCode =
+                                stop.code?.toLowerCase().trim();
+
+                              const isCurrent =
+                                stopName === currentName ||
+                                stopCode === currentName;
+
+                              const isNext =
+                                stopName === nextName ||
+                                stopCode === nextName;
+
+                              const isPast =
+                                stop.status?.toLowerCase() === "departed" ||
+                                stop.status?.toLowerCase() === "completed";
+
+                              // --------------------------------
+                              // TIME FORMATTER
+                              // --------------------------------
+
+                              const formatTime = (value) => {
+
+                                if (!value) return "--:--";
+
+                                try {
+
+                                  const date = new Date(value);
+
+                                  if (!isNaN(date.getTime())) {
+
+                                    return date.toLocaleTimeString(
+                                      "en-IN",
+                                      {
+                                        hour: "2-digit",
+                                        minute: "2-digit",
+                                        hour12: false,
+                                      }
+                                    );
+                                  }
+
+                                  // fallback for simple HH:mm values
+                                  return String(value).slice(0, 5);
+
+                                } catch {
+                                  return "--:--";
+                                }
+                              };
+
+
+                              // --------------------------------
+                              // SCHEDULED TIMES
+                              // --------------------------------
+
+                              const arrivalTime =
+                                formatTime(stop.scheduledArrival);
+
+                              const departureTime =
+                                formatTime(stop.scheduledDeparture);
+
+
+                              // --------------------------------
+                              // ACTUAL / UPDATED TIMES
+                              // --------------------------------
+
+                              const actualArrival =
+                                formatTime(stop.actualArrival);
+
+                              const actualDeparture =
+                                formatTime(stop.actualDeparture);
+
+                              // --------------------------------
+                              // DELAY
+                              // --------------------------------
+
+                              const arrivalDelay =
+                                stop.delayArrival != null
+                                  ? Number(stop.delayArrival)
+                                  : 0;
+
+                              const departureDelay =
+                                stop.delayDeparture != null
+                                  ? Number(stop.delayDeparture)
+                                  : 0;
+
+
+                              const arrivalDelayed =
+                                arrivalDelay > 0;
+
+                              const departureDelayed =
+                                departureDelay > 0;
+
+
+                              return (
+                                <div
+                                  className={`timetable-row
+                ${isCurrent ? "timetable-current" : ""}
+                ${isNext ? "timetable-next" : ""}
+                ${isPast ? "timetable-past" : ""}
+              `}
+                                  key={`${stop.code || stop.name}-${stop.sequence}`}
+                                >
+
+                                  {/* LEFT TIME - ARRIVAL */}
+                                  <div className="timetable-arrival">
+
+                                    <div className="scheduled-time">
+                                      {arrivalTime}
+                                    </div>
+
+                                    {stop.actualArrival && (
+                                      <div
+                                        className={`actual-time ${arrivalDelayed ? "delayed-time" : ""
+                                          }`}
+                                      >
+                                        {actualArrival}
+
+                                        {arrivalDelayed && (
+                                          <span>
+                                            +{arrivalDelay}m
+                                          </span>
+                                        )}
+                                      </div>
+                                    )}
+
+                                    <div className="time-label">
+                                      Arrival
+                                    </div>
+
+                                  </div>
+
+                                  {/* CENTER RAILWAY LINE */}
+                                  <div className="timetable-center">
+
+                                    {index > 0 && (
+                                      <div className="rail-line rail-line-top"></div>
+                                    )}
+
+                                    <div
+                                      className={`station-marker
+                    ${isCurrent ? "current-marker" : ""}
+                    ${isNext ? "next-marker" : ""}
+                    ${isPast ? "past-marker" : ""}
+                  `}
+                                    >
+                                      {isCurrent ? "🚆" : ""}
+                                    </div>
+
+                                    {index < stops.length - 1 && (
+                                      <div className="rail-line rail-line-bottom"></div>
+                                    )}
+
+                                  </div>
+
+
+                                  {/* CENTER STATION INFORMATION */}
+                                  <div className="timetable-station">
+
+                                    <div className="station-name">
+                                      {stop.name}
+                                    </div>
+
+                                    {stop.code && (
+                                      <div className="station-code">
+                                        {stop.code}
+                                      </div>
+                                    )}
+
+                                    <div className="station-meta">
+
+                                      {stop.distance != null && (
+                                        <span>
+                                          📍 {Number(stop.distance).toFixed(1)} km
+                                        </span>
+                                      )}
+
+                                      {stop.platform && (
+                                        <span>
+                                          Platform {stop.platform}
+                                        </span>
+                                      )}
+
+                                    </div>
+
+
+                                    {isCurrent && (
+                                      <span className="station-status current-status">
+                                        ● Current Location
+                                      </span>
+                                    )}
+
+                                    {isNext && !isCurrent && (
+                                      <span className="station-status next-status">
+                                        Next Station
+                                      </span>
+                                    )}
+
+                                  </div>
+
+                                  {/* RIGHT TIME - DEPARTURE */}
+                                  <div className="timetable-departure">
+
+                                    <div className="scheduled-time">
+                                      {departureTime}
+                                    </div>
+
+                                    {stop.actualDeparture && (
+                                      <div
+                                        className={`actual-time ${departureDelayed ? "delayed-time" : ""
+                                          }`}
+                                      >
+                                        {actualDeparture}
+
+                                        {departureDelayed && (
+                                          <span>
+                                            +{departureDelay}m
+                                          </span>
+                                        )}
+                                      </div>
+                                    )}
+
+                                    <div className="time-label">
+                                      Departure
+                                    </div>
+
+                                  </div>
+
+                                </div>
+                              );
+                            })}
+
+                        </div>
+
+                      </div>
+                    )}
+
+                    {/* VIEW FULL ROUTE BUTTON */}
+                    {route.length > 1 && (
+
+                      <button
+                        type="button"
+                        className="view-route-button"
+                        onClick={() =>
+                          setShowFullRoute(!showFullRoute)
+                        }
+                      >
+                        {showFullRoute
+                          ? "⌃ Hide Full Route"
+                          : "✦ View Full Route"}
+                      </button>
+
+                    )}
+
                   </div>
+
                 </div>
+
                 {/* INTERACTIVE LEAFLET MAP */}
                 <div className="panel map-panel">
                   <div className="panel-header">
@@ -538,64 +916,41 @@ function App() {
                         scrollWheelZoom={true}
                         className="leaflet-map"
                       >
-
                         <MapLibreLayer />
 
-                        { /* Automatically fit current + next station */}
+                        {/* Ek hi MapAutoFit kaafi hai poore route aur stations ke liye */}
                         <MapAutoFit
                           mapLocation={mapLocation}
                           nextLocation={nextLocation}
                           route={route}
                         />
 
-
                         {/* Train / Current Location */}
                         <Marker
-                          position={[
-                            mapLocation.lat,
-                            mapLocation.lon,
-                          ]}
+                          position={[mapLocation.lat, mapLocation.lon]}
                           icon={trainIcon}
                         >
                           <Popup>
                             <div className="train-popup">
                               <strong>🚆 {train.trainName}</strong>
-
                               <br />
-
-                              <span>
-                                Train No: {train.trainNumber}
-                              </span>
-
+                              <span>Train No: {train.trainNumber}</span>
                               <br />
-
                               <span>
-                                Current Station:{" "}
-                                {train.currentStation || "Unknown"}
+                                Current Station: {train.currentStation || "Unknown"}
                               </span>
-
                               <br />
-
-                              <span>
-                                Delay: {train.delayMinutes} min
-                              </span>
-
+                              <span>Delay: {train.delayMinutes} min</span>
                               <br />
-
-                              <span>
-                                Status: {train.status || "Running"}
-                              </span>
+                              <span>Status: {train.status || "Running"}</span>
                             </div>
                           </Popup>
                         </Marker>
 
-                        {/* Next Station */}
+                        {/* Next Station Marker */}
                         {nextLocation && (
                           <Marker
-                            position={[
-                              nextLocation.lat,
-                              nextLocation.lon,
-                            ]}
+                            position={[nextLocation.lat, nextLocation.lon]}
                           >
                             <Popup>
                               <strong>📍 Next Station</strong>
@@ -605,25 +960,22 @@ function App() {
                           </Marker>
                         )}
 
-                        {/* Full Train Route */}
-                        {route.length > 1 && (
+                        {/* Poore Route ki Line (0.0 filter ke sath taaki samundar me na jaye) */}
+                        {route && route.length > 1 && (
                           <Polyline
-                            positions={[...route]
-                              .filter(
-                                (stop) =>
-                                  stop &&
-                                  stop.lat != null &&
-                                  stop.lng != null
-                              )
-                              .sort(
-                                (a, b) =>
-                                  Number(a.sequence) -
-                                  Number(b.sequence)
-                              )
-                              .map((stop) => [
-                                Number(stop.lat),
-                                Number(stop.lng),
-                              ])}
+                            positions={route
+                              .filter((stop) => {
+                                const lat = Number(stop?.lat);
+                                const lng = Number(stop?.lng);
+                                return (
+                                  Number.isFinite(lat) &&
+                                  Number.isFinite(lng) &&
+                                  lat !== 0 &&
+                                  lng !== 0
+                                );
+                              })
+                              .sort((a, b) => Number(a.sequence) - Number(b.sequence))
+                              .map((stop) => [Number(stop.lat), Number(stop.lng)])}
                             pathOptions={{
                               color: "#087eea",
                               weight: 5,
@@ -632,6 +984,8 @@ function App() {
                           />
                         )}
                       </MapContainer>
+
+
                     ) : (
                       <div className="map-loading">
                         Loading map location...

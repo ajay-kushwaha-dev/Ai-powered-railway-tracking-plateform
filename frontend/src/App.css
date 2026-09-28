@@ -732,8 +732,7 @@ button {
 
   font-size: 24px;
 
-  box-shadow:
-    0 3px 10px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
 }
 
 .train-popup {
@@ -743,6 +742,683 @@ button {
 
 .train-popup strong {
   font-size: 15px;
+}
+
+/* =========================================
+   VERTICAL TRAIN ROUTE
+      ========================================= */
+
+.vertical-route {
+  position: relative;
+  padding: 10px 8px 4px;
+}
+
+/* Each main station */
+
+.route-stop {
+  display: flex;
+  position: relative;
+  min-height: 105px;
+}
+
+/* Station marker */
+
+.route-marker {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 19px;
+
+  background: #eef6ff;
+
+  border: 3px solid #dbeafe;
+
+  z-index: 2;
+
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Current marker */
+
+.current-marker {
+  background: #e8fff1;
+  border-color: #b9f2d0;
+}
+
+/* Next marker */
+
+.next-marker {
+  background: #eef6ff;
+  border-color: #cfe5ff;
+}
+
+/* Station content */
+
+.route-stop-content {
+  padding-left: 16px;
+  flex: 1;
+}
+
+.route-stop-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 8px;
+
+  font-size: 13px;
+  color: #8b949e;
+}
+
+.route-stop-content h3 {
+  margin: 8px 0 4px;
+
+  font-size: 18px;
+  font-weight: 700;
+
+  color: #20252b;
+}
+
+.route-delay {
+  margin: 0;
+
+  color: #d05b5b;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Vertical line between current and next */
+
+.route-stop:first-child::after {
+  content: "";
+
+  position: absolute;
+
+  left: 20px;
+  top: 42px;
+  bottom: -5px;
+
+  width: 3px;
+
+  background: #d9e6f5;
+
+  z-index: 1;
+}
+
+/* View full route */
+
+.view-route-button {
+  width: 100%;
+
+  margin-top: 2px;
+
+  padding: 12px 16px;
+
+  border-radius: 9px;
+
+  border: 1px solid #b9dff5;
+
+  background: #f8fcff;
+
+  color: #087eea;
+
+  font-size: 14px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.view-route-button:hover {
+  background: #eef8ff;
+
+  border-color: #087eea;
+
+  transform: translateY(-1px);
+}
+
+/* =========================================
+   FULL ROUTE
+      ========================================= */
+
+.full-route-list {
+  margin-top: 5px;
+
+  padding-left: 0;
+
+  animation: routeExpand 0.25s ease;
+}
+
+@keyframes routeExpand {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.full-route-stop {
+  display: flex;
+
+  position: relative;
+
+  min-height: 62px;
+}
+
+/* Route line area */
+
+.full-route-line {
+  width: 42px;
+  min-width: 42px;
+
+  position: relative;
+
+  display: flex;
+  justify-content: center;
+}
+
+/* Station dot */
+
+.full-route-dot {
+  width: 14px;
+  height: 14px;
+
+  border-radius: 50%;
+
+  background: white;
+
+  border: 3px solid #a9bdd0;
+
+  color: #087eea;
+
+  font-size: 8px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-top: 5px;
+
+  z-index: 2;
+}
+
+/* Connecting vertical line */
+
+.full-route-connector {
+  position: absolute;
+
+  top: 18px;
+  bottom: -2px;
+
+  width: 2px;
+
+  background: #d7e4ef;
+}
+
+/* Station information */
+
+.full-route-info {
+  padding-left: 14px;
+
+  padding-bottom: 10px;
+
+  position: relative;
+
+  flex: 1;
+}
+
+.full-route-name {
+  font-size: 15px;
+
+  font-weight: 600;
+
+  color: #303943;
+}
+
+.full-route-code {
+  margin-top: 2px;
+
+  font-size: 11px;
+
+  color: #9aa4ad;
+}
+
+/* Current route station */
+
+.full-route-stop.route-current .full-route-dot {
+  width: 17px;
+  height: 17px;
+
+  margin-top: 3px;
+
+  background: #087eea;
+
+  border-color: #087eea;
+
+  color: white;
+}
+
+.full-route-stop.route-current .full-route-name {
+  color: #087eea;
+
+  font-weight: 800;
+}
+
+/* Next route station */
+
+.full-route-stop.route-next .full-route-dot {
+  background: #eaf5ff;
+
+  border-color: #087eea;
+}
+
+.full-route-stop.route-next .full-route-name {
+  color: #087eea;
+
+  font-weight: 700;
+}
+
+/* Status badges */
+
+.route-status {
+  display: inline-block;
+
+  margin-top: 5px;
+
+  padding: 3px 8px;
+
+  border-radius: 5px;
+
+  font-size: 10px;
+
+  font-weight: 700;
+}
+
+.current-status {
+  background: #e8fff1;
+
+  color: #179957;
+}
+
+.next-status {
+  background: #eaf5ff;
+
+  color: #087eea;
+}
+
+/* =========================================================
+   TRAIN TIMETABLE
+      ========================================================= */
+
+.train-timetable {
+  margin-top: 24px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+}
+
+.timetable-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  background: #0f172a;
+  color: white;
+}
+
+.timetable-header h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.timetable-header p {
+  margin: 5px 0 0;
+  color: #cbd5e1;
+  font-size: 13px;
+}
+
+.route-count {
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #e2e8f0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* =========================================================
+                                                         TIMETABLE LIST
+                                                            ========================================================= */
+
+.timetable-list {
+  padding: 20px 10px;
+}
+
+.timetable-row {
+  display: grid;
+  grid-template-columns: 110px 56px minmax(180px, 1fr) 110px;
+  min-height: 105px;
+  position: relative;
+}
+
+/* =========================================================
+                                                                         ARRIVAL / DEPARTURE TIME
+                                                                            ========================================================= */
+
+.timetable-arrival,
+.timetable-departure {
+  padding-top: 14px;
+}
+
+.timetable-arrival {
+  text-align: right;
+  padding-right: 15px;
+}
+
+.timetable-departure {
+  text-align: left;
+  padding-left: 15px;
+}
+
+.scheduled-time {
+  font-size: 16px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.actual-time {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.actual-time span {
+  margin-left: 4px;
+  font-size: 11px;
+}
+
+.delayed-time {
+  color: #dc2626;
+}
+
+.time-label {
+  margin-top: 3px;
+  font-size: 10px;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* =========================================================
+                                                                                                                       CENTER RAILWAY LINE
+                                                                                                                          ========================================================= */
+
+.timetable-center {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  min-height: 105px;
+}
+
+.rail-line {
+  position: absolute;
+  width: 3px;
+  background: #cbd5e1;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.rail-line-top {
+  top: 0;
+  bottom: 50%;
+}
+
+.rail-line-bottom {
+  top: 50%;
+  bottom: 0;
+}
+
+/* =========================================================
+                                                                                                                                                       STATION MARKER
+                                                                                                                                                          ========================================================= */
+
+.station-marker {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: 14px;
+  height: 14px;
+
+  border-radius: 50%;
+  background: #ffffff;
+
+  border: 3px solid #64748b;
+
+  z-index: 3;
+}
+
+.station-marker.current-marker {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #ffffff;
+  border: 3px solid #2563eb;
+
+  font-size: 22px;
+
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+}
+
+.station-marker.next-marker {
+  width: 18px;
+  height: 18px;
+
+  background: #ffffff;
+  border: 4px solid #f59e0b;
+
+  box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.12);
+}
+
+.station-marker.past-marker {
+  background: #2563eb;
+  border-color: #2563eb;
+}
+
+/* =========================================================
+   STATION INFORMATION
+      ========================================================= */
+
+.timetable-station {
+  padding: 12px 10px;
+  align-self: center;
+}
+
+.station-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.station-code {
+  margin-top: 2px;
+  font-size: 11px;
+  color: #64748b;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.station-meta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+
+  margin-top: 7px;
+
+  font-size: 11px;
+  color: #64748b;
+}
+
+.station-status {
+  display: inline-block;
+  margin-top: 7px;
+
+  padding: 4px 8px;
+  border-radius: 12px;
+
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.current-status {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.next-status {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+/* =========================================================
+                                                             CURRENT STATION
+                                                                ========================================================= */
+
+.timetable-current {
+  background: #eff6ff;
+  border-radius: 12px;
+}
+
+.timetable-current .station-name {
+  color: #1d4ed8;
+}
+
+/* =========================================================
+                                                                         NEXT STATION
+                                                                            ========================================================= */
+
+.timetable-next {
+  background: #fffbeb;
+  border-radius: 12px;
+}
+
+.timetable-next .station-name {
+  color: #b45309;
+}
+
+/* =========================================================
+   PAST STATIONS
+      ========================================================= */
+
+.timetable-past .station-name {
+  color: #64748b;
+}
+
+.timetable-past .scheduled-time {
+  color: #64748b;
+}
+
+/* Polyline ko zoom in/out par gayab hone se rokne ke liye */
+.leaflet-pane.leaflet-overlay-pane {
+  z-index: 450 !important;
+}
+
+.leaflet-pane.leaflet-overlay-pane svg path {
+  vector-effect: non-scaling-stroke; /* Line ka stroke width screen par strictly fixed rakhta hai */
+}
+
+/* =========================================================
+             MOBILE
+                ========================================================= */
+
+@media (max-width: 700px) {
+  .timetable-header {
+    padding: 16px;
+  }
+
+  .timetable-header h3 {
+    font-size: 17px;
+  }
+
+  .timetable-list {
+    padding: 12px 5px;
+  }
+
+  .timetable-row {
+    grid-template-columns: 72px 42px minmax(120px, 1fr) 72px;
+    min-height: 105px;
+  }
+
+  .timetable-arrival {
+    padding-right: 7px;
+  }
+
+  .timetable-departure {
+    padding-left: 7px;
+  }
+
+  .scheduled-time {
+    font-size: 13px;
+  }
+
+  .actual-time {
+    font-size: 11px;
+  }
+
+  .time-label {
+    font-size: 8px;
+  }
+
+  .station-name {
+    font-size: 13px;
+  }
+
+  .station-code {
+    font-size: 9px;
+  }
+
+  .station-meta {
+    font-size: 9px;
+    gap: 5px;
+  }
+
+  .station-status {
+    font-size: 8px;
+  }
+
+  .station-marker.current-marker {
+    width: 34px;
+    height: 34px;
+    font-size: 18px;
+  }
+
+  .station-marker.next-marker {
+    width: 15px;
+    height: 15px;
+  }
 }
 
 /* =========================
