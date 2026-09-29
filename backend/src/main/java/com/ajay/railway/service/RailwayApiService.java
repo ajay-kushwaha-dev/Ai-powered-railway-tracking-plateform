@@ -34,9 +34,12 @@ public class RailwayApiService {
 
         public LiveTrainResponse getTrainLiveStatus(String trainNumber) {
 
+               // String url = "https://api.railradar.in/v1/trains/"
+                               // + trainNumber
+                             //   + "/live";
                 String url = "https://api.railradar.in/v1/trains/"
                                 + trainNumber
-                                + "/live";
+                                + "/live?includeCoordinates=true";
 
                 HttpRequest request = HttpRequest.newBuilder()
                                 .uri(URI.create(url))
