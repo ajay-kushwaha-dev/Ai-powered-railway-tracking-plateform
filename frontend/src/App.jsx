@@ -148,6 +148,22 @@ function App() {
   const [route, setRoute] = useState([]);
   const [showFullRoute, setShowFullRoute] = useState(false);
 
+  const [fromStation, setFromStation] = useState(null);
+  const [toStation, setToStation] = useState(null);
+  const [fromQuery, setFromQuery] = useState("");
+  const [toQuery, setToQuery] = useState("");
+  const [fromSuggestions, setFromSuggestions] = useState([]);
+  const [toSuggestions, setToSuggestions] = useState([]);
+  const [betweenLoading, setBetweenLoading] = useState(false);
+  const [betweenError, setBetweenError] = useState("");
+  const [availableBetweenTrains, setAvailableBetweenTrains] = useState([]);
+  const [betweenRouteLoading, setBetweenRouteLoading] = useState(false);
+  const [selectedBetweenTrain, setSelectedBetweenTrain] = useState(null);
+  const [selectedBetweenRoute, setSelectedBetweenRoute] = useState([]);
+  const [selectedBetweenLive, setSelectedBetweenLive] = useState(null);
+  const [betweenRouteError, setBetweenRouteError] = useState("");
+
+
   const getCoordinates = async (station) => {
     if (!station) return null;
     try {
@@ -336,6 +352,197 @@ function App() {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
+  // NEW: Station autocomplete. Existing API calls remain unchanged.
+  useEffect(() => {
+    if (fromQuery.trim().length < 2) {
+      setFromSuggestions([]);
+      return;
+    }
+
+    const timer = setTimeout(async () => {
+      try {
+        const response = await fetch(
+          `/api/stations/search?q=${encodeURIComponent(fromQuery.trim())}`
+        );
+        if (!response.ok) return;
+
+        const data = await response.json();
+        setFromSuggestions(Array.isArray(data) ? data : []);
+      } catch (err) {
+        console.error("From-station search failed:", err);
+      }
+    }, 400);
+
+    return () => clearTimeout(timer);
+  }, [fromQuery]);
+
+  useEffect(() => {
+    if (toQuery.trim().length < 2) {
+      setToSuggestions([]);
+      return;
+    }
+
+    const timer = setTimeout(async () => {
+      try {
+        const response = await fetch(
+          `/api/stations/search?q=${encodeURIComponent(toQuery.trim())}`
+        );
+        if (!response.ok) return;
+
+        const data = await response.json();
+        setToSuggestions(Array.isArray(data) ? data : []);
+      } catch (err) {
+        console.error("To-station search failed:", err);
+      }
+    }, 400);
+
+    return () => clearTimeout(timer);
+  }, [toQuery]);
+
+  const selectBetweenStation = (station, side) => {
+    if (side === "from") {
+      setFromStation(station);
+      setFromQuery("");
+      setFromSuggestions([]);
+    } else {
+      setToStation(station);
+      setToQuery("");
+      setToSuggestions([]);
+    }
+  };
+
+  const swapBetweenStations = () => {
+    setFromStation(toStation);
+    setToStation(fromStation);
+    setFromQuery("");
+    setToQuery("");
+    setFromSuggestions([]);
+    setToSuggestions([]);
+    setAvailableBetweenTrains([]);
+    setSelectedBetweenTrain(null);
+    setSelectedBetweenRoute([]);
+    setSelectedBetweenLive(null);
+    setBetweenError("");
+    setBetweenRouteError("");
+  };
+
+  const viewBetweenTrains = async () => {
+    if (!fromStation || !toStation) {
+      setBetweenError("Please select both stations from the suggestions.");
+      return;
+    }
+
+    if (fromStation.code === toStation.code) {
+      setBetweenError("From and To stations must be different.");
+      return;
+    }
+
+    setBetweenLoading(true);
+    setBetweenError("");
+    setAvailableBetweenTrains([]);
+    setSelectedBetweenTrain(null);
+    setSelectedBetweenRoute([]);
+    setSelectedBetweenLive(null);
+    setBetweenRouteError("");
+
+    try {
+      const response = await fetch(
+        `/api/stations/trains?from=${encodeURIComponent(fromStation.code)}&to=${encodeURIComponent(toStation.code)}`
+      );
+
+      if (!response.ok) {
+        throw new Error(`Train search failed (${response.status}).`);
+      }
+
+      const data = await response.json();
+      const trains = Array.isArray(data.trains) ? data.trains : [];
+
+      setAvailableBetweenTrains(trains);
+
+      // Scroll to the result section after results render.
+      requestAnimationFrame(() => {
+        document.getElementById("between-trains-section")?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      });
+    } catch (err) {
+      setBetweenError(err.message || "Unable to fetch trains.");
+    } finally {
+      setBetweenLoading(false);
+    }
+  };
+
+  const openBetweenTrainRoute = async (trainItem) => {
+    const number = trainItem?.train?.number;
+    if (!number) return;
+
+    setSelectedBetweenTrain(trainItem);
+    setSelectedBetweenRoute([]);
+    setSelectedBetweenLive(null);
+    setBetweenRouteError("");
+    setBetweenRouteLoading(true);
+
+    try {
+      const [routeResponse, liveResponse] = await Promise.all([
+        fetch(`/api/railway/train/${encodeURIComponent(number)}/route`),
+        fetch(`/api/railway/train/${encodeURIComponent(number)}/clean`),
+      ]);
+
+      if (!routeResponse.ok) {
+        throw new Error("Could not load this train's route.");
+      }
+
+      const routeData = await routeResponse.json();
+      setSelectedBetweenRoute(
+        Array.isArray(routeData) ? routeData : []
+      );
+
+      if (liveResponse.ok) {
+        setSelectedBetweenLive(await liveResponse.json());
+      }
+    } catch (err) {
+      setBetweenRouteError(
+        err.message || "Unable to load the selected train's timeline."
+      );
+    } finally {
+      setBetweenRouteLoading(false);
+    }
+  };
+
+  // NEW: Scroll to the selected train's current station after its route renders.
+  useEffect(() => {
+    if (
+      !selectedBetweenTrain ||
+      betweenRouteLoading ||
+      selectedBetweenRoute.length === 0
+    ) {
+      return;
+    }
+
+    const timer = setTimeout(() => {
+      const currentStationElement = document.getElementById(
+        "between-current-station"
+      );
+
+      const target =
+        currentStationElement ||
+        document.getElementById("between-train-timeline");
+
+      target?.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
+    }, 150);
+
+    return () => clearTimeout(timer);
+  }, [
+    selectedBetweenTrain,
+    selectedBetweenRoute,
+    selectedBetweenLive,
+    betweenRouteLoading,
+  ]);
+
   return (
     <div className="app">
       {/* SIDEBAR OVERLAY FOR MOBILE */}
@@ -427,6 +634,115 @@ function App() {
         </header>
         {/* BODY CONTENT */}
         <div className="content">
+          {/* NEW FEATURE: FIND TRAINS BETWEEN STATIONS */}
+          <section className="panel between-stations-panel">
+            <div className="panel-header">
+              <div>
+                <h2>🚆 Find Trains Between Stations</h2>
+                <p className="panel-subtitle">
+                  Choose your source and destination stations
+                </p>
+              </div>
+            </div>
+
+            <div className="between-station-fields">
+              <div className="between-station-field">
+                <label htmlFor="between-from">From Station</label>
+                <input
+                  id="between-from"
+                  value={
+                    fromQuery ||
+                    (fromStation
+                      ? `${fromStation.name} (${fromStation.code})`
+                      : "")
+                  }
+                  placeholder="Search source station..."
+                  autoComplete="off"
+                  onChange={(e) => {
+                    setFromQuery(e.target.value);
+                    setFromStation(null);
+                    setBetweenError("");
+                  }}
+                />
+
+                {fromSuggestions.length > 0 && (
+                  <div className="station-suggestions">
+                    {fromSuggestions.map((station) => (
+                      <button
+                        type="button"
+                        key={station.code}
+                        onClick={() => selectBetweenStation(station, "from")}
+                      >
+                        <strong>{station.name}</strong>
+                        <span>{station.code}{station.city ? ` · ${station.city}` : ""}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <button
+                type="button"
+                className="between-swap-button"
+                onClick={swapBetweenStations}
+                aria-label="Swap source and destination stations"
+                title="Swap stations"
+              >
+                ⇅ <span>Swap</span>
+              </button>
+
+
+
+              <div className="between-station-field">
+                <label htmlFor="between-to">To Station</label>
+                <input
+                  id="between-to"
+                  value={
+                    toQuery ||
+                    (toStation
+                      ? `${toStation.name} (${toStation.code})`
+                      : "")
+                  }
+                  placeholder="Search destination station..."
+                  autoComplete="off"
+                  onChange={(e) => {
+                    setToQuery(e.target.value);
+                    setToStation(null);
+                    setBetweenError("");
+                  }}
+                />
+
+                {toSuggestions.length > 0 && (
+                  <div className="station-suggestions">
+                    {toSuggestions.map((station) => (
+                      <button
+                        type="button"
+                        key={station.code}
+                        onClick={() => selectBetweenStation(station, "to")}
+                      >
+                        <strong>{station.name}</strong>
+                        <span>{station.code}{station.city ? ` · ${station.city}` : ""}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {betweenError && (
+              <div className="message error">{betweenError}</div>
+            )}
+
+            <button
+              type="button"
+              className="search-button between-view-button"
+              onClick={viewBetweenTrains}
+              disabled={betweenLoading}
+            >
+              {betweenLoading ? "Finding Trains..." : "🚆 View Trains"}
+            </button>
+          </section>
+
           {/* SEARCH BOX */}
           <section className="search-panel">
             <label htmlFor="train-search">Track Live Train</label>
@@ -1081,7 +1397,281 @@ function App() {
               </section>
             </>
           )}
+          {/* NEW FEATURE: AVAILABLE TRAINS AT THE BOTTOM */}
+          <section
+            className="panel between-results-panel"
+            id="between-trains-section"
+          >
+            <div className="panel-header">
+              <div>
+                <h2>🚆 Available Trains</h2>
+                <p className="panel-subtitle">
+                  {fromStation && toStation
+                    ? `${fromStation.name} → ${toStation.name}`
+                    : "Select stations above to find trains"}
+                </p>
+              </div>
+
+              {availableBetweenTrains.length > 0 && (
+                <span className="route-count">
+                  {availableBetweenTrains.length} Trains
+                </span>
+              )}
+            </div>
+
+            {betweenLoading && (
+              <div className="between-empty">Searching available trains...</div>
+            )}
+
+            {!betweenLoading &&
+              availableBetweenTrains.length === 0 &&
+              !betweenError && (
+                <div className="between-empty">
+                  Select your stations above and click View Trains.
+                </div>
+              )}
+            {!betweenLoading &&
+              availableBetweenTrains.length === 0 &&
+              fromStation &&
+              toStation &&
+              !betweenError && (
+                <div className="between-empty">
+                  No trains were returned for this station pair.
+                </div>
+              )}
+
+            {availableBetweenTrains.map((item) => {
+              const t = item.train || {};
+              const duration = Number(item.duration);
+              const durationText = Number.isFinite(duration)
+                ? `${Math.floor(duration / 60)}h ${duration % 60}m`
+                : "Duration unavailable";
+
+              const isSelected =
+                selectedBetweenTrain?.train?.number === t.number;
+
+              return (
+                <button
+                  type="button"
+                  className={`between-train-card ${isSelected ? "selected" : ""}`}
+                  key={t.number}
+                  onClick={() => openBetweenTrainRoute(item)}
+                >
+                  <div className="between-train-card-header">
+                    <div>
+                      <span className="between-train-number">{t.number}</span>
+                      <h3>{t.name || "Train name unavailable"}</h3>
+                      <p>{t.type || "Train type unavailable"}</p>
+                    </div>
+                    <span className="between-train-open">
+                      {isSelected ? "Selected ✓" : "View Route ↗"}
+                    </span>
+                  </div>
+
+                  <div className="between-times">
+                    <div>
+                      <strong>{item.from?.departure || "--:--"}</strong>
+                      <span>{item.from?.name || fromStation?.name}</span>
+                      <small>Departure</small>
+                    </div>
+
+                    <div className="between-duration">
+                      <span>──────→</span>
+                      <small>{durationText}</small>
+                    </div>
+
+                    <div>
+                      <strong>{item.to?.arrival || "--:--"}</strong>
+                      <span>{item.to?.name || toStation?.name}</span>
+                      <small>Arrival</small>
+                    </div>
+                  </div>
+                  <div className="between-train-meta">
+                    <span>📍 {item.distance ?? "—"} km</span>
+                    <span>🚉 {item.totalHaltsBetween ?? "—"} halts</span>
+                    <span>
+                      📅{" "}
+                      {Array.isArray(t.runDays) && t.runDays.length === 7
+                        ? "Daily"
+                        : Array.isArray(t.runDays) && t.runDays.length > 0
+                          ? t.runDays.join(", ").toUpperCase()
+                          : "Running days unavailable"}
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
+
+            {/* SELECTED TRAIN'S FULL ROUTE */}
+            {selectedBetweenTrain && (
+              <section
+                className="between-timeline-panel"
+                id="between-train-timeline"
+              >
+                <div className="panel-header">
+                  <div>
+                    <h2>Full Train Timeline</h2>
+                    <p className="panel-subtitle">
+                      {selectedBetweenTrain.train?.number} ·{" "}
+                      {selectedBetweenTrain.train?.name}
+                    </p>
+                  </div>
+                </div>
+
+                {betweenRouteLoading && (
+                  <div className="between-empty">Loading train route...</div>
+                )}
+
+                {betweenRouteError && (
+                  <div className="message error">{betweenRouteError}</div>
+                )}
+
+                {!betweenRouteLoading &&
+                  !betweenRouteError &&
+                  selectedBetweenRoute.length === 0 && (
+                    <div className="between-empty">
+                      No station-by-station route data was returned.
+                    </div>
+                  )}
+
+                {!betweenRouteLoading &&
+                  selectedBetweenRoute.length > 0 && (
+                    <div className="between-timeline-list">
+                      {selectedBetweenRoute
+                        .filter((stop) => stop && (stop.name || stop.stationName))
+                        .slice()
+                        .sort(
+                          (a, b) =>
+                            Number(a.sequence) - Number(b.sequence)
+                        )
+                        .map((stop, index, stops) => {
+                          const name = stop.name || stop.stationName || "";
+                          const code = stop.code || stop.stationCode || "";
+                          const liveCurrent =
+                            selectedBetweenLive?.currentStation || "";
+                          const liveNext =
+                            selectedBetweenLive?.nextStation || "";
+
+                          const normalize = (value) =>
+                            String(value || "")
+                              .trim()
+                              .toLowerCase()
+                              .replace(/\s+/g, " ");
+
+                          const isCurrent =
+                            normalize(name) === normalize(liveCurrent) ||
+                            normalize(code) === normalize(liveCurrent);
+
+                          const isNext =
+                            normalize(name) === normalize(liveNext) ||
+                            normalize(code) === normalize(liveNext);
+
+                          const status = normalize(stop.status);
+                          const isPast =
+                            status.includes("departed") ||
+                            status.includes("completed") ||
+                            status.includes("passed");
+
+                          const formatRouteTime = (value) => {
+                            if (!value) return "--:--";
+
+                            const text = String(value);
+
+                            // Keep API times such as 03:20 as-is.
+                            if (/^\d{1,2}:\d{2}/.test(text)) {
+                              return text.slice(0, 5);
+                            }
+                            const date = new Date(value);
+                            return Number.isNaN(date.getTime())
+                              ? "--:--"
+                              : date.toLocaleTimeString("en-IN", {
+                                hour: "2-digit",
+                                minute: "2-digit",
+                                hour12: false,
+                              });
+                          };
+
+                          return (
+                            <div
+                              key={`${code || name}-${stop.sequence ?? index}`}
+                              id={isCurrent ? "between-current-station" : undefined}
+                              className={`between-timeline-row ${isCurrent ? "current" : ""
+                                } ${isNext ? "next" : ""} ${isPast ? "past" : ""
+                                }`}
+                            >
+                              <div className="between-timeline-time">
+                                <strong>
+                                  {formatRouteTime(stop.scheduledArrival)}
+                                </strong>
+                                <small>Arrival</small>
+                                {stop.actualArrival && (
+                                  <span>
+                                    Actual: {formatRouteTime(stop.actualArrival)}
+                                  </span>
+                                )}
+                              </div>
+
+                              <div className="between-timeline-rail">
+                                {index > 0 && <span className="between-rail-line top" />}
+                                <span className="between-station-dot">
+                                  {isCurrent ? "🚆" : ""}
+                                </span>
+                                {index < stops.length - 1 && (
+                                  <span className="between-rail-line bottom" />
+                                )}
+                              </div>
+
+                              <div className="between-timeline-station">
+                                <strong>{name}</strong>
+                                {code && <small>{code}</small>}
+
+                                <div className="between-timeline-meta">
+                                  {stop.distance != null && (
+                                    <span>{stop.distance} km</span>
+                                  )}
+                                  {stop.platform && (
+                                    <span>Platform {stop.platform}</span>
+                                  )}
+                                </div>
+
+                                {isCurrent && (
+                                  <span className="between-current-badge">
+                                    🚆 Current Station
+                                  </span>
+                                )}
+                                {isNext && !isCurrent && (
+                                  <span className="between-next-badge">
+                                    Next Station
+                                  </span>
+                                )}
+                                {!isCurrent && !isNext && isPast && (
+                                  <span className="between-past-badge">
+                                    Passed
+                                  </span>
+                                )}
+                              </div>
+
+                              <div className="between-timeline-time departure">
+                                <strong>
+                                  {formatRouteTime(stop.scheduledDeparture)}
+                                </strong>
+                                <small>Departure</small>
+                                {stop.actualDeparture && (
+                                  <span>
+                                    Actual: {formatRouteTime(stop.actualDeparture)}
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+                          );
+                        })}
+                    </div>
+                  )}
+              </section>
+            )}
+          </section>
         </div>
+
       </main>
       {/* MOBILE BOTTOM NAVIGATION */}
       <nav className="mobile-nav">
