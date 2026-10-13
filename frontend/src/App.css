@@ -65,6 +65,7 @@ button {
   margin: 0;
   font-size: 20px;
   font-weight: 800;
+  color: #e2ecfa;
 }
 
 .brand h1 span {
@@ -1769,6 +1770,119 @@ button {
   .between-timeline-station > strong {
     font-size: 12px;
   }
+}
+
+/* Smart Train Alerts - additive styles */
+.smart-alert-controls {
+  margin-top: 20px;
+}
+
+.notification-enable-button {
+  padding: 11px 16px;
+  border: 1px solid #2563eb;
+  border-radius: 9px;
+  background: #2563eb;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.notification-enable-button:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.notification-permission-message {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.smart-alert-history {
+  margin-top: 24px;
+}
+
+.smart-alert-history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.smart-alert-history-header h3 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.smart-alert-history-header span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.no-smart-alerts {
+  padding: 18px 12px;
+  color: #64748b;
+  text-align: center;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+}
+
+.smart-alert-list {
+  display: grid;
+  gap: 12px;
+}
+
+.smart-alert-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #64748b;
+  border-radius: 10px;
+  background: var(--card-bg, #fff);
+}
+
+.smart-alert-item.danger {
+  border-left-color: #dc2626;
+}
+
+.smart-alert-item.warning {
+  border-left-color: #d97706;
+}
+
+.smart-alert-item.ai {
+  border-left-color: #7c3aed;
+}
+
+.smart-alert-item.info {
+  border-left-color: #2563eb;
+}
+
+.smart-alert-item-icon {
+  font-size: 21px;
+}
+
+.smart-alert-item-content {
+  min-width: 0;
+}
+
+.smart-alert-item-content strong {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.smart-alert-item-content p {
+  margin: 0 0 7px;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.smart-alert-item-content small {
+  color: #64748b;
+  font-size: 11px;
 }
 
 /* =========================================================

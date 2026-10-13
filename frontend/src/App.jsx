@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import "./App.css";
 import "leaflet/dist/leaflet.css";
 import { maplibreGL } from "@maplibre/maplibre-gl-leaflet";
@@ -143,6 +143,14 @@ function App() {
   const [history, setHistory] = useState([]);
   const [prediction, setPrediction] = useState(null);
   const [alert, setAlert] = useState(null);
+  // Additional smart train alerts
+  const [alertHistory, setAlertHistory] = useState([]);
+  const [browserNotificationsEnabled, setBrowserNotificationsEnabled] =
+    useState(false);
+  const [notificationMessage, setNotificationMessage] = useState("");
+
+  const previousTrainSnapshot = useRef(null);
+  const seenAlertKeys = useRef(new Set());
   const [activeSection, setActiveSection] = useState("dashboard");
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [route, setRoute] = useState([]);
@@ -351,6 +359,176 @@ function App() {
     }
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
+
+
+  const enableBrowserNotifications = async () => {
+    if (!("Notification" in window)) {
+      setNotificationMessage(
+        "Browser notifications are not supported."
+      );
+      return;
+    }
+
+    try {
+      const permission = await Notification.requestPermission();
+
+      if (permission === "granted") {
+        setBrowserNotificationsEnabled(true);
+        setNotificationMessage(
+          "Browser notifications enabled."
+        );
+      } else {
+        setBrowserNotificationsEnabled(false);
+        setNotificationMessage(
+          "Notification permission was not granted."
+        );
+      }
+    } catch (err) {
+      setNotificationMessage(
+        "Unable to enable browser notifications."
+      );
+    }
+  };
+
+  useEffect(() => {
+    if (!train) return;
+
+    const current = {
+      trainNumber: String(train.trainNumber || trainNumber),
+      delay: Number(train.delayMinutes) || 0,
+      currentStation: String(train.currentStation || "").trim(),
+      nextStation: String(train.nextStation || "").trim(),
+    };
+
+    const previous = previousTrainSnapshot.current;
+    previousTrainSnapshot.current = current;
+
+    const emitAlert = (type, title, message) => {
+      const key = [
+        current.trainNumber,
+        type,
+        message,
+      ].join("|");
+
+      // Same alert baar-baar add mat karo.
+      if (seenAlertKeys.current.has(key)) return;
+
+      seenAlertKeys.current.add(key);
+
+      const entry = {
+        id: key,
+        type,
+        title,
+        message,
+        trainNumber: current.trainNumber,
+        createdAt: new Date().toLocaleTimeString("en-IN", {
+          hour: "2-digit",
+          minute: "2-digit",
+        }),
+      };
+
+      setAlertHistory((items) => [entry, ...items].slice(0, 10));
+
+      if (
+        browserNotificationsEnabled &&
+        "Notification" in window &&
+        Notification.permission === "granted"
+      ) {
+        try {
+          new Notification(title, {
+            body: message,
+            tag: key,
+          });
+        } catch (err) {
+          console.error("Notification failed:", err);
+        }
+      }
+    };
+
+    // New train ki initial condition check karo.
+    const isNewTrain =
+      !previous ||
+      previous.trainNumber !== current.trainNumber;
+
+    if (current.delay >= 60) {
+      emitAlert(
+        "danger",
+        "Critical Delay Alert",
+        `Train ${current.trainNumber} is delayed by ${current.delay} minutes.`
+      );
+    } else if (current.delay >= 30) {
+      emitAlert(
+        "warning",
+        "Delay Warning",
+        `Train ${current.trainNumber} is delayed by ${current.delay} minutes.`
+      );
+    }
+
+    // AI prediction ko available hone par check karo.
+    const predictedDelay = Number(
+      prediction?.predictedDelay15Min
+    );
+
+    if (
+      prediction?.predictedDelay15Min != null &&
+      Number.isFinite(predictedDelay) &&
+      predictedDelay > current.delay + 10
+    ) {
+      emitAlert(
+        "ai",
+        "AI Delay Prediction",
+        `AI predicts a delay of ${predictedDelay} minutes for train ${current.trainNumber}.`
+      );
+    }
+
+    if (isNewTrain) return;
+
+    // Refresh ke baad delay mein significant increase.
+    if (current.delay - previous.delay >= 10) {
+      emitAlert(
+        "warning",
+        "Delay Increased",
+        `Train ${current.trainNumber} delay increased from ${previous.delay} to ${current.delay} minutes.`
+      );
+    }
+
+    // Delay threshold cross hone par alert.
+    if (previous.delay < 60 && current.delay >= 60) {
+      emitAlert(
+        "danger",
+        "Critical Delay Threshold",
+        `Train ${current.trainNumber} has crossed 60 minutes of delay.`
+      );
+    }
+
+    // Station changes ko detect karo.
+    if (
+      previous.currentStation &&
+      current.currentStation &&
+      previous.currentStation.toLowerCase() !==
+      current.currentStation.toLowerCase()
+    ) {
+      emitAlert(
+        "info",
+        "Current Station Updated",
+        `Train ${current.trainNumber} current station is now ${current.currentStation}.`
+      );
+    }
+
+    if (
+      previous.nextStation &&
+      current.nextStation &&
+      previous.nextStation.toLowerCase() !==
+      current.nextStation.toLowerCase()
+    ) {
+      emitAlert(
+        "info",
+        "Next Station Updated",
+        `Train ${current.trainNumber} next station is now ${current.nextStation}.`
+      );
+    }
+  }, [train, trainNumber, prediction, browserNotificationsEnabled]);
+
 
   // NEW: Station autocomplete. Existing API calls remain unchanged.
   useEffect(() => {
@@ -1394,6 +1572,67 @@ function App() {
                     <p>No critical track or delay warnings found.</p>
                   </div>
                 )}
+
+                <div className="smart-alert-controls">
+                  <button
+                    type="button"
+                    className="notification-enable-button"
+                    onClick={enableBrowserNotifications}
+                    disabled={browserNotificationsEnabled}
+                  >
+                    {browserNotificationsEnabled
+                      ? "✓ Notifications Enabled"
+                      : "🔔 Enable Browser Notifications"}
+                  </button>
+
+                  {notificationMessage && (
+                    <p className="notification-permission-message">
+                      {notificationMessage}
+                    </p>
+                  )}
+                </div>
+
+                <div className="smart-alert-history">
+                  <div className="smart-alert-history-header">
+                    <h3>Recent Train Alerts</h3>
+                    <span>{alertHistory.length} alerts</span>
+                  </div>
+
+                  {alertHistory.length === 0 ? (
+                    <p className="no-smart-alerts">
+                      No new alerts yet. Search or refresh a train to monitor
+                      its latest available status.
+                    </p>
+                  ) : (
+                    <div className="smart-alert-list">
+                      {alertHistory.map((item) => (
+                        <article
+                          className={`smart-alert-item ${item.type}`}
+                          key={item.id}
+                        >
+                          <div className="smart-alert-item-icon">
+                            {item.type === "danger"
+                              ? "⚠️"
+                              : item.type === "ai"
+                                ? "🤖"
+                                : item.type === "info"
+                                  ? "📍"
+                                  : "🔔"}
+                          </div>
+
+                          <div className="smart-alert-item-content">
+                            <strong>{item.title}</strong>
+                            <p>{item.message}</p>
+                            <small>
+                              Train {item.trainNumber} · {item.createdAt}
+                            </small>
+                          </div>
+                        </article>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
               </section>
             </>
           )}
