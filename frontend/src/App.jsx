@@ -774,7 +774,7 @@ function App() {
             className={`nav-item ${activeSection === "alerts" ? "active" : ""}`}
             onClick={() => scrollToSection("alerts-section", "alerts")}
           >
-            <span>♧</span> Alerts
+            <span>⩍</span> Alerts
           </button>
         </nav>
 
@@ -805,8 +805,15 @@ function App() {
 
           <div className="top-actions">
             <div className="profile">
-              <div className="avatar">AI</div>
-              <span>Ajay Kushwaha</span>
+              <button
+              type="button"
+              className={'avatar ${activeSection === "alerts" ? "active" : ""}'}
+              onClick={() => scrollToSection("alerts-section", "alerts")}>
+                <span>⩍</span>
+              </button>
+
+              <button>
+              </button>
             </div>
           </div>
         </header>
@@ -814,14 +821,6 @@ function App() {
         <div className="content">
           {/* NEW FEATURE: FIND TRAINS BETWEEN STATIONS */}
           <section className="panel between-stations-panel">
-            <div className="panel-header">
-              <div>
-                <h2>🚆 Find Trains Between Stations</h2>
-                <p className="panel-subtitle">
-                  Choose your source and destination stations
-                </p>
-              </div>
-            </div>
 
             <div className="between-station-fields">
               <div className="between-station-field">
@@ -834,7 +833,7 @@ function App() {
                       ? `${fromStation.name} (${fromStation.code})`
                       : "")
                   }
-                  placeholder="Search source station..."
+                  placeholder="From"
                   autoComplete="off"
                   onChange={(e) => {
                     setFromQuery(e.target.value);
@@ -866,7 +865,7 @@ function App() {
                 aria-label="Swap source and destination stations"
                 title="Swap stations"
               >
-                ⇅ <span>Swap</span>
+                <div className="swap-icon">⇄</div>
               </button>
 
 
@@ -881,7 +880,7 @@ function App() {
                       ? `${toStation.name} (${toStation.code})`
                       : "")
                   }
-                  placeholder="Search destination station..."
+                  placeholder="Destination"
                   autoComplete="off"
                   onChange={(e) => {
                     setToQuery(e.target.value);
@@ -917,7 +916,7 @@ function App() {
               onClick={viewBetweenTrains}
               disabled={betweenLoading}
             >
-              {betweenLoading ? "Finding Trains..." : "🚆 View Trains"}
+              {betweenLoading ? "Finding Trains..." : "View Trains"}
             </button>
           </section>
 
@@ -928,7 +927,7 @@ function App() {
               <input
                 id="train-search"
                 type="text"
-                placeholder="Enter Train Number (e.g. 12919, 12002)..."
+                placeholder="Enter Train Number"
                 value={trainNumber}
                 onChange={(e) => setTrainNumber(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && searchTrain()}
