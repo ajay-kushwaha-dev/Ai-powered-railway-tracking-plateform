@@ -1070,3 +1070,833 @@ trainNumber,trainName,currentStation,nextStation,delayMinutes,speedKmph,status,r
 ,,,,0,0.0,,2026-09-16T12:27:31.001412
 ,,,,0,0.0,,2026-09-16T12:27:31.04047
 ,,,,0,0.0,,2026-09-16T12:27:31.069273
+,,,,0,0.0,,2026-09-16T12:32:30.89304
+,,,,0,0.0,,2026-09-16T12:32:30.978946
+,,,,0,0.0,,2026-09-16T12:32:31.011606
+,,,,0,0.0,,2026-09-16T12:32:31.042341
+,,,,0,0.0,,2026-09-16T12:37:30.959434
+,,,,0,0.0,,2026-09-16T12:37:30.992571
+,,,,0,0.0,,2026-09-16T12:37:31.028414
+,,,,0,0.0,,2026-09-16T12:37:31.053849
+,,,,0,0.0,,2026-09-16T12:42:30.894343
+,,,,0,0.0,,2026-09-16T12:42:30.923307
+,,,,0,0.0,,2026-09-16T12:42:30.952718
+,,,,0,0.0,,2026-09-16T12:42:30.984185
+,,,,0,0.0,,2026-09-16T12:47:30.949521
+,,,,0,0.0,,2026-09-16T12:47:30.98925
+,,,,0,0.0,,2026-09-16T12:47:31.0201
+,,,,0,0.0,,2026-09-16T12:47:31.053175
+,,,,0,0.0,,2026-09-16T12:52:32.996096
+,,,,0,0.0,,2026-09-16T12:52:33.029422
+,,,,0,0.0,,2026-09-16T12:52:33.058405
+,,,,0,0.0,,2026-09-16T12:52:33.10861
+,,,,0,0.0,,2026-09-16T12:57:30.892039
+,,,,0,0.0,,2026-09-16T12:57:31.138836
+,,,,0,0.0,,2026-09-16T12:57:31.169729
+,,,,0,0.0,,2026-09-16T12:57:31.204832
+,,,,0,0.0,,2026-09-16T13:02:30.957034
+,,,,0,0.0,,2026-09-16T13:02:31.05537
+,,,,0,0.0,,2026-09-16T13:02:31.096697
+,,,,0,0.0,,2026-09-16T13:02:31.172262
+,,,,0,0.0,,2026-09-16T13:07:30.994519
+,,,,0,0.0,,2026-09-16T13:07:31.234657
+,,,,0,0.0,,2026-09-16T13:07:31.275004
+,,,,0,0.0,,2026-09-16T13:07:31.341981
+,,,,0,0.0,,2026-09-16T13:12:30.900308
+,,,,0,0.0,,2026-09-16T13:12:30.939688
+,,,,0,0.0,,2026-09-16T13:12:30.97369
+,,,,0,0.0,,2026-09-16T13:12:31.015992
+12919,Malwa SF Express,Mohammadkhera,Shujalpur,9,0.0,running,2026-09-18T12:28:02.776882
+12920,Malwa SF Express,Taraori,Karnal,5,0.0,running,2026-09-18T12:28:02.974245
+12925,Paschim SF Express,Sanahwal,Ludhiana Jn,38,0.0,running,2026-09-18T12:28:03.119164
+12926,Paschim SF Express,Faridabad,Mathura Jn,49,0.0,running,2026-09-18T12:28:03.262184
+12919,Malwa SF Express,Mohammadkhera,Shujalpur,9,0.0,running,2026-09-18T12:33:02.408438
+12920,Malwa SF Express,Bhaini Khurd,Karnal,4,0.0,running,2026-09-18T12:33:02.544061
+12925,Paschim SF Express,Ludhiana Jn,Phagwara Jn,13,0.0,running,2026-09-18T12:33:02.760406
+12926,Paschim SF Express,Faridabad,Mathura Jn,56,0.0,running,2026-09-18T12:33:02.900247
+12919,Malwa SF Express,Mohammadkhera,Shujalpur,9,0.0,running,2026-09-18T12:38:02.515142
+12920,Malwa SF Express,Karnal,Panipat Jn,6,0.0,running,2026-09-18T12:38:02.686936
+12925,Paschim SF Express,Ludhiana Jn,Phagwara Jn,13,0.0,running,2026-09-18T12:38:02.825892
+12926,Paschim SF Express,Ballabgarh,Mathura Jn,56,0.0,running,2026-09-18T12:38:02.97918
+12919,Malwa SF Express,Shujalpur,Kalapipal,15,0.0,running,2026-09-18T12:43:02.452627
+12920,Malwa SF Express,Karnal,Panipat Jn,7,0.0,running,2026-09-18T12:43:02.613158
+12925,Paschim SF Express,Ladhowal,Phagwara Jn,14,0.0,running,2026-09-18T12:43:02.771088
+12926,Paschim SF Express,Piyala Block Hut,Mathura Jn,53,0.0,running,2026-09-18T12:43:02.930445
+12919,Malwa SF Express,Shujalpur,Kalapipal,15,0.0,running,2026-09-18T12:48:02.470879
+12920,Malwa SF Express,Gharaunda,Panipat Jn,5,0.0,running,2026-09-18T12:48:02.629648
+12925,Paschim SF Express,Phillaur Jn,Phagwara Jn,18,0.0,running,2026-09-18T12:48:02.836605
+12926,Paschim SF Express,Asaoti,Mathura Jn,50,0.0,running,2026-09-18T12:48:02.981747
+12919,Malwa SF Express,Shujalpur,Kalapipal,18,0.0,running,2026-09-18T12:53:02.512576
+12920,Malwa SF Express,Gharaunda,Panipat Jn,8,0.0,running,2026-09-18T12:53:02.701983
+12925,Paschim SF Express,Bhattian,Phagwara Jn,16,0.0,running,2026-09-18T12:53:02.866041
+12926,Paschim SF Express,Rundhi,Mathura Jn,37,0.0,running,2026-09-18T12:53:02.996737
+12919,Malwa SF Express,Nishatpura,Vidisha,44,0.0,running,2026-09-18T12:58:02.392588
+12920,Malwa SF Express,Kohand Halt,Panipat Jn,10,0.0,running,2026-09-18T12:58:02.544952
+12925,Paschim SF Express,Bhattian,Phagwara Jn,17,0.0,running,2026-09-18T12:58:02.588312
+12926,Paschim SF Express,Rundhi,Mathura Jn,37,0.0,running,2026-09-18T12:58:02.73635
+12919,Malwa SF Express,Nishatpura,Vidisha,48,0.0,running,2026-09-18T13:03:02.436663
+12920,Malwa SF Express,Panipat Jn,Sonipat,8,0.0,running,2026-09-18T13:03:02.605803
+12925,Paschim SF Express,Goraya,Phagwara Jn,13,0.0,running,2026-09-18T13:03:02.760514
+12926,Paschim SF Express,Sholaka,Mathura Jn,35,0.0,running,2026-09-18T13:03:02.939755
+12919,Malwa SF Express,Nishatpura,Vidisha,48,0.0,running,2026-09-18T13:08:02.415903
+12920,Malwa SF Express,Panipat Jn,Sonipat,8,0.0,running,2026-09-18T13:08:02.559787
+12925,Paschim SF Express,Goraya,Phagwara Jn,13,0.0,running,2026-09-18T13:08:02.735827
+12926,Paschim SF Express,Banchari,Mathura Jn,32,0.0,running,2026-09-18T13:08:02.890448
+12919,Malwa SF Express,Kohand Halt,Karnal,266,0.0,running,2026-09-21T04:46:41.380382
+12920,Malwa SF Express,Sangar,Jammu Tawi,20,0.0,running,2026-09-21T04:46:41.810919
+12925,Paschim SF Express,Tugalakabad,Hazrat Nizamuddin Jn,20,0.0,running,2026-09-21T04:46:42.003161
+12926,Paschim SF Express,Lal Kalan,SAS Nagar Mohali,2,0.0,running,2026-09-21T04:46:42.199543
+12919,Malwa SF Express,Gharaunda,Karnal,267,0.0,running,2026-09-21T04:51:40.779588
+12920,Malwa SF Express,Bajalta,Jammu Tawi,14,0.0,running,2026-09-21T04:51:40.943369
+12925,Paschim SF Express,Hazrat Nizamuddin Jn,New Delhi,20,0.0,running,2026-09-21T04:51:41.10762
+12926,Paschim SF Express,Samrala,SAS Nagar Mohali,-4,0.0,running,2026-09-21T04:51:41.298583
+12919,Malwa SF Express,Gharaunda,Karnal,267,0.0,running,2026-09-21T04:54:09.257633
+12920,Malwa SF Express,Bajalta,Jammu Tawi,14,0.0,running,2026-09-21T04:54:09.467334
+12925,Paschim SF Express,Hazrat Nizamuddin Jn,New Delhi,27,0.0,running,2026-09-21T04:54:09.629019
+12926,Paschim SF Express,Samrala,SAS Nagar Mohali,-3,0.0,running,2026-09-21T04:54:09.70663
+12919,Malwa SF Express,Bazida Jatan,Karnal,265,0.0,running,2026-09-21T04:59:08.919483
+12920,Malwa SF Express,Bajalta,Jammu Tawi,14,0.0,running,2026-09-21T04:59:09.045767
+12925,Paschim SF Express,Hazrat Nizamuddin Jn,New Delhi,27,0.0,running,2026-09-21T04:59:09.181591
+12926,Paschim SF Express,Khamanon,SAS Nagar Mohali,-14,0.0,running,2026-09-21T04:59:09.31902
+12919,Malwa SF Express,Bazida Jatan,Karnal,277,0.0,running,2026-09-21T05:04:09.046531
+12920,Malwa SF Express,Jammu Tawi,Martyr Captain Sunil Kumar Choudhary Kathua,13,0.0,running,2026-09-21T05:04:09.190142
+12925,Paschim SF Express,Hazrat Nizamuddin Jn,New Delhi,27,0.0,running,2026-09-21T05:04:09.323142
+12926,Paschim SF Express,Khamanon,SAS Nagar Mohali,-14,0.0,running,2026-09-21T05:04:09.44646
+12919,Malwa SF Express,Sehore,Sant Hirdaram Nagar Jn,1,0.0,running,2026-09-21T10:43:06.676912
+12920,Malwa SF Express,Mandi Gobind Garh,Sirhind Jn,3,0.0,running,2026-09-21T10:43:07.014348
+12925,Paschim SF Express,Kim,Bharuch Jn,-2,0.0,running,2026-09-21T10:43:07.183885
+12926,Paschim SF Express,New Delhi,Faridabad,-11,0.0,running,2026-09-21T10:43:07.321606
+12919,Malwa SF Express,Sehore,Sant Hirdaram Nagar Jn,2,0.0,running,2026-09-21T10:48:06.407055
+12920,Malwa SF Express,Sirhind Jn,Ambala Cantt Jn,0,0.0,running,2026-09-21T10:48:06.747721
+12925,Paschim SF Express,Kosamba Jn,Bharuch Jn,-1,0.0,running,2026-09-21T10:48:06.903256
+12926,Paschim SF Express,New Delhi,Faridabad,-10,0.0,running,2026-09-21T10:48:07.065237
+12919,Malwa SF Express,Pachawan,Sant Hirdaram Nagar Jn,5,0.0,running,2026-09-21T10:53:06.418909
+12920,Malwa SF Express,Sirhind Jn,Ambala Cantt Jn,5,0.0,running,2026-09-21T10:53:06.628817
+12925,Paschim SF Express,Kosamba Jn,Bharuch Jn,4,0.0,running,2026-09-21T10:53:06.856539
+12926,Paschim SF Express,New Delhi,Faridabad,-10,0.0,running,2026-09-21T10:53:06.993874
+12919,Malwa SF Express,Pachawan,Sant Hirdaram Nagar Jn,6,0.0,running,2026-09-21T10:58:06.414678
+12920,Malwa SF Express,Sarai Banjara,Ambala Cantt Jn,-1,0.0,running,2026-09-21T10:58:06.577657
+12925,Paschim SF Express,Panoli,Bharuch Jn,4,0.0,running,2026-09-21T10:58:06.756888
+12926,Paschim SF Express,New Delhi,Faridabad,-10,0.0,running,2026-09-21T10:58:06.922889
+12919,Malwa SF Express,Phanda,Sant Hirdaram Nagar Jn,1,0.0,running,2026-09-21T11:03:06.412631
+12920,Malwa SF Express,Sarai Banjara,Ambala Cantt Jn,0,0.0,running,2026-09-21T11:03:06.661548
+12925,Paschim SF Express,Ankleshwar Jn,Bharuch Jn,2,0.0,running,2026-09-21T11:03:06.857977
+12926,Paschim SF Express,New Delhi,Faridabad,-10,0.0,running,2026-09-21T11:03:07.093671
+12919,Malwa SF Express,Bakanian Bhaunri,Sant Hirdaram Nagar Jn,-6,0.0,running,2026-09-21T11:08:06.378597
+12920,Malwa SF Express,Rajpura Jn,Ambala Cantt Jn,1,0.0,running,2026-09-21T11:08:06.608241
+12925,Paschim SF Express,Ankleshwar Jn,Bharuch Jn,2,0.0,running,2026-09-21T11:08:06.825879
+12926,Paschim SF Express,Pragati Maidan,Faridabad,-2,0.0,running,2026-09-21T11:08:07.022747
+12919,Malwa SF Express,Bakanian Bhaunri,Sant Hirdaram Nagar Jn,8,0.0,running,2026-09-21T11:13:06.417359
+12920,Malwa SF Express,Sambhu,Ambala Cantt Jn,-4,0.0,running,2026-09-21T11:13:06.69591
+12925,Paschim SF Express,Bharuch Jn,Vadodara Jn,1,0.0,running,2026-09-21T11:13:06.845838
+12926,Paschim SF Express,Shivaji Bridge,Faridabad,4,0.0,running,2026-09-21T11:13:06.983898
+12919,Malwa SF Express,Sant Hirdaram Nagar Jn,Bhopal Jn,-12,0.0,running,2026-09-21T11:18:06.521006
+12920,Malwa SF Express,Ambala City,Ambala Cantt Jn,-7,0.0,running,2026-09-21T11:18:06.894846
+12925,Paschim SF Express,Chavaj,Vadodara Jn,3,0.0,running,2026-09-21T11:18:07.319309
+12926,Paschim SF Express,Pragati Maidan,Faridabad,9,0.0,running,2026-09-21T11:18:07.522123
+12919,Malwa SF Express,Baktal,Sehore,5,0.0,running,2026-09-23T10:41:52.141187
+12920,Malwa SF Express,Chawapall,Khanna,22,0.0,running,2026-09-23T10:41:52.406308
+12925,Paschim SF Express,Kosamba Jn,Bharuch Jn,-5,0.0,running,2026-09-23T10:41:52.598458
+12926,Paschim SF Express,Sadar Bazar,New Delhi,11,0.0,running,2026-09-23T10:41:52.751285
+12919,Malwa SF Express,Sehore,Sant Hirdaram Nagar Jn,5,0.0,running,2026-09-23T10:46:51.892595
+12920,Malwa SF Express,Khanna,Sirhind Jn,17,0.0,running,2026-09-23T10:46:52.064205
+12925,Paschim SF Express,Hathuran,Bharuch Jn,-3,0.0,running,2026-09-23T10:46:52.264474
+12926,Paschim SF Express,Sadar Bazar,New Delhi,11,0.0,running,2026-09-23T10:46:52.448198
+12919,Malwa SF Express,Sehore,Sant Hirdaram Nagar Jn,10,0.0,running,2026-09-23T10:51:51.985322
+12920,Malwa SF Express,Khanna,Sirhind Jn,19,0.0,running,2026-09-23T10:51:52.21989
+12925,Paschim SF Express,Sanjali,Bharuch Jn,-6,0.0,running,2026-09-23T10:51:53.72701
+12926,Paschim SF Express,New Delhi,Faridabad,0,0.0,running,2026-09-23T10:51:54.047824
+12919,Malwa SF Express,Pachwan,Sant Hirdaram Nagar Jn,8,0.0,running,2026-09-23T10:56:51.719786
+12920,Malwa SF Express,Govindgarh,Sirhind Jn,18,0.0,running,2026-09-23T10:56:51.865745
+12925,Paschim SF Express,Ankleshwar Jn,Bharuch Jn,2,0.0,running,2026-09-23T10:56:51.909896
+12926,Paschim SF Express,New Delhi,Faridabad,0,0.0,running,2026-09-23T10:56:52.057751
+12919,Malwa SF Express,Phanda,Sant Hirdaram Nagar Jn,1,0.0,running,2026-09-23T11:01:51.860719
+12920,Malwa SF Express,Sirhind Jn,Ambala Cantt Jn,15,0.0,running,2026-09-23T11:01:52.006221
+12925,Paschim SF Express,Ankleshwar Jn,Bharuch Jn,3,0.0,running,2026-09-23T11:01:52.18274
+12926,Paschim SF Express,New Delhi,Faridabad,2,0.0,running,2026-09-23T11:01:52.312711
+12919,Malwa SF Express,Bakanian Bhaunri,Sant Hirdaram Nagar Jn,-6,0.0,running,2026-09-23T11:06:51.719912
+12920,Malwa SF Express,Sirhind Jn,Ambala Cantt Jn,19,0.0,running,2026-09-23T11:06:51.890171
+12925,Paschim SF Express,Ankleshwar Jn,Bharuch Jn,3,0.0,running,2026-09-23T11:06:52.036175
+12926,Paschim SF Express,New Delhi,Faridabad,1,0.0,running,2026-09-23T11:06:52.170642
+12919,Malwa SF Express,Bakanian Bhaunri,Sant Hirdaram Nagar Jn,-4,0.0,running,2026-09-23T11:11:51.784481
+12920,Malwa SF Express,Sadhoo Garh,Ambala Cantt Jn,18,0.0,running,2026-09-23T11:11:51.943598
+12925,Paschim SF Express,Bharuch Jn,Vadodara Jn,2,0.0,running,2026-09-23T11:11:52.08274
+12926,Paschim SF Express,Shivaji Bridge,Faridabad,4,0.0,running,2026-09-23T11:11:52.219781
+12919,Malwa SF Express,Sant Hirdaram Nagar Jn,Bhopal Jn,-8,0.0,running,2026-09-23T11:16:51.800171
+12920,Malwa SF Express,Sarai Banjara,Ambala Cantt Jn,16,0.0,running,2026-09-23T11:16:51.930916
+12925,Paschim SF Express,Bharuch Jn,Vadodara Jn,1,0.0,running,2026-09-23T11:16:52.127279
+12926,Paschim SF Express,Tilak Bridge,Faridabad,9,0.0,running,2026-09-23T11:16:52.271323
+12919,Malwa SF Express,Sant Hirdaram Nagar Jn,Bhopal Jn,-8,0.0,running,2026-09-23T11:21:51.942961
+12920,Malwa SF Express,Rajpura Jn,Ambala Cantt Jn,15,0.0,running,2026-09-23T11:21:52.146396
+12925,Paschim SF Express,Nabipur,Vadodara Jn,1,0.0,running,2026-09-23T11:21:52.339648
+12926,Paschim SF Express,Pragati Maidan,Faridabad,12,0.0,running,2026-09-23T11:21:52.512134
+12919,Malwa SF Express,Sant Hirdaram Nagar Jn,Bhopal Jn,-4,0.0,running,2026-09-23T11:26:53.185159
+12920,Malwa SF Express,Sambhu,Ambala Cantt Jn,11,0.0,running,2026-09-23T11:26:53.480954
+12925,Paschim SF Express,Varediya,Vadodara Jn,-1,0.0,running,2026-09-23T11:26:53.566332
+12926,Paschim SF Express,Okhla,Faridabad,12,0.0,running,2026-09-23T11:26:53.636931
+12919,Malwa SF Express,Sant Hirdaram Nagar Jn,Bhopal Jn,5,0.0,running,2026-09-23T11:31:51.72017
+12920,Malwa SF Express,Ambala City,Ambala Cantt Jn,9,0.0,running,2026-09-23T11:31:51.879212
+12925,Paschim SF Express,Palej,Vadodara Jn,-3,0.0,running,2026-09-23T11:31:51.924145
+12926,Paschim SF Express,Tuglakabad,Faridabad,10,0.0,running,2026-09-23T11:31:52.06799
+12919,Malwa SF Express,Sant Hirdaram Nagar Jn,Bhopal Jn,3,0.0,running,2026-09-23T11:36:51.740287
+12920,Malwa SF Express,Ambala City,Ambala Cantt Jn,19,0.0,running,2026-09-23T11:36:51.933247
+12925,Paschim SF Express,Miyagam Karjan,Vadodara Jn,-9,0.0,running,2026-09-23T11:36:52.122004
+12926,Paschim SF Express,Tuglakabad,Faridabad,10,0.0,running,2026-09-23T11:36:52.279231
+12919,Malwa SF Express,Sant Hirdaram Nagar Jn,Bhopal Jn,3,0.0,running,2026-09-23T11:41:51.777868
+12920,Malwa SF Express,Ambala Cantt Jn,Kurukshetra Jn,9,0.0,running,2026-09-23T11:41:51.91828
+12925,Paschim SF Express,Miyagam Karjan,Vadodara Jn,-8,0.0,running,2026-09-23T11:41:52.048267
+12926,Paschim SF Express,Tuglakabad,Faridabad,10,0.0,running,2026-09-23T11:41:52.173228
+12919,Malwa SF Express,Sant Hirdaram Nagar Jn,Bhopal Jn,3,0.0,running,2026-09-23T11:46:51.706061
+12920,Malwa SF Express,Ambala Cantt Jn,Kurukshetra Jn,6,0.0,running,2026-09-23T11:46:51.85718
+12925,Paschim SF Express,Itola,Vadodara Jn,-9,0.0,running,2026-09-23T11:46:51.996702
+12926,Paschim SF Express,Tuglakabad,Faridabad,10,0.0,running,2026-09-23T11:46:52.120994
+12919,Malwa SF Express,Sant Hirdaram Nagar Jn,Bhopal Jn,3,0.0,running,2026-09-23T11:51:51.822798
+12920,Malwa SF Express,Ambala Cantt Jn,Kurukshetra Jn,9,0.0,running,2026-09-23T11:51:52.00035
+12925,Paschim SF Express,Makar Pura,Vadodara Jn,-11,0.0,running,2026-09-23T11:51:52.167039
+12926,Paschim SF Express,Tuglakabad,Faridabad,10,0.0,running,2026-09-23T11:51:52.357633
+12919,Malwa SF Express,Sant Hirdaram Nagar Jn,Bhopal Jn,3,0.0,running,2026-09-23T11:56:51.710887
+12920,Malwa SF Express,Ambala Cantt Jn,Kurukshetra Jn,17,0.0,running,2026-09-23T11:56:51.838904
+12925,Paschim SF Express,Makar Pura,Vadodara Jn,-11,0.0,running,2026-09-23T11:56:51.966319
+12926,Paschim SF Express,Tuglakabad,Faridabad,11,0.0,running,2026-09-23T11:56:52.009406
+12919,Malwa SF Express,Sant Hirdaram Nagar Jn,Bhopal Jn,3,0.0,running,2026-09-23T12:01:51.788541
+12920,Malwa SF Express,Mohri,Kurukshetra Jn,17,0.0,running,2026-09-23T12:01:51.925427
+12925,Paschim SF Express,Vishvamitri Jn,Vadodara Jn,-10,0.0,running,2026-09-23T12:01:52.058223
+12926,Paschim SF Express,Tuglakabad,Faridabad,10,0.0,running,2026-09-23T12:01:52.206094
+12919,Malwa SF Express,Sant Hirdaram Nagar Jn,Bhopal Jn,3,0.0,running,2026-09-23T12:06:51.786168
+12920,Malwa SF Express,Shahbad Marknda,Kurukshetra Jn,15,0.0,running,2026-09-23T12:06:51.925217
+12925,Paschim SF Express,Vishvamitri Jn,Vadodara Jn,-4,0.0,running,2026-09-23T12:06:52.073095
+12926,Paschim SF Express,Tuglakabad,Faridabad,10,0.0,running,2026-09-23T12:06:52.240145
+12919,Malwa SF Express,Sant Hirdaram Nagar Jn,Bhopal Jn,3,0.0,running,2026-09-23T12:11:51.825824
+12920,Malwa SF Express,Dhirpur,Kurukshetra Jn,13,0.0,running,2026-09-23T12:11:51.956394
+12925,Paschim SF Express,Vishvamitri Jn,Vadodara Jn,2,0.0,running,2026-09-23T12:11:52.12937
+12926,Paschim SF Express,Tuglakabad,Faridabad,10,0.0,running,2026-09-23T12:11:52.32445
+12919,Malwa SF Express,Sant Hirdaram Nagar Jn,Bhopal Jn,3,0.0,running,2026-09-23T12:16:51.780389
+12920,Malwa SF Express,Dhoda Khedi,Kurukshetra Jn,12,0.0,running,2026-09-23T12:16:51.920107
+12925,Paschim SF Express,Vishvamitri Jn,Vadodara Jn,8,0.0,running,2026-09-23T12:16:52.084063
+12926,Paschim SF Express,Tuglakabad Jn Cabin,Faridabad,49,0.0,running,2026-09-23T12:16:52.247496
+12919,Malwa SF Express,Sant Hirdaram Nagar Jn,Bhopal Jn,3,0.0,running,2026-09-23T12:21:51.915212
+12920,Malwa SF Express,Kurukshetra Jn,Karnal,13,0.0,running,2026-09-23T12:21:52.14252
+12925,Paschim SF Express,Vadodara Jn,Godhra Jn,9,0.0,running,2026-09-23T12:21:52.695416
+12926,Paschim SF Express,Tuglakabad Jn Cabin,Faridabad,49,0.0,running,2026-09-23T12:21:52.953929
+12919,Malwa SF Express,Sant Hirdaram Nagar Jn,Bhopal Jn,3,0.0,running,2026-09-23T12:26:52.633801
+12920,Malwa SF Express,Kurukshetra Jn,Karnal,16,0.0,running,2026-09-23T12:26:52.876982
+12925,Paschim SF Express,Vadodara Jn,Godhra Jn,9,0.0,running,2026-09-23T12:26:53.046403
+12926,Paschim SF Express,Faridabad,Mathura Jn,50,0.0,running,2026-09-23T12:26:53.112098
+12919,Malwa SF Express,Sant Hirdaram Nagar Jn,Bhopal Jn,3,0.0,running,2026-09-23T12:31:51.854284
+12920,Malwa SF Express,Amin,Karnal,16,0.0,running,2026-09-23T12:31:51.98421
+12925,Paschim SF Express,Vadodara Jn,Godhra Jn,15,0.0,running,2026-09-23T12:31:52.13112
+12926,Paschim SF Express,Faridabad,Mathura Jn,57,0.0,running,2026-09-23T12:31:52.260884
+12919,Malwa SF Express,Sant Hirdaram Nagar Jn,Bhopal Jn,3,0.0,running,2026-09-23T12:36:51.821375
+12920,Malwa SF Express,Taraori,Karnal,14,0.0,running,2026-09-23T12:36:51.96734
+12925,Paschim SF Express,Vadodara Jn,Godhra Jn,12,0.0,running,2026-09-23T12:36:52.094275
+12926,Paschim SF Express,Ballabgarh,Mathura Jn,54,0.0,running,2026-09-23T12:36:52.214052
+12919,Malwa SF Express,Sant Hirdaram Nagar Jn,Bhopal Jn,3,0.0,running,2026-09-23T12:41:51.803131
+12920,Malwa SF Express,Bhaini Khurd,Karnal,12,0.0,running,2026-09-23T12:41:51.980115
+12925,Paschim SF Express,Vadodara Marshalling,Godhra Jn,12,0.0,running,2026-09-23T12:41:52.144396
+12926,Paschim SF Express,Asaoti,Mathura Jn,49,0.0,running,2026-09-23T12:41:52.352974
+12919,Malwa SF Express,Bhopal Jn,Nishatpura,55,0.0,running,2026-09-23T12:46:51.79978
+12920,Malwa SF Express,Karnal,Panipat Jn,11,0.0,running,2026-09-23T12:46:51.932831
+12925,Paschim SF Express,Vadodara Marshalling,Godhra Jn,12,0.0,running,2026-09-23T12:46:52.068477
+12926,Paschim SF Express,Asaoti,Mathura Jn,49,0.0,running,2026-09-23T12:46:52.204906
+12919,Malwa SF Express,Bhopal Jn,Nishatpura,55,0.0,running,2026-09-23T12:51:51.78434
+12920,Malwa SF Express,Karnal,Panipat Jn,15,0.0,running,2026-09-23T12:51:51.916351
+12925,Paschim SF Express,Vadodara Marshalling,Godhra Jn,12,0.0,running,2026-09-23T12:51:52.051851
+12926,Paschim SF Express,Palwal,Mathura Jn,42,0.0,running,2026-09-23T12:51:52.188267
+12919,Malwa SF Express,Bhopal Jn,Nishatpura,52,0.0,running,2026-09-23T12:56:51.625302
+12920,Malwa SF Express,Gharaunda,Panipat Jn,13,0.0,running,2026-09-23T12:56:51.771865
+12925,Paschim SF Express,Chhayapuri,Godhra Jn,29,0.0,running,2026-09-23T12:56:51.900578
+12926,Paschim SF Express,Rundhi,Mathura Jn,37,0.0,running,2026-09-23T12:56:52.025956
+12919,Malwa SF Express,Bhopal Jn,Nishatpura,21,0.0,running,2026-09-24T12:40:47.141859
+12920,Malwa SF Express,Dhola Mazra,Kurukshetra Jn,47,0.0,running,2026-09-24T12:40:47.823771
+12925,Paschim SF Express,Vadodara Marshalling,Godhra Jn,3,0.0,running,2026-09-24T12:40:48.055878
+12926,Paschim SF Express,Rundhi,Mathura Jn,24,0.0,running,2026-09-24T12:40:48.27044
+12919,Malwa SF Express,Nishatpura,Vidisha,29,0.0,running,2026-09-24T12:45:45.818794
+12920,Malwa SF Express,Dhirpur,Kurukshetra Jn,43,0.0,running,2026-09-24T12:45:45.930994
+12925,Paschim SF Express,Vadodara Marshalling,Godhra Jn,3,0.0,running,2026-09-24T12:45:46.079361
+12926,Paschim SF Express,Sholaka,Mathura Jn,17,0.0,running,2026-09-24T12:45:46.253721
+12919,Malwa SF Express,Nishatpura,Vidisha,29,0.0,running,2026-09-24T12:50:45.723794
+12920,Malwa SF Express,Dhoda Khedi,Kurukshetra Jn,46,0.0,running,2026-09-24T12:50:45.804672
+12925,Paschim SF Express,Vadodara Marshalling,Godhra Jn,3,0.0,running,2026-09-24T12:50:45.94302
+12926,Paschim SF Express,Hodal,Mathura Jn,44,0.0,running,2026-09-24T12:50:46.006944
+12919,Malwa SF Express,Nishatpura,Vidisha,39,0.0,running,2026-09-24T12:55:45.804349
+12920,Malwa SF Express,Kurukshetra Jn,Karnal,50,0.0,running,2026-09-24T12:55:45.956056
+12925,Paschim SF Express,Chhayapuri,Godhra Jn,27,0.0,running,2026-09-24T12:55:46.10542
+12926,Paschim SF Express,Hodal,Mathura Jn,10,0.0,running,2026-09-24T12:55:46.167822
+12919,Malwa SF Express,Nishatpura,Vidisha,39,0.0,running,2026-09-24T13:00:45.741623
+12920,Malwa SF Express,Kurukshetra Jn,Karnal,49,0.0,running,2026-09-24T13:00:45.901265
+12925,Paschim SF Express,Pilol,Godhra Jn,25,0.0,running,2026-09-24T13:00:46.055939
+12926,Paschim SF Express,Kosi Kalan,Mathura Jn,44,0.0,running,2026-09-24T13:00:46.122492
+12919,Malwa SF Express,Sukhisewaniyan,Vidisha,46,0.0,running,2026-09-24T13:05:45.76071
+12920,Malwa SF Express,Amin,Karnal,53,0.0,running,2026-09-24T13:05:45.923575
+12925,Paschim SF Express,Samlaya Jn,Godhra Jn,20,0.0,running,2026-09-24T13:05:46.099778
+12926,Paschim SF Express,Kosi Kalan,Mathura Jn,7,0.0,running,2026-09-24T13:05:46.280484
+12919,Malwa SF Express,Bhadbhadaghat,Vidisha,45,0.0,running,2026-09-24T13:10:45.813411
+12920,Malwa SF Express,Nilokheri,Karnal,52,0.0,running,2026-09-24T13:10:45.953503
+12925,Paschim SF Express,Champaner Road Jn,Godhra Jn,12,0.0,running,2026-09-24T13:10:46.019119
+12926,Paschim SF Express,Chata,Mathura Jn,1,0.0,running,2026-09-24T13:10:46.153452
+12919,Malwa SF Express,Dewanganj,Vidisha,47,0.0,running,2026-09-24T13:15:45.810257
+12920,Malwa SF Express,Bhaini Khurd,Karnal,50,0.0,running,2026-09-24T13:15:45.953801
+12925,Paschim SF Express,Bakrol,Godhra Jn,12,0.0,running,2026-09-24T13:15:46.132931
+12926,Paschim SF Express,Ajhai,Mathura Jn,-2,0.0,running,2026-09-24T13:15:46.269812
+12919,Malwa SF Express,Sanchi,Vidisha,47,0.0,running,2026-09-24T13:20:46.739802
+12920,Malwa SF Express,Bhaini Khurd,Karnal,50,0.0,running,2026-09-24T13:20:46.87689
+12925,Paschim SF Express,Derol,Godhra Jn,3,0.0,running,2026-09-24T13:20:47.070906
+12926,Paschim SF Express,Vrindaban Road,Mathura Jn,-9,0.0,running,2026-09-24T13:20:47.332275
+12919,Malwa SF Express,Sanchi,Vidisha,39,0.0,running,2026-09-24T13:25:45.800299
+12920,Malwa SF Express,Karnal,Panipat Jn,55,0.0,running,2026-09-24T13:25:45.85726
+12925,Paschim SF Express,Kharsaliya,Godhra Jn,1,0.0,running,2026-09-24T13:25:46.0082
+12926,Paschim SF Express,Bhuteshwar,Mathura Jn,-13,0.0,running,2026-09-24T13:25:46.139011
+12919,Malwa SF Express,Vidisha,Ganj Basoda,52,0.0,running,2026-09-24T13:30:45.740463
+12920,Malwa SF Express,Karnal,Panipat Jn,56,0.0,running,2026-09-24T13:30:45.875067
+12925,Paschim SF Express,Kharsaliya,Godhra Jn,1,0.0,running,2026-09-24T13:30:46.053956
+12926,Paschim SF Express,Bhuteshwar,Mathura Jn,-13,0.0,running,2026-09-24T13:30:46.228038
+12919,Malwa SF Express,Vidisha,Ganj Basoda,52,0.0,running,2026-09-24T13:35:45.815589
+12920,Malwa SF Express,Bazida Jatan,Panipat Jn,55,0.0,running,2026-09-24T13:35:45.897087
+12925,Paschim SF Express,Kharsaliya,Godhra Jn,3,0.0,running,2026-09-24T13:35:46.045243
+12926,Paschim SF Express,Bhuteshwar,Mathura Jn,-2,0.0,running,2026-09-24T13:35:46.19739
+12919,Malwa SF Express,Vidisha,Ganj Basoda,60,0.0,running,2026-09-24T13:38:47.398855
+12920,Malwa SF Express,Gharaunda,Panipat Jn,57,0.0,running,2026-09-24T13:38:47.703747
+12925,Paschim SF Express,Godhra Jn,Dahod,-2,0.0,running,2026-09-24T13:38:47.967999
+12926,Paschim SF Express,Bhuteshwar,Mathura Jn,1,0.0,running,2026-09-24T13:38:48.1403
+12919,Malwa SF Express,Sorai,Ganj Basoda,63,0.0,running,2026-09-24T13:43:47.219213
+12920,Malwa SF Express,Gharaunda,Panipat Jn,56,0.0,running,2026-09-24T13:43:47.616496
+12925,Paschim SF Express,Godhra Jn,Dahod,4,0.0,running,2026-09-24T13:43:47.860543
+12926,Paschim SF Express,Mathura Jn,Bharatpur Jn,0,0.0,running,2026-09-24T13:43:48.171553
+12919,Malwa SF Express,Sumer,Ganj Basoda,63,0.0,running,2026-09-24T13:48:47.054347
+12920,Malwa SF Express,Babarpur,Panipat Jn,59,0.0,running,2026-09-24T13:48:47.202774
+12925,Paschim SF Express,Chanchelav,Dahod,6,0.0,running,2026-09-24T13:48:47.345969
+12926,Paschim SF Express,Mathura Jn,Bharatpur Jn,0,0.0,running,2026-09-24T13:48:47.478519
+12919,Malwa SF Express,Gulabhganj,Ganj Basoda,64,0.0,running,2026-09-24T13:53:47.013555
+12920,Malwa SF Express,Babarpur,Panipat Jn,60,0.0,running,2026-09-24T13:53:47.148328
+12925,Paschim SF Express,Sant Road,Dahod,5,0.0,running,2026-09-24T13:53:47.293284
+12926,Paschim SF Express,Mathura Jn,Bharatpur Jn,5,0.0,running,2026-09-24T13:53:47.430692
+12919,Malwa SF Express,Pabai,Ganj Basoda,61,0.0,running,2026-09-24T13:58:47.198244
+12920,Malwa SF Express,Panipat Jn,Sonipat,62,0.0,running,2026-09-24T13:58:47.579793
+12925,Paschim SF Express,Sant Road,Dahod,1,0.0,running,2026-09-24T13:58:47.632177
+12926,Paschim SF Express,Churaman Nagri,Bharatpur Jn,6,0.0,running,2026-09-24T13:58:47.689913
+12919,Malwa SF Express,Pabai,Ganj Basoda,64,0.0,running,2026-09-24T14:03:47.062045
+12920,Malwa SF Express,Panipat Jn,Sonipat,66,0.0,running,2026-09-24T14:03:47.386115
+12925,Paschim SF Express,Piplod Jn,Dahod,4,0.0,running,2026-09-24T14:03:47.504334
+12926,Paschim SF Express,Jajan Patti,Bharatpur Jn,8,0.0,running,2026-09-24T14:03:47.640502
+12919,Malwa SF Express,Bhopal Jn,Nishatpura,0,0.0,running,2026-09-26T11:55:59.060838
+12920,Malwa SF Express,Ambala Cantt Jn,Kurukshetra Jn,-11,0.0,running,2026-09-26T11:55:59.437075
+12925,Paschim SF Express,Kashipura Sarar,Vadodara Jn,3,0.0,running,2026-09-26T11:55:59.568584
+12926,Paschim SF Express,Hazrat Nizamuddin Jn,Faridabad,40,0.0,running,2026-09-26T11:55:59.72506
+12919,Malwa SF Express,Nishatpura,Vidisha,1,0.0,running,2026-09-26T12:00:58.639954
+12920,Malwa SF Express,Dhoda Khedi,Kurukshetra Jn,-2,0.0,running,2026-09-26T12:00:58.811249
+12925,Paschim SF Express,Itola,Vadodara Jn,6,0.0,running,2026-09-26T12:00:59.027853
+12926,Paschim SF Express,Okhla,Faridabad,45,0.0,running,2026-09-26T12:00:59.165255
+12919,Malwa SF Express,Nishatpura,Vidisha,-13,0.0,running,2026-09-26T12:04:04.514952
+12920,Malwa SF Express,Dhoda Khedi,Kurukshetra Jn,1,0.0,running,2026-09-26T12:04:04.74597
+12925,Paschim SF Express,Varnama,Vadodara Jn,6,0.0,running,2026-09-26T12:04:04.882856
+12926,Paschim SF Express,Okhla,Faridabad,31,0.0,running,2026-09-26T12:04:05.019428
+12919,Malwa SF Express,Nishatpura,Vidisha,-13,0.0,running,2026-09-26T12:09:04.26468
+12920,Malwa SF Express,Kurukshetra Jn,Karnal,1,0.0,running,2026-09-26T12:09:04.392128
+12925,Paschim SF Express,Makar Pura,Vadodara Jn,4,0.0,running,2026-09-26T12:09:04.642126
+12926,Paschim SF Express,Tuglakabad,Faridabad,44,0.0,running,2026-09-26T12:09:04.763559
+12919,Malwa SF Express,Nishatpura,Vidisha,0,0.0,running,2026-09-26T12:14:04.279618
+12920,Malwa SF Express,Kurukshetra Jn,Karnal,4,0.0,running,2026-09-26T12:14:04.40271
+12925,Paschim SF Express,Vishvamitri Jn,Vadodara Jn,6,0.0,running,2026-09-26T12:14:04.532005
+12926,Paschim SF Express,Tuglakabad Jn Cabin,Faridabad,47,0.0,running,2026-09-26T12:14:04.667938
+12919,Malwa SF Express,Nishatpura,Vidisha,0,0.0,running,2026-09-26T12:19:04.295959
+12920,Malwa SF Express,Amin,Karnal,5,0.0,running,2026-09-26T12:19:04.5778
+12925,Paschim SF Express,Vadodara Jn,Godhra Jn,5,0.0,running,2026-09-26T12:19:04.77066
+12926,Paschim SF Express,Faridabad,Mathura Jn,47,0.0,running,2026-09-26T12:19:04.937983
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,0,0.0,not-started,2026-09-27T03:15:52.743364
+12920,Malwa SF Express,Pachwan,Sehore,8,0.0,running,2026-09-27T03:15:53.030211
+12925,Paschim SF Express,Rundhi,Faridabad,0,0.0,running,2026-09-27T03:15:53.172461
+12926,Paschim SF Express,Sura Nussi,Jalandhar City,25,0.0,running,2026-09-27T03:15:53.301733
+12919,Malwa SF Express,Dhoda Khedi,Ambala Cantt Jn,130,0.0,running,2026-09-27T03:20:52.209948
+12920,Malwa SF Express,Sehore,Kalapipal,9,0.0,running,2026-09-27T03:20:52.41643
+12925,Paschim SF Express,Rundhi,Faridabad,10,0.0,running,2026-09-27T03:20:52.630279
+12926,Paschim SF Express,Jalandhar City,Jalandhar Cantt,23,0.0,running,2026-09-27T03:20:52.743737
+12919,Malwa SF Express,Dhola Mazra,Ambala Cantt Jn,121,0.0,running,2026-09-27T03:25:52.356784
+12920,Malwa SF Express,Sehore,Kalapipal,9,0.0,running,2026-09-27T03:25:52.488116
+12925,Paschim SF Express,Palwal,Faridabad,-3,0.0,running,2026-09-27T03:25:52.640005
+12926,Paschim SF Express,Jalandhar City,Jalandhar Cantt,23,0.0,running,2026-09-27T03:25:52.776098
+12919,Malwa SF Express,Dhola Mazra,Ambala Cantt Jn,133,0.0,running,2026-09-27T03:30:52.292732
+12920,Malwa SF Express,Baktal,Kalapipal,14,0.0,running,2026-09-27T03:30:52.50082
+12925,Paschim SF Express,Palwal,Faridabad,10,0.0,running,2026-09-27T03:30:52.651755
+12926,Paschim SF Express,Jalandhar City,Jalandhar Cantt,27,0.0,running,2026-09-27T03:30:52.775642
+12919,Malwa SF Express,Shahbad Marknda,Ambala Cantt Jn,117,0.0,running,2026-09-27T03:35:52.306769
+12920,Malwa SF Express,Parbati,Kalapipal,13,0.0,running,2026-09-27T03:35:52.441538
+12925,Paschim SF Express,Palwal,Faridabad,10,0.0,running,2026-09-27T03:35:52.58423
+12926,Paschim SF Express,Jalandhar Cantt,Phagwara Jn,25,0.0,running,2026-09-27T03:35:52.725903
+12919,Malwa SF Express,Shahbad Marknda,Ambala Cantt Jn,117,0.0,running,2026-09-27T03:40:52.694428
+12920,Malwa SF Express,Jabri,Kalapipal,9,0.0,running,2026-09-27T03:40:52.975008
+12925,Paschim SF Express,Piyala Block Hut,Faridabad,1,0.0,running,2026-09-27T03:40:53.242703
+12926,Paschim SF Express,Jalandhar Cantt,Phagwara Jn,28,0.0,running,2026-09-27T03:40:53.454994
+12919,Malwa SF Express,Shahbad Marknda,Ambala Cantt Jn,117,0.0,running,2026-09-27T03:45:52.301719
+12920,Malwa SF Express,Kalapipal,Shujalpur,6,0.0,running,2026-09-27T03:45:52.452654
+12925,Paschim SF Express,Ballabgarh,Faridabad,1,0.0,running,2026-09-27T03:45:52.599094
+12926,Paschim SF Express,Chiheru,Phagwara Jn,27,0.0,running,2026-09-27T03:45:52.725533
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,0,0.0,not-started,2026-09-27T03:50:52.488106
+12920,Malwa SF Express,MCTM Udhampur,Ram Nagar,0,0.0,running,2026-09-27T03:50:52.633064
+12925,Paschim SF Express,Faridabad Nw Tn,Faridabad,0,0.0,running,2026-09-27T03:50:52.757204
+12926,Paschim SF Express,Chiheru,Phagwara Jn,27,0.0,running,2026-09-27T03:50:52.87399
+12919,Malwa SF Express,Shahbad Marknda,Ambala Cantt Jn,117,0.0,running,2026-09-27T03:55:52.317738
+12920,Malwa SF Express,MCTM Udhampur,Ram Nagar,11,0.0,running,2026-09-27T03:55:52.447698
+12925,Paschim SF Express,Faridabad Nw Tn,Faridabad,-1,0.0,running,2026-09-27T03:55:52.575519
+12926,Paschim SF Express,Phagwara Jn,Ludhiana Jn,27,0.0,running,2026-09-27T03:55:52.747872
+12919,Malwa SF Express,Dhola Mazra,Ambala Cantt Jn,119,0.0,running,2026-09-27T04:00:52.25412
+12920,Malwa SF Express,MCTM Udhampur,Ram Nagar,11,0.0,running,2026-09-27T04:00:52.381624
+12925,Paschim SF Express,Faridabad,Hazrat Nizamuddin Jn,4,0.0,running,2026-09-27T04:00:52.523943
+12926,Paschim SF Express,Mauli Block Hut,Ludhiana Jn,29,0.0,running,2026-09-27T04:00:52.69627
+12919,Malwa SF Express,Shahbad Marknda,Ambala Cantt Jn,135,0.0,running,2026-09-27T04:05:52.229692
+12920,Malwa SF Express,Ram Nagar,Jammutavi,7,0.0,running,2026-09-27T04:05:52.361842
+12925,Paschim SF Express,Faridabad,Hazrat Nizamuddin Jn,11,0.0,running,2026-09-27T04:05:52.415025
+12926,Paschim SF Express,Goraya,Ludhiana Jn,28,0.0,running,2026-09-27T04:05:52.569881
+12919,Malwa SF Express,Shahbad Marknda,Ambala Cantt Jn,117,0.0,running,2026-09-27T04:10:52.30646
+12920,Malwa SF Express,Ram Nagar,Jammutavi,9,0.0,running,2026-09-27T04:10:52.434588
+12925,Paschim SF Express,Faridabad,Hazrat Nizamuddin Jn,15,0.0,running,2026-09-27T04:10:52.564678
+12926,Paschim SF Express,Goraya,Ludhiana Jn,33,0.0,running,2026-09-27T04:10:52.698052
+12919,Malwa SF Express,Shahbad Marknda,Ambala Cantt Jn,117,0.0,running,2026-09-27T04:15:52.302833
+12920,Malwa SF Express,Manwal,Jammutavi,5,0.0,running,2026-09-27T04:15:52.437544
+12925,Paschim SF Express,Tuglakabad Jn Cabin,Hazrat Nizamuddin Jn,15,0.0,running,2026-09-27T04:15:52.597041
+12926,Paschim SF Express,Bhatian,Ludhiana Jn,33,0.0,running,2026-09-27T04:15:52.772187
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,0,0.0,not-started,2026-09-28T06:12:22.793305
+12920,Malwa SF Express,Martyr Cptn Sunil Kr Choudhary Kathua,Pathankot Cantt,-4,0.0,running,2026-09-28T06:12:23.046202
+12925,Paschim SF Express,Badli,Sonipat,13,0.0,running,2026-09-28T06:12:23.186403
+12926,Paschim SF Express,SAS Nagar Mohali,Chandigarh,-9,0.0,running,2026-09-28T06:12:23.330151
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,0,0.0,not-started,2026-09-28T06:17:22.424569
+12920,Malwa SF Express,Martyr Cptn Sunil Kr Choudhary Kathua,Pathankot Cantt,7,0.0,running,2026-09-28T06:17:22.555884
+12925,Paschim SF Express,Jogeshvari,Borivali,7,0.0,running,2026-09-28T06:17:22.684663
+12926,Paschim SF Express,SAS Nagar Mohali,Chandigarh,4,0.0,running,2026-09-28T06:17:22.825358
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,2,0.0,not-started,2026-09-28T06:22:22.326889
+12920,Malwa SF Express,Madhopur Punjab,Pathankot Cantt,2,0.0,running,2026-09-28T06:22:22.467749
+12925,Paschim SF Express,Goregoan,Borivali,5,0.0,running,2026-09-28T06:22:22.602283
+12926,Paschim SF Express,SAS Nagar Mohali,Chandigarh,3,0.0,running,2026-09-28T06:22:22.73462
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,1,0.0,running,2026-09-28T06:27:22.315253
+12920,Malwa SF Express,Madhopur Punjab,Pathankot Cantt,3,0.0,running,2026-09-28T06:27:22.456672
+12925,Paschim SF Express,Kandivli,Borivali,9,0.0,running,2026-09-28T06:27:22.586207
+12926,Paschim SF Express,SAS Nagar Mohali,Chandigarh,3,0.0,running,2026-09-28T06:27:22.724329
+12919,Malwa SF Express,Rau,Indore Jn,1,0.0,running,2026-09-28T06:32:22.455252
+12920,Malwa SF Express,Bharoli Jn,Pathankot Cantt,-10,0.0,running,2026-09-28T06:32:22.582719
+12925,Paschim SF Express,Borivali,Dahanu Road,7,0.0,running,2026-09-28T06:32:22.714152
+12926,Paschim SF Express,Chandigarh,Ambala Cantt Jn,-11,0.0,running,2026-09-28T06:32:22.858251
+12919,Malwa SF Express,Lokmanya Nagar,Indore Jn,1,0.0,running,2026-09-28T06:37:22.622039
+12920,Malwa SF Express,Bharoli Jn,Pathankot Cantt,-10,0.0,running,2026-09-28T06:37:22.768606
+12925,Paschim SF Express,Borivali,Dahanu Road,10,0.0,running,2026-09-28T06:37:22.857568
+12926,Paschim SF Express,Chandigarh,Ambala Cantt Jn,-11,0.0,running,2026-09-28T06:37:23.017543
+12919,Malwa SF Express,Saifinagar Halt,Indore Jn,1,0.0,running,2026-09-28T06:42:22.510912
+12920,Malwa SF Express,Bharoli Jn,Pathankot Cantt,0,0.0,running,2026-09-28T06:42:22.650916
+12925,Paschim SF Express,Borivali,Dahanu Road,7,0.0,running,2026-09-28T06:42:22.799808
+12926,Paschim SF Express,Chandigarh,Ambala Cantt Jn,6,0.0,running,2026-09-28T06:42:22.841642
+12919,Malwa SF Express,Indore Jn,Dewas,7,0.0,running,2026-09-28T06:47:22.438015
+12920,Malwa SF Express,Pathankot Cantt,Mukerian,0,0.0,running,2026-09-28T06:47:22.5748
+12925,Paschim SF Express,Borivali,Dahanu Road,15,0.0,running,2026-09-28T06:47:22.738293
+12926,Paschim SF Express,Chandigarh,Ambala Cantt Jn,-11,0.0,running,2026-09-28T06:47:22.879762
+12919,Malwa SF Express,Indore Jn,Dewas,1,0.0,running,2026-09-28T06:52:22.112098
+12920,Malwa SF Express,Pathankot Cantt,Mukerian,0,0.0,running,2026-09-28T06:52:22.235905
+12925,Paschim SF Express,Dahisar,Dahanu Road,26,0.0,running,2026-09-28T06:52:22.381607
+12926,Paschim SF Express,Chandigarh,Ambala Cantt Jn,0,0.0,running,2026-09-28T06:52:22.511558
+12919,Malwa SF Express,Indore Jn,Dewas,4,0.0,running,2026-09-28T06:57:22.409785
+12920,Malwa SF Express,Pathankot Cantt,Mukerian,5,0.0,running,2026-09-28T06:57:22.565836
+12925,Paschim SF Express,Mira Road,Dahanu Road,26,0.0,running,2026-09-28T06:57:22.725232
+12926,Paschim SF Express,Chandigarh,Ambala Cantt Jn,4,0.0,running,2026-09-28T06:57:22.867676
+12919,Malwa SF Express,Lakshmibai Ngr,Dewas,4,0.0,running,2026-09-28T07:02:22.438662
+12920,Malwa SF Express,Kandrori,Mukerian,5,0.0,running,2026-09-28T07:02:22.63169
+12925,Paschim SF Express,Bhayandar,Dahanu Road,26,0.0,running,2026-09-28T07:02:22.866282
+12926,Paschim SF Express,Chandigarh,Ambala Cantt Jn,1,0.0,running,2026-09-28T07:02:22.946308
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,1,0.0,running,2026-09-28T11:09:03.274904
+12920,Malwa SF Express,Sadhoo Garh,Ambala Cantt Jn,16,0.0,running,2026-09-28T11:09:03.632439
+12925,Paschim SF Express,Ankleshwar Jn,Bharuch Jn,2,0.0,running,2026-09-28T11:09:03.815164
+12926,Paschim SF Express,New Delhi,Faridabad,14,0.0,running,2026-09-28T11:09:03.986556
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,1,0.0,running,2026-09-28T11:14:04.55988
+12920,Malwa SF Express,Sarai Banjara,Ambala Cantt Jn,13,0.0,running,2026-09-28T11:14:04.810525
+12925,Paschim SF Express,Bharuch Jn,Vadodara Jn,3,0.0,running,2026-09-28T11:14:05.851809
+12926,Paschim SF Express,New Delhi,Faridabad,39,0.0,running,2026-09-28T11:14:06.111415
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,1,0.0,running,2026-09-28T11:19:03.414519
+12920,Malwa SF Express,Rajpura Jn,Ambala Cantt Jn,11,0.0,running,2026-09-28T11:19:04.062866
+12925,Paschim SF Express,Bharuch Jn,Vadodara Jn,3,0.0,running,2026-09-28T11:19:04.421992
+12926,Paschim SF Express,New Delhi,Faridabad,39,0.0,running,2026-09-28T11:19:04.723944
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,1,0.0,running,2026-09-28T11:24:03.122834
+12920,Malwa SF Express,Sambhu,Ambala Cantt Jn,8,0.0,running,2026-09-28T11:24:03.248273
+12925,Paschim SF Express,Chavaj,Vadodara Jn,10,0.0,running,2026-09-28T11:24:03.372263
+12926,Paschim SF Express,New Delhi,Faridabad,39,0.0,running,2026-09-28T11:24:03.425186
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,1,0.0,running,2026-09-28T11:29:03.434172
+12920,Malwa SF Express,Ambala City,Ambala Cantt Jn,5,0.0,running,2026-09-28T11:29:04.010564
+12925,Paschim SF Express,Chavaj,Vadodara Jn,10,0.0,running,2026-09-28T11:29:04.327781
+12926,Paschim SF Express,New Delhi,Faridabad,12,0.0,running,2026-09-28T11:29:04.57273
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,1,0.0,running,2026-09-28T11:34:03.064657
+12920,Malwa SF Express,Ambala City,Ambala Cantt Jn,3,0.0,running,2026-09-28T11:34:03.116874
+12925,Paschim SF Express,Nabipur,Vadodara Jn,13,0.0,running,2026-09-28T11:34:03.249674
+12926,Paschim SF Express,Shivaji Bridge,Faridabad,22,0.0,running,2026-09-28T11:34:03.384966
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,1,0.0,running,2026-09-28T11:39:03.760588
+12920,Malwa SF Express,Ambala Cantt Jn,Kurukshetra Jn,5,0.0,running,2026-09-28T11:39:04.037984
+12925,Paschim SF Express,Varediya,Vadodara Jn,11,0.0,running,2026-09-28T11:39:04.353947
+12926,Paschim SF Express,New Delhi,Faridabad,12,0.0,running,2026-09-28T11:39:04.623664
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,1,0.0,running,2026-09-28T11:44:03.022345
+12920,Malwa SF Express,Ambala Cantt Jn,Kurukshetra Jn,14,0.0,running,2026-09-28T11:44:03.066701
+12925,Paschim SF Express,Palej,Vadodara Jn,11,0.0,running,2026-09-28T11:44:03.200709
+12926,Paschim SF Express,Tilak Bridge,Faridabad,15,0.0,running,2026-09-28T11:44:03.243949
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,1,0.0,running,2026-09-28T11:49:02.815443
+12920,Malwa SF Express,Ambala Cantt Jn,Kurukshetra Jn,10,0.0,running,2026-09-28T11:49:02.943372
+12925,Paschim SF Express,Lakodara,Vadodara Jn,8,0.0,running,2026-09-28T11:49:03.083975
+12926,Paschim SF Express,Hazrat Nizamuddin Jn,Faridabad,36,0.0,running,2026-09-28T11:49:03.215043
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,334,0.0,not-started,2026-09-28T11:54:03.231236
+12920,Malwa SF Express,Mohri,Kurukshetra Jn,12,0.0,running,2026-09-28T11:54:03.607226
+12925,Paschim SF Express,Miyagam Karjan,Vadodara Jn,4,0.0,running,2026-09-28T11:54:04.555276
+12926,Paschim SF Express,Hazrat Nizamuddin Jn,Faridabad,15,0.0,running,2026-09-28T11:54:05.249144
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,1,0.0,running,2026-09-28T11:59:03.277431
+12920,Malwa SF Express,Shahbad Marknda,Kurukshetra Jn,9,0.0,running,2026-09-28T11:59:03.509148
+12925,Paschim SF Express,Itola,Vadodara Jn,5,0.0,running,2026-09-28T11:59:03.773637
+12926,Paschim SF Express,Hazrat Nizamuddin Jn,Faridabad,15,0.0,running,2026-09-28T11:59:03.905708
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,1,0.0,running,2026-09-28T12:04:03.41568
+12920,Malwa SF Express,Dhola Mazra,Kurukshetra Jn,9,0.0,running,2026-09-28T12:04:03.880376
+12925,Paschim SF Express,Makar Pura,Vadodara Jn,1,0.0,running,2026-09-28T12:04:04.172879
+12926,Paschim SF Express,Okhla,Faridabad,44,0.0,running,2026-09-28T12:04:04.397483
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,1,0.0,running,2026-09-28T12:09:03.038093
+12920,Malwa SF Express,Dhirpur,Kurukshetra Jn,10,0.0,running,2026-09-28T12:09:03.182188
+12925,Paschim SF Express,Vishvamitri Jn,Vadodara Jn,2,0.0,running,2026-09-28T12:09:03.312248
+12926,Paschim SF Express,Tuglakabad,Faridabad,41,0.0,running,2026-09-28T12:09:03.35935
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,1,0.0,running,2026-09-28T12:14:03.187232
+12920,Malwa SF Express,Dhoda Khedi,Kurukshetra Jn,9,0.0,running,2026-09-28T12:14:03.248478
+12925,Paschim SF Express,Vishvamitri Jn,Vadodara Jn,3,0.0,running,2026-09-28T12:14:03.444061
+12926,Paschim SF Express,Tuglakabad Jn Cabin,Faridabad,43,0.0,running,2026-09-28T12:14:03.592554
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,1,0.0,running,2026-09-28T12:19:03.117805
+12920,Malwa SF Express,Kurukshetra Jn,Karnal,10,0.0,running,2026-09-28T12:19:03.277028
+12925,Paschim SF Express,Vadodara Jn,Godhra Jn,8,0.0,running,2026-09-28T12:19:03.418453
+12926,Paschim SF Express,Tuglakabad Jn Cabin,Faridabad,43,0.0,running,2026-09-28T12:19:03.561142
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,364,0.0,not-started,2026-09-28T12:24:02.807283
+12920,Malwa SF Express,Kurukshetra Jn,Karnal,13,0.0,running,2026-09-28T12:24:02.93579
+12925,Paschim SF Express,Vadodara Jn,Godhra Jn,8,0.0,running,2026-09-28T12:24:03.063435
+12926,Paschim SF Express,Faridabad,Mathura Jn,50,0.0,running,2026-09-28T12:24:03.186192
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,1,0.0,running,2026-09-28T12:29:03.347957
+12920,Malwa SF Express,Amin,Karnal,15,0.0,running,2026-09-28T12:29:03.614518
+12925,Paschim SF Express,Vadodara Jn,Godhra Jn,8,0.0,running,2026-09-28T12:29:03.826578
+12926,Paschim SF Express,Faridabad,Mathura Jn,51,0.0,running,2026-09-28T12:29:04.084284
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,1,0.0,running,2026-09-28T12:34:03.15772
+12920,Malwa SF Express,Taraori,Karnal,12,0.0,running,2026-09-28T12:34:03.503486
+12925,Paschim SF Express,Vadodara Jn,Godhra Jn,10,0.0,running,2026-09-28T12:34:03.864941
+12926,Paschim SF Express,Faridabad Nw Tn,Mathura Jn,56,0.0,running,2026-09-28T12:34:04.477843
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,1,0.0,running,2026-09-28T12:39:03.149965
+12920,Malwa SF Express,Taraori,Karnal,13,0.0,running,2026-09-28T12:39:03.291203
+12925,Paschim SF Express,Vadodara Marshalling,Godhra Jn,10,0.0,running,2026-09-28T12:39:03.427485
+12926,Paschim SF Express,Ballabgarh,Mathura Jn,54,0.0,running,2026-09-28T12:39:03.56159
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,1,0.0,running,2026-09-28T12:44:05.269494
+12920,Malwa SF Express,Bhaini Khurd,Karnal,16,0.0,running,2026-09-28T12:44:05.675657
+12925,Paschim SF Express,Chhayapuri,Godhra Jn,16,0.0,running,2026-09-28T12:44:06.085992
+12926,Paschim SF Express,Asaoti,Mathura Jn,48,0.0,running,2026-09-28T12:44:06.487033
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,0,0.0,not-started,2026-09-28T12:49:05.381062
+12920,Malwa SF Express,Karnal,Panipat Jn,16,0.0,running,2026-09-28T12:49:06.005272
+12925,Paschim SF Express,Alindra Road,Godhra Jn,10,0.0,running,2026-09-28T12:49:06.986901
+12926,Paschim SF Express,Palwal,Mathura Jn,40,0.0,running,2026-09-28T12:49:07.33099
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,1,0.0,running,2026-09-28T12:54:04.88103
+12920,Malwa SF Express,Karnal,Panipat Jn,20,0.0,running,2026-09-28T12:54:05.016028
+12925,Paschim SF Express,Samlaya Jn,Godhra Jn,10,0.0,running,2026-09-28T12:54:05.15883
+12926,Paschim SF Express,Rundhi,Mathura Jn,34,0.0,running,2026-09-28T12:54:05.332174
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,1,0.0,running,2026-09-28T12:59:05.026215
+12920,Malwa SF Express,Bazida Jatan,Panipat Jn,20,0.0,running,2026-09-28T12:59:05.293932
+12925,Paschim SF Express,Champaner Road Jn,Godhra Jn,14,0.0,running,2026-09-28T12:59:05.470158
+12926,Paschim SF Express,Banchari,Mathura Jn,25,0.0,running,2026-09-28T12:59:05.749769
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,1,0.0,running,2026-09-28T13:04:04.854137
+12920,Malwa SF Express,Bazida Jatan,Panipat Jn,22,0.0,running,2026-09-28T13:04:05.058425
+12925,Paschim SF Express,Bakrol,Godhra Jn,-4,0.0,running,2026-09-28T13:04:05.152269
+12926,Paschim SF Express,Hodal,Mathura Jn,21,0.0,running,2026-09-28T13:04:05.320601
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,1,0.0,running,2026-09-28T13:09:04.886798
+12920,Malwa SF Express,Gharaunda,Panipat Jn,22,0.0,running,2026-09-28T13:09:04.930618
+12925,Paschim SF Express,Derol,Godhra Jn,10,0.0,running,2026-09-28T13:09:05.097213
+12926,Paschim SF Express,Hodal,Mathura Jn,21,0.0,running,2026-09-28T13:09:05.295598
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,1,0.0,running,2026-09-28T13:14:04.738652
+12920,Malwa SF Express,Kohand,Panipat Jn,23,0.0,running,2026-09-28T13:14:05.046408
+12925,Paschim SF Express,Kharsaliya,Godhra Jn,-10,0.0,running,2026-09-28T13:14:05.660211
+12926,Paschim SF Express,Hodal,Mathura Jn,35,0.0,running,2026-09-28T13:14:06.249769
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,1,0.0,running,2026-09-28T13:19:05.110817
+12920,Malwa SF Express,Babarpur,Panipat Jn,26,0.0,running,2026-09-28T13:19:05.590453
+12925,Paschim SF Express,Kharsaliya,Godhra Jn,-9,0.0,running,2026-09-28T13:19:05.877636
+12926,Paschim SF Express,Hodal,Mathura Jn,38,0.0,running,2026-09-28T13:19:06.209211
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,1,0.0,running,2026-09-28T13:24:04.889683
+12920,Malwa SF Express,Panipat Jn,Sonipat,25,0.0,running,2026-09-28T13:24:05.02097
+12925,Paschim SF Express,Kharsaliya,Godhra Jn,-9,0.0,running,2026-09-28T13:24:05.142793
+12926,Paschim SF Express,Kosi Kalan,Mathura Jn,31,0.0,running,2026-09-28T13:24:05.272317
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,1,0.0,running,2026-09-28T13:29:04.869145
+12920,Malwa SF Express,Panipat Jn,Sonipat,30,0.0,running,2026-09-28T13:29:05.002097
+12925,Paschim SF Express,Kharsaliya,Godhra Jn,10,0.0,running,2026-09-28T13:29:05.128776
+12926,Paschim SF Express,Kosi Kalan,Mathura Jn,32,0.0,running,2026-09-28T13:29:05.25573
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,1,0.0,running,2026-09-28T13:34:05.129355
+12920,Malwa SF Express,Diwana,Sonipat,31,0.0,running,2026-09-28T13:34:05.430554
+12925,Paschim SF Express,Kharsaliya,Godhra Jn,10,0.0,running,2026-09-28T13:34:05.659702
+12926,Paschim SF Express,Ajhai,Mathura Jn,18,0.0,running,2026-09-28T13:34:05.916921
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,1,0.0,running,2026-09-28T13:39:05.293477
+12920,Malwa SF Express,Bhodwal Majri,Sonipat,30,0.0,running,2026-09-28T13:39:05.721936
+12925,Paschim SF Express,Godhra Jn,Dahod,3,0.0,running,2026-09-28T13:39:06.047309
+12926,Paschim SF Express,Ajhai,Mathura Jn,18,0.0,running,2026-09-28T13:39:06.324776
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,1,0.0,running,2026-09-28T13:44:05.570562
+12920,Malwa SF Express,Bhodwal Majri,Sonipat,31,0.0,running,2026-09-28T13:44:05.84892
+12925,Paschim SF Express,Kansudhi,Dahod,3,0.0,running,2026-09-28T13:44:06.397393
+12926,Paschim SF Express,Vrindaban Road,Mathura Jn,16,0.0,running,2026-09-28T13:44:06.652917
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,1,0.0,running,2026-09-28T13:49:04.806249
+12920,Malwa SF Express,Ganaur,Sonipat,36,0.0,running,2026-09-28T13:49:04.958486
+12925,Paschim SF Express,Chanchelav,Dahod,3,0.0,running,2026-09-28T13:49:05.123979
+12926,Paschim SF Express,Bhuteshwar,Mathura Jn,12,0.0,running,2026-09-28T13:49:05.171046
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,0,0.0,not-started,2026-09-29T04:06:56.163049
+12920,Malwa SF Express,Ram Nagar,Jammutavi,10,0.0,running,2026-09-29T04:06:56.782065
+12925,Paschim SF Express,Faridabad,Hazrat Nizamuddin Jn,13,0.0,running,2026-09-29T04:06:57.14878
+12926,Paschim SF Express,Ladhowal,Ludhiana Jn,8,0.0,running,2026-09-29T04:06:57.605668
+12919,Malwa SF Express,Govindgarh,Khanna,69,0.0,running,2026-09-29T04:08:31.551948
+12920,Malwa SF Express,Ram Nagar,Jammutavi,11,0.0,running,2026-09-29T04:08:31.956948
+12925,Paschim SF Express,Faridabad,Hazrat Nizamuddin Jn,11,0.0,running,2026-09-29T04:08:32.255346
+12926,Paschim SF Express,Ladhowal,Ludhiana Jn,8,0.0,running,2026-09-29T04:08:32.531614
+64602,Kanpur Central - Manikpur MEMU,Ichauli,Khairar Jn,34,0.0,running,2026-09-29T04:08:33.078856
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,0,0.0,not-started,2026-09-29T04:13:31.547525
+12920,Malwa SF Express,Ram Nagar,Jammutavi,13,0.0,running,2026-09-29T04:13:31.728701
+12925,Paschim SF Express,Tuglakabad Jn Cabin,Hazrat Nizamuddin Jn,10,0.0,running,2026-09-29T04:13:31.980266
+12926,Paschim SF Express,Ludhiana Jn,SAS Nagar Mohali,7,0.0,running,2026-09-29T04:13:32.245769
+64602,Kanpur Central - Manikpur MEMU,Ichauli,Khairar Jn,36,0.0,running,2026-09-29T04:13:32.520252
+12919,Malwa SF Express,Khanna,Ludhiana Jn,70,0.0,running,2026-09-29T04:18:31.350951
+12920,Malwa SF Express,Ram Nagar,Jammutavi,17,0.0,running,2026-09-29T04:18:31.626322
+12925,Paschim SF Express,Tuglakabad Jn Cabin,Hazrat Nizamuddin Jn,13,0.0,running,2026-09-29T04:18:31.898927
+12926,Paschim SF Express,Ludhiana Jn,SAS Nagar Mohali,7,0.0,running,2026-09-29T04:18:32.160436
+64602,Kanpur Central - Manikpur MEMU,Ichauli,Khairar Jn,34,0.0,running,2026-09-29T04:18:32.512972
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,0,0.0,not-started,2026-09-29T04:23:31.366355
+12920,Malwa SF Express,Manwal,Jammutavi,13,0.0,running,2026-09-29T04:23:31.609729
+12925,Paschim SF Express,Tuglakabad Jn Cabin,Hazrat Nizamuddin Jn,11,0.0,running,2026-09-29T04:23:31.890404
+12926,Paschim SF Express,Dhandarikalan Block Hut (Bhoi),SAS Nagar Mohali,10,0.0,running,2026-09-29T04:23:32.171965
+64602,Kanpur Central - Manikpur MEMU,Ichauli,Khairar Jn,34,0.0,running,2026-09-29T04:23:32.515446
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,0,0.0,not-started,2026-09-29T04:28:31.475865
+12920,Malwa SF Express,Manwal,Jammutavi,14,0.0,running,2026-09-29T04:28:32.039412
+12925,Paschim SF Express,Tuglakabad,Hazrat Nizamuddin Jn,12,0.0,running,2026-09-29T04:28:32.599424
+12926,Paschim SF Express,Dhandari Kalan,SAS Nagar Mohali,9,0.0,running,2026-09-29T04:28:33.104056
+64602,Kanpur Central - Manikpur MEMU,Ichauli,Khairar Jn,58,0.0,running,2026-09-29T04:28:33.673409
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,0,0.0,not-started,2026-09-29T04:33:31.319383
+12920,Malwa SF Express,Manwal,Jammutavi,14,0.0,running,2026-09-29T04:33:31.589634
+12925,Paschim SF Express,Tuglakabad,Hazrat Nizamuddin Jn,24,0.0,running,2026-09-29T04:33:31.880053
+12926,Paschim SF Express,Sanahwal,SAS Nagar Mohali,4,0.0,running,2026-09-29T04:33:32.211609
+64602,Kanpur Central - Manikpur MEMU,Ichauli,Khairar Jn,58,0.0,running,2026-09-29T04:33:32.539948
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,0,0.0,not-started,2026-09-29T04:38:31.369223
+12920,Malwa SF Express,Sanger,Jammutavi,14,0.0,running,2026-09-29T04:38:31.635138
+12925,Paschim SF Express,Tuglakabad,Hazrat Nizamuddin Jn,11,0.0,running,2026-09-29T04:38:31.927291
+12926,Paschim SF Express,Sanahwal,SAS Nagar Mohali,4,0.0,running,2026-09-29T04:38:32.10402
+64602,Kanpur Central - Manikpur MEMU,Ichauli,Khairar Jn,58,0.0,running,2026-09-29T04:38:32.446677
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,0,0.0,not-started,2026-09-29T04:43:31.378501
+12920,Malwa SF Express,Sanger,Jammutavi,16,0.0,running,2026-09-29T04:43:31.655894
+12925,Paschim SF Express,Tuglakabad,Hazrat Nizamuddin Jn,11,0.0,running,2026-09-29T04:43:31.942725
+12926,Paschim SF Express,Sanahwal,SAS Nagar Mohali,8,0.0,running,2026-09-29T04:43:32.248919
+64602,Kanpur Central - Manikpur MEMU,Khairar Jn,Banda Jn,50,0.0,running,2026-09-29T04:43:32.596559
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,0,0.0,not-started,2026-09-29T04:48:31.583066
+12920,Malwa SF Express,Sanger,Jammutavi,23,0.0,running,2026-09-29T04:48:31.994965
+12925,Paschim SF Express,Hazrat Nizamuddin Jn,New Delhi,23,0.0,running,2026-09-29T04:48:32.414625
+12926,Paschim SF Express,Lal Kalan,SAS Nagar Mohali,2,0.0,running,2026-09-29T04:48:32.84094
+64602,Kanpur Central - Manikpur MEMU,Khairar Jn,Banda Jn,56,0.0,running,2026-09-29T04:48:33.005988
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,0,0.0,not-started,2026-09-29T04:53:31.556093
+12920,Malwa SF Express,Sanger,Jammutavi,23,0.0,running,2026-09-29T04:53:31.797751
+12925,Paschim SF Express,Okhla,Hazrat Nizamuddin Jn,11,0.0,running,2026-09-29T04:53:32.067686
+12926,Paschim SF Express,Samarala,SAS Nagar Mohali,-4,0.0,running,2026-09-29T04:53:32.299418
+64602,Kanpur Central - Manikpur MEMU,Khairar Jn,Banda Jn,49,0.0,running,2026-09-29T04:53:32.64855
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,0,0.0,not-started,2026-09-29T04:58:31.386896
+12920,Malwa SF Express,Bajalta,Jammutavi,19,0.0,running,2026-09-29T04:58:31.625128
+12925,Paschim SF Express,Okhla,Hazrat Nizamuddin Jn,11,0.0,running,2026-09-29T04:58:31.901602
+12926,Paschim SF Express,Khamanon,SAS Nagar Mohali,-13,0.0,running,2026-09-29T04:58:32.224998
+64602,Kanpur Central - Manikpur MEMU,Khairar Jn,Banda Jn,49,0.0,running,2026-09-29T04:58:32.550785
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,0,0.0,not-started,2026-09-29T05:03:31.48322
+12920,Malwa SF Express,Bajalta,Jammutavi,19,0.0,running,2026-09-29T05:03:31.782701
+12925,Paschim SF Express,Hazrat Nizamuddin Jn,New Delhi,29,0.0,running,2026-09-29T05:03:32.294911
+12926,Paschim SF Express,Khamanon,SAS Nagar Mohali,-13,0.0,running,2026-09-29T05:03:32.79431
+64602,Kanpur Central - Manikpur MEMU,Khairar Jn,Banda Jn,49,0.0,running,2026-09-29T05:03:33.343943
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,0,0.0,not-started,2026-09-29T05:08:31.324611
+12920,Malwa SF Express,Jammutavi,Martyr Cptn Sunil Kr Choudhary Kathua,18,0.0,running,2026-09-29T05:08:31.593424
+12925,Paschim SF Express,Hazrat Nizamuddin Jn,New Delhi,29,0.0,running,2026-09-29T05:08:31.869964
+12926,Paschim SF Express,Khamanon,SAS Nagar Mohali,-13,0.0,running,2026-09-29T05:08:32.176909
+64602,Kanpur Central - Manikpur MEMU,Khairar Jn,Banda Jn,49,0.0,running,2026-09-29T05:08:32.589091
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,0,0.0,not-started,2026-09-29T05:13:31.501555
+12920,Malwa SF Express,Jammutavi,Martyr Cptn Sunil Kr Choudhary Kathua,18,0.0,running,2026-09-29T05:13:31.775469
+12925,Paschim SF Express,Pragati Maidan,New Delhi,29,0.0,running,2026-09-29T05:13:32.259318
+12926,Paschim SF Express,New Morinda,SAS Nagar Mohali,-19,0.0,running,2026-09-29T05:13:32.746327
+64602,Kanpur Central - Manikpur MEMU,Khairar Jn,Banda Jn,56,0.0,running,2026-09-29T05:13:33.116037
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,0,0.0,not-started,2026-09-29T05:18:31.425374
+12920,Malwa SF Express,Jammutavi,Martyr Cptn Sunil Kr Choudhary Kathua,18,0.0,running,2026-09-29T05:18:31.683884
+12925,Paschim SF Express,Pragati Maidan,New Delhi,29,0.0,running,2026-09-29T05:18:31.978293
+12926,Paschim SF Express,Morinda Jn Cabin,SAS Nagar Mohali,-21,0.0,running,2026-09-29T05:18:32.228082
+64602,Kanpur Central - Manikpur MEMU,Khairar Jn,Banda Jn,56,0.0,running,2026-09-29T05:18:32.444438
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,0,0.0,not-started,2026-09-29T05:23:31.398775
+12920,Malwa SF Express,Jammutavi,Martyr Cptn Sunil Kr Choudhary Kathua,21,0.0,running,2026-09-29T05:23:31.639046
+12925,Paschim SF Express,Pragati Maidan,New Delhi,29,0.0,running,2026-09-29T05:23:31.888459
+12926,Paschim SF Express,Morinda Jn Cabin,SAS Nagar Mohali,-21,0.0,running,2026-09-29T05:23:32.134146
+64602,Kanpur Central - Manikpur MEMU,Khairar Jn,Banda Jn,95,0.0,running,2026-09-29T05:23:32.469143
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,0,0.0,not-started,2026-09-29T05:28:31.385106
+12920,Malwa SF Express,Jammutavi,Martyr Cptn Sunil Kr Choudhary Kathua,21,0.0,running,2026-09-29T05:28:31.586624
+12925,Paschim SF Express,Pragati Maidan,New Delhi,29,0.0,running,2026-09-29T05:28:31.734604
+12926,Paschim SF Express,Kharar,SAS Nagar Mohali,-26,0.0,running,2026-09-29T05:28:31.88195
+64602,Kanpur Central - Manikpur MEMU,Khairar Jn,Banda Jn,95,0.0,running,2026-09-29T05:28:32.097038
+12919,Malwa SF Express,Phagwara Jn,Jalandhar Cantt,33,0.0,running,2026-09-29T05:33:31.351059
+12920,Malwa SF Express,Bari Brahman,Martyr Cptn Sunil Kr Choudhary Kathua,22,0.0,running,2026-09-29T05:33:31.645774
+12925,Paschim SF Express,Pragati Maidan,New Delhi,29,0.0,running,2026-09-29T05:33:31.764213
+12926,Paschim SF Express,Kharar,SAS Nagar Mohali,-26,0.0,running,2026-09-29T05:33:31.895921
+64602,Kanpur Central - Manikpur MEMU,Banda Jn,Dingwahi,76,0.0,running,2026-09-29T05:33:32.10336
+12919,Malwa SF Express,Chiheru,Jalandhar Cantt,33,0.0,running,2026-09-29T05:41:16.726613
+12920,Malwa SF Express,Basantar Block Hut,Martyr Cptn Sunil Kr Choudhary Kathua,18,0.0,running,2026-09-29T05:41:16.946469
+12925,Paschim SF Express,Pragati Maidan,New Delhi,29,0.0,running,2026-09-29T05:41:17.0866
+12926,Paschim SF Express,SAS Nagar Mohali,Chandigarh,-32,0.0,running,2026-09-29T05:41:17.234915
+64602,Kanpur Central - Manikpur MEMU,Banda Jn,Dingwahi,76,0.0,running,2026-09-29T05:41:17.437161
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,0,0.0,not-started,2026-09-29T05:42:57.355788
+12920,Malwa SF Express,Basantar Block Hut,Martyr Cptn Sunil Kr Choudhary Kathua,18,0.0,running,2026-09-29T05:42:57.623208
+12925,Paschim SF Express,Pragati Maidan,New Delhi,29,0.0,running,2026-09-29T05:42:57.778394
+12926,Paschim SF Express,SAS Nagar Mohali,Chandigarh,-32,0.0,running,2026-09-29T05:42:57.908411
+64602,Kanpur Central - Manikpur MEMU,Banda Jn,Dingwahi,76,0.0,running,2026-09-29T05:42:58.111413
+12919,Malwa SF Express,Jalandhar Cantt,Dasuya,39,0.0,running,2026-09-29T05:47:57.011737
+12920,Malwa SF Express,Samba,Martyr Cptn Sunil Kr Choudhary Kathua,16,0.0,running,2026-09-29T05:47:57.197854
+12925,Paschim SF Express,Tilak Bridge,New Delhi,29,0.0,running,2026-09-29T05:47:57.341645
+12926,Paschim SF Express,SAS Nagar Mohali,Chandigarh,-32,0.0,running,2026-09-29T05:47:57.4843
+64602,Kanpur Central - Manikpur MEMU,Banda Jn,Dingwahi,81,0.0,running,2026-09-29T05:47:57.515186
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,0,0.0,running,2026-09-29T11:56:23.067917
+12920,Malwa SF Express,Rajpura Jn,Ambala Cantt Jn,46,0.0,running,2026-09-29T11:56:23.458965
+12925,Paschim SF Express,Miyagam Karjan,Vadodara Jn,10,0.0,running,2026-09-29T11:56:23.635865
+12926,Paschim SF Express,Hazrat Nizamuddin Jn,Faridabad,21,0.0,running,2026-09-29T11:56:23.781941
+64602,Kanpur Central - Manikpur MEMU,Kanpur Central,Govindpuri,0,0.0,not-started,2026-09-29T11:56:24.212119
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,0,0.0,running,2026-09-29T12:01:22.841985
+12920,Malwa SF Express,Sambhu,Ambala Cantt Jn,44,0.0,running,2026-09-29T12:01:22.98655
+12925,Paschim SF Express,Kashipura Sarar,Vadodara Jn,9,0.0,running,2026-09-29T12:01:23.154658
+12926,Paschim SF Express,Hazrat Nizamuddin Jn,Faridabad,21,0.0,running,2026-09-29T12:01:23.292696
+64602,Kanpur Central - Manikpur MEMU,Kanpur Central,Govindpuri,0,0.0,not-started,2026-09-29T12:01:23.606307
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,0,0.0,running,2026-09-29T12:06:22.894099
+12920,Malwa SF Express,Ambala City,Ambala Cantt Jn,41,0.0,running,2026-09-29T12:06:23.10807
+12925,Paschim SF Express,Varnama,Vadodara Jn,8,0.0,running,2026-09-29T12:06:23.166749
+12926,Paschim SF Express,Okhla,Faridabad,51,0.0,running,2026-09-29T12:06:23.303737
+64602,Kanpur Central - Manikpur MEMU,Kanpur Central,Govindpuri,0,0.0,not-started,2026-09-29T12:06:23.674723
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,0,0.0,running,2026-09-29T12:11:22.81528
+12920,Malwa SF Express,Ambala City,Ambala Cantt Jn,53,0.0,running,2026-09-29T12:11:22.944719
+12925,Paschim SF Express,Makar Pura,Vadodara Jn,5,0.0,running,2026-09-29T12:11:23.132445
+12926,Paschim SF Express,Tuglakabad,Faridabad,47,0.0,running,2026-09-29T12:11:23.285183
+64602,Kanpur Central - Manikpur MEMU,Kanpur Central,Govindpuri,0,0.0,not-started,2026-09-29T12:11:23.685786
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,0,0.0,running,2026-09-29T12:16:23.034338
+12920,Malwa SF Express,Ambala City,Ambala Cantt Jn,53,0.0,running,2026-09-29T12:16:23.240887
+12925,Paschim SF Express,Vishvamitri Jn,Vadodara Jn,6,0.0,running,2026-09-29T12:16:23.472252
+12926,Paschim SF Express,Tuglakabad Jn Cabin,Faridabad,48,0.0,running,2026-09-29T12:16:23.629813
+64602,Kanpur Central - Manikpur MEMU,Kanpur Central,Govindpuri,0,0.0,not-started,2026-09-29T12:16:23.940518
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,0,0.0,running,2026-09-29T12:21:22.879686
+12920,Malwa SF Express,Ambala City,Ambala Cantt Jn,53,0.0,running,2026-09-29T12:21:23.035495
+12925,Paschim SF Express,Vishvamitri Jn,Vadodara Jn,9,0.0,running,2026-09-29T12:21:23.232696
+12926,Paschim SF Express,Faridabad,Mathura Jn,49,0.0,running,2026-09-29T12:21:23.422369
+64602,Kanpur Central - Manikpur MEMU,Kanpur Central,Govindpuri,0,0.0,not-started,2026-09-29T12:21:23.745081
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,0,0.0,running,2026-09-29T12:26:22.832853
+12920,Malwa SF Express,Ambala Cantt Jn,Kurukshetra Jn,52,0.0,running,2026-09-29T12:26:22.953462
+12925,Paschim SF Express,Vadodara Jn,Godhra Jn,11,0.0,running,2026-09-29T12:26:23.080917
+12926,Paschim SF Express,Faridabad,Mathura Jn,50,0.0,running,2026-09-29T12:26:23.212426
+64602,Kanpur Central - Manikpur MEMU,Kanpur Central,Govindpuri,0,0.0,not-started,2026-09-29T12:26:23.553453
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,0,0.0,running,2026-09-29T12:31:22.949521
+12920,Malwa SF Express,Ambala Cantt Jn,Kurukshetra Jn,52,0.0,running,2026-09-29T12:31:23.130473
+12925,Paschim SF Express,Vadodara Jn,Godhra Jn,14,0.0,running,2026-09-29T12:31:23.246988
+12926,Paschim SF Express,Faridabad,Mathura Jn,57,0.0,running,2026-09-29T12:31:23.372591
+64602,Kanpur Central - Manikpur MEMU,Kanpur Central,Govindpuri,0,0.0,not-started,2026-09-29T12:31:23.741118
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,0,0.0,running,2026-09-29T12:36:22.813315
+12920,Malwa SF Express,Ambala Cantt Jn,Kurukshetra Jn,57,0.0,running,2026-09-29T12:36:22.942888
+12925,Paschim SF Express,Vadodara Jn,Godhra Jn,12,0.0,running,2026-09-29T12:36:23.066074
+12926,Paschim SF Express,Ballabgarh,Mathura Jn,54,0.0,running,2026-09-29T12:36:23.197989
+64602,Kanpur Central - Manikpur MEMU,Kanpur Central,Govindpuri,0,0.0,not-started,2026-09-29T12:36:23.532269
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,381,0.0,not-started,2026-09-29T12:41:22.564713
+12920,Malwa SF Express,Mohri,Kurukshetra Jn,59,0.0,running,2026-09-29T12:41:22.697644
+12925,Paschim SF Express,Vadodara Jn,Godhra Jn,12,0.0,running,2026-09-29T12:41:22.83874
+12926,Paschim SF Express,Asaoti,Mathura Jn,47,0.0,running,2026-09-29T12:41:22.976095
+64602,Kanpur Central - Manikpur MEMU,Kanpur Central,Govindpuri,0,0.0,not-started,2026-09-29T12:41:23.368142
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,0,0.0,running,2026-09-30T11:51:56.555645
+12920,Malwa SF Express,Mohri,Kurukshetra Jn,6,0.0,running,2026-09-30T11:51:57.075119
+12925,Paschim SF Express,Miyagam Karjan,Vadodara Jn,6,0.0,running,2026-09-30T11:51:57.548077
+12926,Paschim SF Express,Faridabad,Mathura Jn,9,0.0,running,2026-09-30T11:51:57.740773
+64602,Kanpur Central - Manikpur MEMU,Kanpur Central,Govindpuri,0,0.0,not-started,2026-09-30T11:51:58.191192
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,0,0.0,running,2026-09-30T11:56:56.199276
+12920,Malwa SF Express,Dhola Mazra,Kurukshetra Jn,3,0.0,running,2026-09-30T11:56:56.41329
+12925,Paschim SF Express,Kashipura Sarar,Vadodara Jn,6,0.0,running,2026-09-30T11:56:56.700861
+12926,Paschim SF Express,Faridabad,Mathura Jn,10,0.0,running,2026-09-30T11:56:57.222612
+64602,Kanpur Central - Manikpur MEMU,Kanpur Central,Govindpuri,0,0.0,not-started,2026-09-30T11:56:57.711771
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,0,0.0,running,2026-09-30T12:01:56.269457
+12920,Malwa SF Express,Dhoda Khedi,Kurukshetra Jn,2,0.0,running,2026-09-30T12:01:56.516918
+12925,Paschim SF Express,Varnama,Vadodara Jn,4,0.0,running,2026-09-30T12:01:56.811931
+12926,Paschim SF Express,Faridabad,Mathura Jn,10,0.0,running,2026-09-30T12:01:57.546915
+64602,Kanpur Central - Manikpur MEMU,Kanpur Central,Govindpuri,0,0.0,not-started,2026-09-30T12:01:58.012413
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,0,0.0,running,2026-09-30T12:04:09.84168
+12920,Malwa SF Express,Dhoda Khedi,Kurukshetra Jn,1,0.0,running,2026-09-30T12:04:10.044285
+12925,Paschim SF Express,Makar Pura,Vadodara Jn,1,0.0,running,2026-09-30T12:04:10.321919
+12926,Paschim SF Express,Faridabad,Mathura Jn,10,0.0,running,2026-09-30T12:04:10.621745
+64602,Kanpur Central - Manikpur MEMU,Kanpur Central,Govindpuri,0,0.0,not-started,2026-09-30T12:04:11.050862
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,0,0.0,running,2026-09-30T12:09:09.679814
+12920,Malwa SF Express,Dhoda Khedi,Kurukshetra Jn,3,0.0,running,2026-09-30T12:09:09.930287
+12925,Paschim SF Express,Vishvamitri Jn,Vadodara Jn,2,0.0,running,2026-09-30T12:09:10.246794
+12926,Paschim SF Express,Faridabad,Mathura Jn,10,0.0,running,2026-09-30T12:09:10.527517
+64602,Kanpur Central - Manikpur MEMU,Kanpur Central,Govindpuri,0,0.0,not-started,2026-09-30T12:09:11.024693
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,0,0.0,running,2026-09-30T12:14:09.551339
+12920,Malwa SF Express,Kurukshetra Jn,Karnal,4,0.0,running,2026-09-30T12:14:09.864603
+12925,Paschim SF Express,Vishvamitri Jn,Vadodara Jn,4,0.0,running,2026-09-30T12:14:10.14511
+12926,Paschim SF Express,Faridabad,Mathura Jn,10,0.0,running,2026-09-30T12:14:10.421941
+64602,Kanpur Central - Manikpur MEMU,Kanpur Central,Govindpuri,0,0.0,not-started,2026-09-30T12:14:10.805334
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,0,0.0,running,2026-09-30T12:19:09.740409
+12920,Malwa SF Express,Kurukshetra Jn,Karnal,8,0.0,running,2026-09-30T12:19:10.273373
+12925,Paschim SF Express,Vadodara Jn,Godhra Jn,5,0.0,running,2026-09-30T12:19:10.575668
+12926,Paschim SF Express,Faridabad,Mathura Jn,43,0.0,running,2026-09-30T12:19:10.856699
+64602,Kanpur Central - Manikpur MEMU,Kanpur Central,Govindpuri,0,0.0,not-started,2026-09-30T12:19:11.318875
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,0,0.0,running,2026-09-30T12:24:09.725034
+12920,Malwa SF Express,Amin,Karnal,9,0.0,running,2026-09-30T12:24:10.084178
+12925,Paschim SF Express,Vadodara Jn,Godhra Jn,5,0.0,running,2026-09-30T12:24:10.367506
+12926,Paschim SF Express,Faridabad Nw Tn,Mathura Jn,45,0.0,running,2026-09-30T12:24:10.639766
+64602,Kanpur Central - Manikpur MEMU,Kanpur Central,Govindpuri,0,0.0,not-started,2026-09-30T12:24:11.087043
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,0,0.0,running,2026-09-30T12:26:44.979813
+12920,Malwa SF Express,Nilokheri,Karnal,7,0.0,running,2026-09-30T12:26:45.362855
+12925,Paschim SF Express,Vadodara Jn,Godhra Jn,5,0.0,running,2026-09-30T12:26:45.647585
+12926,Paschim SF Express,Ballabgarh,Mathura Jn,43,0.0,running,2026-09-30T12:26:45.922887
+64602,Kanpur Central - Manikpur MEMU,Kanpur Central,Govindpuri,0,0.0,not-started,2026-09-30T12:26:46.214019
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,0,0.0,running,2026-09-30T12:31:44.95075
+12920,Malwa SF Express,Bhaini Khurd,Karnal,7,0.0,running,2026-09-30T12:31:45.222001
+12925,Paschim SF Express,Vadodara Jn,Godhra Jn,7,0.0,running,2026-09-30T12:31:45.550406
+12926,Paschim SF Express,Asaoti,Mathura Jn,36,0.0,running,2026-09-30T12:31:45.74117
+64602,Kanpur Central - Manikpur MEMU,Kanpur Central,Govindpuri,0,0.0,not-started,2026-09-30T12:31:46.164611
+12919,Malwa SF Express,Nilokheri,Kurukshetra Jn,203,0.0,running,2026-10-04T04:59:06.860917
+12920,Malwa SF Express,Jammutavi,Martyr Cptn Sunil Kr Choudhary Kathua,6,0.0,running,2026-10-04T04:59:07.099898
+12925,Paschim SF Express,Shivaji Bridge,New Delhi,20,0.0,running,2026-10-04T04:59:07.235724
+12926,Paschim SF Express,Samarala,SAS Nagar Mohali,5,0.0,running,2026-10-04T04:59:07.368858
+64602,Kanpur Central - Manikpur MEMU,Banda Jn,Dingwahi,36,0.0,running,2026-10-04T04:59:07.574366
+12919,Malwa SF Express,Nilokheri,Kurukshetra Jn,203,0.0,running,2026-10-04T05:04:06.478172
+12920,Malwa SF Express,Jammutavi,Martyr Cptn Sunil Kr Choudhary Kathua,6,0.0,running,2026-10-04T05:04:06.609658
+12925,Paschim SF Express,New Delhi,New Delhi,20,0.0,running,2026-10-04T05:04:06.738631
+12926,Paschim SF Express,Samarala,SAS Nagar Mohali,5,0.0,running,2026-10-04T05:04:06.890772
+64602,Kanpur Central - Manikpur MEMU,Banda Jn,Dingwahi,36,0.0,running,2026-10-04T05:04:07.092082
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,0,0.0,not-started,2026-10-12T12:44:41.316202
+12920,Malwa SF Express,Amin,Karnal,30,0.0,running,2026-10-12T12:44:41.765461
+12925,Paschim SF Express,Chhayapuri,Godhra Jn,18,0.0,running,2026-10-12T12:44:41.921517
+12926,Paschim SF Express,Amritsar,Beas,0,0.0,not-started,2026-10-12T12:44:42.073004
+64602,Kanpur Central - Manikpur MEMU,Kanpur Central,Govindpuri,0,0.0,not-started,2026-10-12T12:44:42.384578
+12919,Malwa SF Express,Ruthiyai Jn,Bhopal Jn,9,0.0,running,2026-10-12T12:49:41.153171
+12920,Malwa SF Express,Taraori,Karnal,27,0.0,running,2026-10-12T12:49:41.411029
+12925,Paschim SF Express,Pilol,Godhra Jn,15,0.0,running,2026-10-12T12:49:41.674851
+12926,Paschim SF Express,Amritsar,Beas,0,0.0,not-started,2026-10-12T12:49:41.92276
+64602,Kanpur Central - Manikpur MEMU,Kanpur Central,Govindpuri,0,0.0,not-started,2026-10-12T12:49:42.229143
+12919,Malwa SF Express,Ruthiyai Jn,Bhopal Jn,9,0.0,running,2026-10-12T12:54:41.050946
+12920,Malwa SF Express,Bhaini Khurd,Karnal,29,0.0,running,2026-10-12T12:54:41.444808
+12925,Paschim SF Express,Pilol,Godhra Jn,19,0.0,running,2026-10-12T12:54:41.631843
+12926,Paschim SF Express,Faridabad,Mathura Jn,73,0.0,running,2026-10-12T12:54:41.798436
+64602,Kanpur Central - Manikpur MEMU,Kanpur Central,Govindpuri,0,0.0,not-started,2026-10-12T12:54:42.107193
+12919,Malwa SF Express,Ruthiyai Jn,Bhopal Jn,20,0.0,running,2026-10-12T12:59:40.914556
+12920,Malwa SF Express,Bhaini Khurd,Karnal,30,0.0,running,2026-10-12T12:59:41.349014
+12925,Paschim SF Express,Alindra Road,Godhra Jn,20,0.0,running,2026-10-12T12:59:41.551263
+12926,Paschim SF Express,Faridabad,Mathura Jn,72,0.0,running,2026-10-12T12:59:41.69285
+64602,Kanpur Central - Manikpur MEMU,Kanpur Central,Govindpuri,0,0.0,not-started,2026-10-12T12:59:41.973993
+12919,Malwa SF Express,Ruthiyai Jn,Bhopal Jn,20,0.0,running,2026-10-12T13:04:40.759283
+12920,Malwa SF Express,Karnal,Panipat Jn,30,0.0,running,2026-10-12T13:04:40.9088
+12925,Paschim SF Express,Lotana,Godhra Jn,13,0.0,running,2026-10-12T13:04:41.045415
+12926,Paschim SF Express,Faridabad Nw Tn,Mathura Jn,86,0.0,running,2026-10-12T13:04:41.177738
+64602,Kanpur Central - Manikpur MEMU,Kanpur Central,Govindpuri,0,0.0,not-started,2026-10-12T13:04:41.440129
+12919,Malwa SF Express,Mahugara,Bhopal Jn,9,0.0,running,2026-10-12T13:09:41.020728
+12920,Malwa SF Express,Karnal,Panipat Jn,34,0.0,running,2026-10-12T13:09:41.183327
+12925,Paschim SF Express,Bakrol,Godhra Jn,18,0.0,running,2026-10-12T13:09:41.260911
+12926,Paschim SF Express,Piyala Block Hut,Mathura Jn,80,0.0,running,2026-10-12T13:09:41.39877
+64602,Kanpur Central - Manikpur MEMU,Kanpur Central,Govindpuri,0,0.0,not-started,2026-10-12T13:09:42.088232
+12919,Malwa SF Express,Dr. Ambedkar Nagar,Indore Jn,0,0.0,not-started,2026-10-12T13:14:41.217986
+12920,Malwa SF Express,Bazida Jatan,Panipat Jn,33,0.0,running,2026-10-12T13:14:41.918448
+12925,Paschim SF Express,Derol,Godhra Jn,5,0.0,running,2026-10-12T13:14:42.164402
+12926,Paschim SF Express,Asaoti,Mathura Jn,78,0.0,running,2026-10-12T13:14:42.408363
+64602,Kanpur Central - Manikpur MEMU,Kanpur Central,Govindpuri,0,0.0,not-started,2026-10-12T13:14:42.598445
+12919,Malwa SF Express,Vijaypur,Bhopal Jn,9,0.0,running,2026-10-13T12:11:06.64292
+12920,Malwa SF Express,Kurukshetra Jn,Karnal,3,0.0,running,2026-10-13T12:11:06.902214
+12925,Paschim SF Express,Vadodara Jn,Godhra Jn,-8,0.0,running,2026-10-13T12:11:07.094165
+12926,Paschim SF Express,Shivaji Bridge,Faridabad,26,0.0,running,2026-10-13T12:11:07.230222
+64602,Kanpur Central - Manikpur MEMU,Kanpur Central,Govindpuri,0,0.0,not-started,2026-10-13T12:11:07.508026
+12919,Malwa SF Express,Vijaypur,Bhopal Jn,9,0.0,running,2026-10-13T12:16:06.072337
+12920,Malwa SF Express,Kurukshetra Jn,Karnal,7,0.0,running,2026-10-13T12:16:06.214559
+12925,Paschim SF Express,Vadodara Jn,Godhra Jn,-8,0.0,running,2026-10-13T12:16:06.359402
+12926,Paschim SF Express,Pragati Maidan,Faridabad,68,0.0,running,2026-10-13T12:16:06.570438
+64602,Kanpur Central - Manikpur MEMU,Kanpur Central,Govindpuri,0,0.0,not-started,2026-10-13T12:16:06.825936
+12919,Malwa SF Express,Vijaypur,Bhopal Jn,9,0.0,running,2026-10-13T12:21:06.36791
+12920,Malwa SF Express,Amin,Karnal,8,0.0,running,2026-10-13T12:21:06.557403
+12925,Paschim SF Express,Vadodara Jn,Godhra Jn,-8,0.0,running,2026-10-13T12:21:06.718039
+12926,Paschim SF Express,Pragati Maidan,Faridabad,70,0.0,running,2026-10-13T12:21:06.860943
+64602,Kanpur Central - Manikpur MEMU,Kanpur Central,Govindpuri,0,0.0,not-started,2026-10-13T12:21:07.123936
+12919,Malwa SF Express,Ruthiyai Jn,Bhopal Jn,9,0.0,running,2026-10-13T12:26:06.270249
