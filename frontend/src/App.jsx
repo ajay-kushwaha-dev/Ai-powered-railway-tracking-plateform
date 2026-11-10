@@ -810,7 +810,7 @@ function App() {
               type="button"
               className={'avatar ${activeSection === "alerts" ? "active" : ""}'}
               onClick={() => scrollToSection("alerts-section", "alerts")}>
-                <span>⩍</span>
+                <span className="avatar-icon">⩍</span>
               </button>
 
               <ThemeToggle />
