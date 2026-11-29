@@ -8,7 +8,7 @@ export default defineConfig({
             port: 5173,
                 proxy: {
                       "/api": {
-                              target: "https://ai-powered-railway-tracking-plateform.onrender.com",
+                              target: "http://localhost:8080",
                                       changeOrigin: true
                                             }
                                                 }
