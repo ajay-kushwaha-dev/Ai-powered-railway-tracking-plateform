@@ -15,6 +15,7 @@ import java.net.http.HttpResponse;
 
 @RestController
 @RequestMapping("/api/stations")
+@CrossOrigin(origins = "*")
 public class StationSearchController {
 
     @Value("${RAILRADAR_API_KEY}")

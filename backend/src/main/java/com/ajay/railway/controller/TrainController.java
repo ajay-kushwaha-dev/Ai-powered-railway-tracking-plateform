@@ -8,6 +8,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/trains")
+@CrossOrigin(origins = "*")
 public class TrainController {
 
     private final TrainService trainService;

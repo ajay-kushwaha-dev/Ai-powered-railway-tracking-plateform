@@ -12,6 +12,7 @@ import java.util.HashMap;
 
 @RestController
 @RequestMapping("/api/railway")
+@CrossOrigin(origins = "*")
 public class RailwayApiController {
     private final TrainRecordService trainRecordService;
 
