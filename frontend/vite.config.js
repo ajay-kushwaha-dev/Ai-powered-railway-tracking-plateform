@@ -8,7 +8,7 @@ export default defineConfig({
             port: 5173,
                 proxy: {
                       "/api": {
-                              target: "http://localhost:8080",
+                              target: "https://surprising-happiness-production-6b1f86ad.up.railway.app",
                                       changeOrigin: true
                                             }
                                                 }
