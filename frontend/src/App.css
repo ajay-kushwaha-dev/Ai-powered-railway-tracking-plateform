@@ -1544,6 +1544,7 @@ button {
 .between-train-card h3 {
   margin: 5px 0;
   font-size: 17px;
+  color: var(--text-h);
 }
 
 .between-train-card p {
@@ -1565,6 +1566,7 @@ button {
   align-items: center;
   gap: 12px;
   margin: 22px 0;
+  color: var(--text-h);
 }
 
 .between-times > div {
@@ -1905,7 +1907,7 @@ button {
   border: 1px solid #e2e8f0;
   border-left: 4px solid #64748b;
   border-radius: 10px;
-  background: var(--card-bg, #fff);
+  background: var(--bg);
 }
 
 .smart-alert-item.danger {
@@ -1930,11 +1932,13 @@ button {
 
 .smart-alert-item-content {
   min-width: 0;
+  background: var(--bg);
 }
 
 .smart-alert-item-content strong {
   display: block;
   margin-bottom: 5px;
+  color: var(--text-h);
 }
 
 .smart-alert-item-content p {
@@ -1942,6 +1946,7 @@ button {
   overflow-wrap: anywhere;
   font-size: 13px;
   line-height: 1.5;
+  color: var(--text-h);
 }
 
 .smart-alert-item-content small {
