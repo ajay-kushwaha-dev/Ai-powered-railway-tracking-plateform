@@ -1533,6 +1533,7 @@ button {
   display: flex;
   justify-content: space-between;
   gap: 12px;
+  background: var(--bg);
 }
 
 .between-train-number {
