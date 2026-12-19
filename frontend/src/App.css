@@ -652,7 +652,7 @@ button {
    AI PANEL
       ========================= */
 .ai-panel {
-  background: linear-gradient(180deg, #ffffff 0%, #fbf9ff 100%);
+  background: var(--bg);
 }
 
 .ai-tag {
@@ -850,7 +850,7 @@ button {
   font-size: 18px;
   font-weight: 700;
 
-  color: #20252b;
+  color: var(--text-h);
 }
 
 .route-delay {
@@ -893,7 +893,7 @@ button {
 
   border: 1px solid #b9dff5;
 
-  background: #f8fcff;
+  background: var(--bg);
 
   color: #087eea;
 
@@ -1093,7 +1093,7 @@ button {
 
 .train-timetable {
   margin-top: 24px;
-  background: #ffffff;
+  background: var(--bg);
   border: 1px solid #e5e7eb;
   border-radius: 18px;
   overflow: hidden;
@@ -1167,7 +1167,7 @@ button {
 .scheduled-time {
   font-size: 16px;
   font-weight: 700;
-  color: #111827;
+  color: var(--text-h);
 }
 
 .actual-time {
@@ -1434,7 +1434,7 @@ button {
   z-index: 1000;
   max-height: 240px;
   overflow-y: auto;
-  background: var(--card-bg, #fff);
+  background: var(--bg);
   border: 1px solid #cbd5e1;
   border-radius: 10px;
   box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
@@ -1515,7 +1515,7 @@ button {
   border: 1px solid #e2e8f0;
   border-radius: 14px;
   text-align: left;
-  background: var(--card-bg, #fff);
+  background: var(--bg);
   color: inherit;
   cursor: pointer;
   transition:
